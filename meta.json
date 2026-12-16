@@ -1,0 +1,112 @@
+{
+  "season": 2026,
+  "status": "2026 season complete. 2027 starting prices are usually released in February; this page switches to 2027 once they are out.",
+  "updated": "2026-12-16",
+  "source": "Footywire SuperCoach round-by-round scores and prices",
+  "sourceUrl": "https://www.footywire.com/afl/footy/supercoach_round",
+  "rounds": [
+    "OR",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24"
+  ],
+  "mn": {
+    "4": 5018,
+    "5": 5044,
+    "6": 5021,
+    "7": 5024,
+    "8": 4996,
+    "9": 4968,
+    "10": 4965,
+    "11": 4983,
+    "12": 4865,
+    "13": 4963,
+    "14": 4931,
+    "15": 4959,
+    "16": 4878,
+    "17": 4893,
+    "18": 4943,
+    "19": 4875,
+    "20": 4872,
+    "21": 4868,
+    "22": 4874
+  },
+  "file": "season2026.csv",
+  "byes": {
+    "0": [
+      "Bombers",
+      "Crows",
+      "Demons",
+      "Dockers",
+      "Eagles",
+      "Kangaroos",
+      "Power",
+      "Tigers"
+    ],
+    "2": [
+      "Blues",
+      "Cats",
+      "Lions",
+      "Magpies"
+    ],
+    "3": [
+      "Bulldogs",
+      "Hawks",
+      "Suns",
+      "Swans"
+    ],
+    "4": [
+      "Giants",
+      "Saints"
+    ],
+    "12": [
+      "Crows",
+      "Kangaroos",
+      "Power",
+      "Suns"
+    ],
+    "13": [
+      "Giants",
+      "Tigers"
+    ],
+    "14": [
+      "Blues",
+      "Dockers",
+      "Hawks",
+      "Magpies"
+    ],
+    "15": [
+      "Bombers",
+      "Eagles",
+      "Lions",
+      "Swans"
+    ],
+    "16": [
+      "Bulldogs",
+      "Cats",
+      "Demons",
+      "Saints"
+    ]
+  }
+}
