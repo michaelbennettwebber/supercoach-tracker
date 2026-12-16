@@ -12,7 +12,7 @@
 :root{color-scheme:dark;
 --bg:#323233;--ink:#f2f2ef;--mute:#b4b5b1;
 --line:#4a4b4c;--soft:#3d3e3f;
---field:#00a651;--fieldink:#ffffff;
+--field:#ffd400;--fieldink:#111111;
 --up:#3ee07f;--down:#ff7a6b;--hi:#f2d43d;--bar:#6b6d6e}
 
 *{box-sizing:border-box;min-width:0}
@@ -57,7 +57,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .nm{font-weight:600}
 .sub{color:var(--mute);font-size:13px}
 .up{color:var(--up)}.down{color:var(--down)}
-.addp{width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);font:700 16px/1 Barlow,sans-serif;cursor:pointer;padding:0;margin-inline-end:2px;vertical-align:middle}.addp:hover{background:var(--field);color:#fff}.addp.in{background:var(--field);color:#fff}
+.addp{width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);font:700 16px/1 Barlow,sans-serif;cursor:pointer;padding:0;margin-inline-end:2px;vertical-align:middle}.addp:hover{background:var(--field);color:var(--fieldink)}.addp.in{background:var(--field);color:var(--fieldink)}
 .addmenu{position:absolute;z-index:50;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.addmenu p{margin:0 0 8px}.addmenu button{display:block;width:100%;text-align:start;min-height:40px;margin-top:4px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}.addmenu button:hover:not([disabled]){border-color:var(--field)}.addmenu button[disabled]{opacity:.45;cursor:not-allowed}
 .star{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;color:var(--mute);min-height:32px}
 .star[aria-pressed=true]{color:#d7a900}
@@ -149,7 +149,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .bench{max-width:760px;margin:22px auto 0;background:var(--soft);border-radius:14px;padding:12px}
 .bench h3{font-size:18px;margin:0 0 8px}
 .bench .frow{flex-wrap:wrap}
-.bench .tok{color:var(--ink)}.bench .tok .nmt{background:var(--field)}.bench .tok.empty .disc{border-color:var(--bar);color:var(--mute)}
+.bench .tok{color:var(--ink)}.bench .tok .nmt{background:var(--field);color:var(--fieldink)}.bench .tok.empty .disc{border-color:var(--bar);color:var(--mute)}
 .bench .tok .mt{border:1px solid var(--line)}
 .pctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:16px 0}
 .pctl label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
@@ -164,7 +164,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .sc:placeholder-shown{border-style:dashed;border-color:var(--line)}
 #ptbl td.rc,#ptbl th.rc{text-align:center;min-width:92px}#ptbl .rc .sc{width:64px;min-height:36px;font-size:15px}#ptbl .pp,#ptbl .pb,#ptbl .pbye{display:block}#ptbl .pp{font-weight:600;margin-top:4px}#ptbl .pb{font-size:12px;color:var(--mute)}#ptbl .pbye{font-size:11px;font-weight:700;color:#fff;background:#c8352a;border-radius:4px;display:inline-block;padding:1px 6px}
 #ptbl tfoot td{font-weight:700;border-top:2px solid var(--line);border-bottom:0}
-.seasons{display:flex;gap:6px;margin:4px 0 10px;position:relative;z-index:1}.seasons .chip{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);min-height:36px}.seasons .chip[aria-pressed=true]{background:#fff;color:var(--field);border-color:#fff}
+.seasons{display:flex;gap:6px;margin:4px 0 10px;position:relative;z-index:1}.seasons .chip{background:rgba(0,0,0,.08);color:#111;border-color:rgba(0,0,0,.35);min-height:36px}.seasons .chip[aria-pressed=true]{background:#111;color:var(--field);border-color:#111}
 .subtabs{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0}
 .bgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bgl{font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--mute);text-transform:uppercase;margin-inline-end:4px}
 .btbl tr.grp td{background:var(--soft);font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--mute);text-align:start;padding:10px 6px}
@@ -189,7 +189,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .tb{border-radius:5px;background:#fff;color:#0e4d32;border-color:#fff}
 .tb.s[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#1a1a00}
 .tok.sel .disc{outline:3px solid var(--hi);outline-offset:2px}
-.bl .tr,.bl .tb{border-color:var(--line);color:var(--ink);background:var(--bg)}.bl .tb{background:var(--field);color:#fff;border-color:var(--field)}
+.bl .tr,.bl .tb{border-color:var(--line);color:var(--ink);background:var(--bg)}.bl .tb{background:var(--field);color:var(--fieldink);border-color:var(--field)}
 .tdot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 12px/1 Barlow,sans-serif;margin-inline-end:6px;vertical-align:middle;border:2px solid}
 .tok.out .tiers,.tok.out .tacts{opacity:1;filter:none}.tok.idle .disc{opacity:.7}
 .trades{margin-top:20px;background:var(--soft);border-radius:12px;padding:14px 16px}
@@ -223,7 +223,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .fl.first{padding-top:clamp(26px,5vw,48px)}.fl.last{padding-bottom:clamp(26px,5vw,48px)}
 .bl{grid-column:2;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px clamp(6px,1.4vw,12px);border-top:1px solid var(--line)}
 .bl.first{border-top:0}
-.bl .tok{color:var(--ink)}.bl .tok .nmt{background:var(--field)}.bl .tok.empty .disc{border-color:var(--bar);color:var(--mute)}.bl .tok .mt{border:1px solid var(--line)}
+.bl .tok{color:var(--ink)}.bl .tok .nmt{background:var(--field);color:var(--fieldink)}.bl .tok.empty .disc{border-color:var(--bar);color:var(--mute)}.bl .tok .mt{border:1px solid var(--line)}
 .bh{grid-column:2;grid-row:1;position:relative;z-index:2;align-self:start;justify-self:center;font:700 14px/1 "Barlow Condensed",sans-serif;color:var(--mute);margin-top:6px}
 .bl.first{padding-top:24px}
 @media(max-width:560px){.tok{width:clamp(58px,19vw,72px)}.bl .tok{width:62px}.tok .nmt{font-size:12px}.tok .mt{font-size:12px}}
