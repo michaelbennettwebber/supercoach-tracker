@@ -77,6 +77,8 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;position:relative;z-index:1}.brand span{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .drsc{display:inline-grid;place-items:center;background:#111;color:var(--field);font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:8px;text-decoration:none;transform:rotate(-4deg)}
 .drlinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}.drlinks b{color:var(--field);font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}.drlinks a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--field);padding-bottom:1px}
+.tview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+#tltbl td{font-variant-numeric:tabular-nums}#tltbl tbody tr[data-open]{cursor:pointer}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 .kv div{background:var(--soft);border-radius:10px;padding:8px 10px}
 .kv b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -315,7 +317,9 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
 <div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric"></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
+<div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select></div>
 <div class="pitch" id="ground"></div>
+<div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
 <div id="tpanel"></div>
 <details class="rules"><summary>Salary cap and squad rules</summary>
 <p class="sub">Set to the 2026 SuperCoach Classic rules ($10m cap; 6+2 defenders, 8+3 midfielders, 2+1 rucks, 6+2 forwards, 1 flex). Adjust if the 2027 rules change.</p>
@@ -606,7 +610,7 @@ function fillPicker(){
 function teamFigs(){
   const ids=allIds(),val=teamVal(),left=T.rules.cap-val;
   let score=0;for(const[l]of LINES){T.lines[l].slice(0,T.rules[l][0]).forEach(id=>{const p=id&&byId(id);if(p){const e=expect(p)||0;score+=e*(T.cap===id?2:1)}})}
-  const chg=ids.reduce((s,id)=>s+(proj(byId(id))||0),0);
+  const chg=ids.reduce((s,id)=>{const p=byId(id);return s+(p?proj(p)||0:0)},0);
   const total=LINES.reduce((s,[l])=>s+size(l),0);
   $("#tfigs").innerHTML='<div><b>'+money(val)+'</b><span>squad value</span></div><div><b class="'+(left<0?"down":"")+'">'+money(left)+'</b><span>cash left under the cap</span></div><div><b>'+ids.length+' / '+total+'</b><span>players picked</span></div><div><b>'+Math.round(score)+'</b><span>expected on-field score'+(T.cap?" (captain doubled)":"")+'</span></div><div><b class="'+(chg>0?"up":chg<0?"down":"")+'">'+signed(chg)+'</b><span>projected squad value change</span></div>';
 }
@@ -621,9 +625,22 @@ function groundHtml(tk){
     g+='<div class="bl'+cls+'" style="grid-row:'+row+'">'+(b||(l==="FLEX"?'':'<span class="sub">–</span>'))+'</div>'});
   return g;
 }
+let tview=store.get("sc.tview","oval"),tfilter=store.get("sc.tfilter","all");
+function listRows(){
+  let b='';const pre=P.some(p=>p.prevOnly)&&!P.some(p=>p.games);
+  for(const[l,n]of LINES){const f=T.rules[l][0];const rows=(T.lines[l]||[]).map((id,i)=>{const bench=l!=="FLEX"&&i>=f;if(tfilter==="field"&&bench||tfilter==="bench"&&!bench)return "";const p=id&&byId(id);if(!p)return "";
+    const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg,tot=po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0),r=roleNow(p);
+    const last=po?"–":(p.s[p.s.length-1]==null?'<span class="sub">DNP</span>':p.s[p.s.length-1]);
+    return '<tr data-open="'+esc(id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+p.pos.map(x=>POS[x]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td><td>'+last+'</td><td>'+(g||"–")+'</td><td>'+(tot!=null&&g?tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(avg)+'</td><td>'+(po?"–":f1(p.l3))+'</td><td>'+(po?"–":f1(p.l5))+'</td><td>'+(avg?Math.round(p.price/avg).toLocaleString("en-AU"):"–")+'</td><td>'+(r&&r.cba!=null?Math.round(r.cba)+"%":"–")+'</td><td>'+(r&&r.kiTot?r.ki.toFixed(1):"–")+'</td></tr>'}).join("");
+    if(rows)b+='<tr class="grp"><td colspan="10">'+n.toUpperCase()+'</td></tr>'+rows}
+  $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players picked yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
+  $("#tlnote").textContent=pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. $ per point is price divided by average.":"$ per point is price divided by season average. CBA % and kick-ins are per game.";
+}
 function renderTeam(){
   if(!P.length)return;teamFigs();
   $("#tmetric").innerHTML='<span class="sub">Show:</span>'+[["price","Price"],["avg","Average"],["be","Breakeven"],["proj","Proj. change"]].map(([k,l])=>'<button class="chip" data-metric="'+k+'" aria-pressed="'+(tmetric===k)+'">'+l+'</button>').join("");
+  document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=tview!=="list";
+  $("#ground").hidden=tview==="list";$("#tlist").hidden=tview!=="list";$("#tmetric").style.visibility=tview==="list"?"hidden":"";if(tview==="list")listRows();
   $("#ground").innerHTML=groundHtml(tok);
   $("#tpanel").innerHTML=panelHtml();
   if(tsel&&!T.lines[tsel.l][tsel.i]){fillPicker();$("#pq")?.focus({preventScroll:true})}
@@ -648,8 +665,10 @@ async function copy2026(){
 }
 function bindTeam(){
   const v=$("#v-team");
+  $("#tfilter").addEventListener("change",e=>{tfilter=e.target.value;store.set("sc.tfilter",tfilter);renderTeam()});
   v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open]");if(!t)return;const d=t.dataset;
     if(t.id==="tsort"){sortByPrice(T.lines);tsel=null;changed();return}
+    if(d.tview){tview=d.tview;store.set("sc.tview",tview);renderTeam();return}
     if(d.copy26){copy2026();return}
     if(d.metric){tmetric=d.metric;store.set("sc.tmetric",tmetric);renderTeam();return}
     if(d.slot){const[l,i]=d.slot.split(":");tsel=tsel&&tsel.l===l&&tsel.i===+i?null:{l,i:+i};openPick=tsel&&!T.lines[l][+i]?l:null;renderTeam();if(tsel)$("#tpanel").scrollIntoView({block:"nearest"});return}
