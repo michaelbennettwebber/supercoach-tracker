@@ -241,7 +241,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <div class="wrap">
 <div class="brand"><a class="drsc" href="https://doctorsupercoach.com.au/en-aud" target="_blank" rel="noopener">DRSC</a><span>Doctor SuperCoach</span></div>
 <h1>SuperCoach Tracker</h1>
-<div class="seasons" role="group" aria-label="Season"><button class="chip" data-season="2027" aria-pressed="false">2027 planner</button><button class="chip" data-season="2026" aria-pressed="false">2026 season</button></div>
+
 <p class="status" id="status">Loading player data…</p>
 <div class="figs" id="figs"></div>
 </div>
@@ -373,7 +373,7 @@ const r100=v=>Math.round(v/100)*100;
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const f1=v=>v==null?"–":v.toFixed(1);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SEASON=+store.get("sc.season",2027)===2026?2026:2027,SFX=SEASON===2026?"":"27";
+const SEASON=2027,SFX="27";
 
 let META,P=[],MN=5000,sel=null,shown=50,ks=[];
 const st=Object.assign({pos:"",team:"",mode:"l3",q:"",watch:false,sort:"price",dir:-1},store.get("sc.ui",{}));
@@ -585,7 +585,7 @@ function tok(l,i){
 function chunk(n){if(n<=4)return [n];const a=Math.ceil(n/2);return [a,n-a]}
 function fieldRows(l,tk=tok){const f=T.rules[l][0];let i=0;return chunk(f).filter(k=>k>0).map(k=>{let s='<div class="frow">';for(let j=0;j<k;j++)s+=tk(l,i++);return s+'</div>'}).join("")}
 function panelHtml(){
-  if(!tsel&&SEASON===2027&&!allIds().length)return '<div class="card"><h3>Pick your 2027 squad</h3><p class="sub">Tap a + to add players at their 2027 prices, or start from your 2026 squad and trade from there.</p><button class="btn confirm" data-copy26="1">Start from my 2026 squad</button><p class="sub" id="copyMsg"></p></div>';
+  if(!tsel&&SEASON===2027&&!allIds().length)return '<div class="card"><h3>Pick your 2027 squad</h3><p class="sub">Tap a + on any spot below, or use the + next to a player on the Players page, to add them at their 2027 prices.</p></div>';
   if(!tsel)return '<p class="sub">Tap a player to captain, bench or swap them, or tap a + to add someone.</p>';
   const {l,i}=tsel,id=T.lines[l][i],p=id&&byId(id),f=T.rules[l][0];
   if(!p)return '<h3>Add a '+(l==="FLEX"?"flex player (any position)":{DE:"defender",MI:"midfielder",RU:"ruck",FO:"forward"}[l])+(l!=="FLEX"&&i>=f?" to the bench":"")+'</h3>'+pickerHtml(l);
