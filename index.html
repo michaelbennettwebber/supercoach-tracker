@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SuperCoach tracker</title>
+<title>Doctor SuperCoach Tracker</title>
 <meta name="claude:search" content="An AFL SuperCoach fantasy football tracker covering every player's round-by-round scores, form trends, breakevens and projected price changes. Filter by position or team, search a player, keep a watchlist, try what-if scores to see where a price would move, and build your own squad on a My team page laid out on an oval with club-coloured player discs, bench beside each line, value, cash under the cap, captain and projected price changes, a Bye planner with a sub-tab per bye round: plan trades in and out with prices and cash in the bank carried forward, type projected scores per player for a projected team score, see which clubs sit out with bye players greyed on the oval and a count of scoring players, plus a Price projections page listing the squad with an editable next score per player that recalculates each projected price from the magic number. Laid out like a footy scoreboard with a green oval band, a sortable player table and a score chart for each player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +74,9 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .rstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:2px;font-size:11px;text-align:center}
 .rstrip .rl{display:block;color:var(--mute)}.rstrip b{display:block;border-radius:4px;padding:2px 0;font-weight:600;min-height:1.4em}.rstrip i{display:block;font-style:normal;color:var(--mute);min-height:1.3em}
 .tmbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;position:relative;z-index:1}.brand span{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.drsc{display:inline-grid;place-items:center;background:#111;color:var(--field);font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:8px;text-decoration:none;transform:rotate(-4deg)}
+.drlinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}.drlinks b{color:var(--field);font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}.drlinks a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--field);padding-bottom:1px}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 .kv div{background:var(--soft);border-radius:10px;padding:8px 10px}
 .kv b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -236,7 +239,8 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <header class="band">
 <svg class="oval" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="150" rx="190" ry="140" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="200" cy="150" rx="60" ry="45" fill="none" stroke="#fff" stroke-width="4"/><rect x="185" y="120" width="30" height="60" fill="none" stroke="#fff" stroke-width="4"/><line x1="200" y1="10" x2="200" y2="290" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg>
 <div class="wrap">
-<h1>SuperCoach tracker</h1>
+<div class="brand"><a class="drsc" href="https://doctorsupercoach.com.au/en-aud" target="_blank" rel="noopener">DRSC</a><span>Doctor SuperCoach</span></div>
+<h1>SuperCoach Tracker</h1>
 <div class="seasons" role="group" aria-label="Season"><button class="chip" data-season="2027" aria-pressed="false">2027 planner</button><button class="chip" data-season="2026" aria-pressed="false">2026 season</button></div>
 <p class="status" id="status">Loading player data…</p>
 <div class="figs" id="figs"></div>
@@ -354,6 +358,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 </main>
 
 <footer class="band">
+<div class="wrap"><div class="drlinks"><b>Doctor SuperCoach</b><a href="https://youtube.com/channel/UCSd2ggn2tf-wzNuoQne-Jpw" target="_blank" rel="noopener">YouTube</a><a href="https://linktr.ee/DoctorSupercoachLatestEpisode" target="_blank" rel="noopener">Latest podcast</a><a href="https://www.patreon.com/doctorsupercoach" target="_blank" rel="noopener">Patreon</a><a href="https://doctorsupercoach.com.au/en-aud/collections/all" target="_blank" rel="noopener">Merch</a><a href="https://linktr.ee/doctorsupercoach" target="_blank" rel="noopener">All links</a></div></div>
 <div class="wrap" id="foot"></div>
 </footer>
 
