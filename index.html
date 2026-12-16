@@ -235,24 +235,38 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 #tpanel{max-width:900px;margin:16px auto 0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
-#gate[hidden]{display:none}
-#gate form{width:100%;max-width:360px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:grid;gap:12px}
-#gate h2{margin:4px 0 0;font-size:1.5rem}
-#gate p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.4}
-#gate label{display:grid;gap:5px;font-size:.85rem;color:var(--mute)}
-#gate input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-#gate input:focus{outline:2px solid var(--field);outline-offset:1px}
-#gate button{font:inherit;font-weight:700;padding:11px;border:0;border-radius:8px;background:var(--field);color:var(--fieldink);cursor:pointer}
-#gate button:disabled{opacity:.6;cursor:wait}
-#gateErr{color:var(--down)!important;min-height:1.2em}
-.acct{position:absolute;top:12px;right:16px;display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--mute);z-index:2}
-.acct button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.acct button:hover{border-color:var(--field)}
+#gate,#pw{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate[hidden],#pw[hidden]{display:none}
+#gate form,#pw form{width:100%;max-width:360px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:grid;gap:12px}
+#gate h2,#pw h2{margin:4px 0 0;font-size:1.5rem}
+#gate p,#pw p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.4}
+#gate label,#pw label{display:grid;gap:5px;font-size:.85rem;color:var(--mute)}
+#gate input,#pw input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#gate input:focus,#pw input:focus{outline:2px solid var(--field);outline-offset:1px}
+#gate button,#pw button{font:inherit;font-weight:700;padding:11px;border:0;border-radius:8px;background:var(--field);color:var(--fieldink);cursor:pointer}
+#gate button:disabled,#pw button:disabled{opacity:.6;cursor:wait}
+#gateErr,#pwMsg{color:var(--down)!important;min-height:1.2em}
+.acct{position:absolute;top:12px;right:16px;display:flex;gap:10px;align-items:center;font-size:.8rem;font-weight:600;color:var(--fieldink);z-index:2}
+.acct button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.45);background:transparent;color:var(--fieldink);cursor:pointer}
+.acct button:hover{background:rgba(0,0,0,.1)}
 @media(max-width:600px){.acct span{display:none}}
+#pw{background:rgba(20,20,20,.75)}
+#pw .row{display:flex;gap:8px}#pw .row button{flex:1}
+#pw button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#pwMsg.ok{color:var(--up)!important}
+#pw [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div id="pw" hidden><form id="pwForm" autocomplete="off">
+<h2 id="pwTitle">Change password</h2>
+<p id="pwIntro" hidden>Welcome! Your login was set up for you, so please choose your own password before you start.</p>
+<label id="pwOldL">Current password<input type="password" id="pwOld" autocomplete="current-password" required></label>
+<label>New password<input type="password" id="pwNew" autocomplete="new-password" minlength="6" required></label>
+<label>New password again<input type="password" id="pwNew2" autocomplete="new-password" minlength="6" required></label>
+<p id="pwMsg" role="alert"></p>
+<div class="row"><button type="button" class="ghost" id="pwCancel">Cancel</button><button type="submit" id="pwBtn">Save password</button></div>
+</form></div>
 <div id="gate" hidden><form id="gateForm" autocomplete="on">
 <div class="brand"><span class="drsc">DRSC</span><span>Doctor SuperCoach</span></div>
 <h2>SuperCoach Tracker</h2>
@@ -264,7 +278,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <p>No login yet? Ask the Doctor SuperCoach team for one.</p>
 </form></div>
 <header class="band">
-<div class="acct" id="acct" hidden><span id="acctEmail"></span><button type="button" id="signOut">Sign out</button></div>
+<div class="acct" id="acct" hidden><span id="acctEmail"></span><button type="button" id="pwOpen">Change password</button><button type="button" id="signOut">Sign out</button></div>
 <svg class="oval" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="150" rx="190" ry="140" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="200" cy="150" rx="60" ry="45" fill="none" stroke="#fff" stroke-width="4"/><rect x="185" y="120" width="30" height="60" fill="none" stroke="#fff" stroke-width="4"/><line x1="200" y1="10" x2="200" y2="290" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg>
 <div class="wrap">
 <div class="brand"><a class="drsc" href="https://doctorsupercoach.com.au/en-aud" target="_blank" rel="noopener">DRSC</a><span>Doctor SuperCoach</span></div>
@@ -397,7 +411,7 @@ const URL_="https://rfmpwppekluowtywuvrd.supabase.co",KEY="sb_publishable_ik_mI1
 const HOSTED=/github\.io$/.test(location.hostname)||/[?&]auth=1/.test(location.search);
 const SB={s:null,busy:null,
   load(){try{this.s=JSON.parse(localStorage.getItem("sc.sb")||"null")}catch(e){this.s=null}},
-  keep(j){this.s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id};try{localStorage.setItem("sc.sb",JSON.stringify(this.s))}catch(e){}},
+  keep(j){const md=(j.user&&j.user.user_metadata)||{};this.s={pwSet:!!md.pw_set,at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id};try{localStorage.setItem("sc.sb",JSON.stringify(this.s))}catch(e){}},
   async auth(body,grant){const r=await fetch(URL_+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error_description||j.msg||j.message||"Sign-in failed");e.status=r.status;throw e}this.keep(j);return j},
   signIn(email,password){return this.auth({email,password},"password")},
   async token(){if(!this.s)throw new Error("signed out");if(Date.now()>this.s.exp-60000){if(!this.busy)this.busy=this.auth({refresh_token:this.s.rt},"refresh_token").catch(e=>{if(e.status>=400&&e.status<500)SB.expired();throw e}).finally(()=>{this.busy=null});await this.busy}return this.s.at},
@@ -405,12 +419,30 @@ const SB={s:null,busy:null,
   doc(name){return{
     get:async()=>{const r=await SB.req("user_data?select=data&doc=eq."+encodeURIComponent(name));const a=await r.json();return{exists:a.length>0&&a[0].data!=null,data:()=>a[0]&&a[0].data,metadata:{fromCache:false}}},
     set:async v=>{await SB.req("user_data?on_conflict=user_id,doc",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:SB.s.uid,doc:name,data:v,updated_at:new Date().toISOString()})})}}},
+  async changePassword(oldPw,newPw){const em=this.s.email;await this.auth({email:em,password:oldPw},"password").catch(e=>{throw new Error(e.status===400?"Your current password isn't right.":e.message)});const at=await this.token();const r=await fetch(URL_+"/auth/v1/user",{method:"PUT",headers:{apikey:KEY,Authorization:"Bearer "+at,"Content-Type":"application/json"},body:JSON.stringify({password:newPw,data:{pw_set:true}})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||"Couldn't change the password.")},
   clearLocal(){["sc.sb","sc.team27","sc.plan27","sc.pscores527","sc.watch","sc.ui"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})},
   async signOut(){const at=this.s&&this.s.at;try{if(at)await fetch(URL_+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+at}})}catch(e){}this.s=null;this.clearLocal();location.reload()},
   expired(){this.s=null;try{localStorage.removeItem("sc.sb")}catch(e){}const n=document.getElementById("teamNote");if(n)n.textContent="Your sign-in has expired. Refresh the page to sign in again."}
 };
 function importFromHash(){const m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/);if(!m)return;try{const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(j.team)localStorage.setItem("sc.team27",JSON.stringify(j.team));if(j.plan)localStorage.setItem("sc.plan27",JSON.stringify(j.plan))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#my-team")}
-function showAcct(){const a=document.getElementById("acct");if(!a||!SB.s)return;document.getElementById("acctEmail").textContent=(SB.s.email||"").replace("@drsctracker.com","");a.hidden=false;document.getElementById("signOut").onclick=()=>SB.signOut()}
+function showAcct(firstPw){const a=document.getElementById("acct");if(!a||!SB.s)return;document.getElementById("acctEmail").textContent=(SB.s.email||"").replace("@drsctracker.com","");a.hidden=false;document.getElementById("signOut").onclick=()=>SB.signOut();
+  const pw=document.getElementById("pw"),pf=document.getElementById("pwForm"),msg=document.getElementById("pwMsg"),pb=document.getElementById("pwBtn");
+  let first=null;
+  const openPw=fp=>{first=fp||null;pf.reset();msg.textContent="";msg.className="";pb.disabled=false;
+    document.getElementById("pwTitle").textContent=first?"Choose your password":"Change password";document.getElementById("pwIntro").hidden=!first;
+    document.getElementById("pwOldL").hidden=!!first;document.getElementById("pwOld").required=!first;document.getElementById("pwCancel").hidden=!!first;
+    pw.hidden=false;document.getElementById(first?"pwNew":"pwOld").focus()};
+  document.getElementById("pwOpen").onclick=()=>openPw();
+  document.getElementById("pwCancel").onclick=()=>{pw.hidden=true};
+  pw.addEventListener("keydown",e=>{if(e.key==="Escape"&&!first)pw.hidden=true});
+  if(firstPw&&!SB.s.pwSet)openPw(firstPw);
+  pf.onsubmit=async ev=>{ev.preventDefault();msg.className="";const o=first||document.getElementById("pwOld").value,n=document.getElementById("pwNew").value,n2=document.getElementById("pwNew2").value;
+    if(n!==n2){msg.textContent="The two new passwords don't match.";return}
+    if(n.length<6){msg.textContent="Use at least 6 characters.";return}
+    if(n===o){msg.textContent="Pick a password different from your current one.";return}
+    pb.disabled=true;msg.textContent="Saving…";
+    try{await SB.changePassword(o,n);first=null;msg.className="ok";msg.textContent="Password changed. Use it next time you sign in.";setTimeout(()=>{pw.hidden=true},1800)}
+    catch(e){msg.textContent=e.message==="Failed to fetch"?"Couldn't reach the sign-in service. Try again.":e.message;pb.disabled=false}}}
 window.SB=null;
 window.__gateReady=function(run){
   if(!HOSTED){run();return}
@@ -419,7 +451,7 @@ window.__gateReady=function(run){
   const g=document.getElementById("gate"),f=document.getElementById("gateForm"),err=document.getElementById("gateErr"),btn=document.getElementById("gBtn");
   g.hidden=false;document.getElementById("gEmail").focus();
   f.addEventListener("submit",async ev=>{ev.preventDefault();err.textContent="";btn.disabled=true;btn.textContent="Signing in…";
-    try{SB.clearLocal();let lg=document.getElementById("gEmail").value.trim().toLowerCase();if(!lg.includes("@"))lg+="@drsctracker.com";await SB.signIn(lg,document.getElementById("gPass").value);window.SB=SB;g.hidden=true;importFromHash();showAcct();run()}
+    try{SB.clearLocal();let lg=document.getElementById("gEmail").value.trim().toLowerCase();if(!lg.includes("@"))lg+="@drsctracker.com";await SB.signIn(lg,document.getElementById("gPass").value);const typed=document.getElementById("gPass").value;window.SB=SB;g.hidden=true;importFromHash();showAcct(typed);run()}
     catch(e){err.textContent=/invalid/i.test(e.message)?"That login name and password don't match. Check them and try again.":e.message==="Failed to fetch"?"Couldn't reach the sign-in service. Check your connection and try again.":e.message;btn.disabled=false;btn.textContent="Sign in"}});
 };
 })();
