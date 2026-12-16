@@ -78,7 +78,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .drsc{display:inline-grid;place-items:center;background:#111;color:var(--field);font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:8px;text-decoration:none;transform:rotate(-4deg)}
 .drlinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}.drlinks b{color:var(--field);font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}.drlinks a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--field);padding-bottom:1px}
 .tview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-#tltbl td{font-variant-numeric:tabular-nums}#tltbl tbody tr[data-open]{cursor:pointer}
+#tltbl td{font-variant-numeric:tabular-nums}.thb{all:unset;cursor:pointer;font:inherit;color:inherit}.thb:focus-visible{outline:2px solid var(--field);outline-offset:2px}#tltbl th[aria-sort] .thb{color:var(--field)}#tltbl tbody tr[data-open]{cursor:pointer}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 .kv div{background:var(--soft);border-radius:10px;padding:8px 10px}
 .kv b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif}
@@ -626,15 +626,20 @@ function groundHtml(tk){
   return g;
 }
 let tview=store.get("sc.tview","oval"),tfilter=store.get("sc.tfilter","all");
+let tlsort=store.get("sc.tlsort",null);
+const TLCOLS=[["name","Player"],["last","Last rd"],["g","Played"],["tot","Total"],["avg","Avg"],["l3","3 Rd avg"],["l5","5 Rd avg"],["ppt","$ per point"],["cba","CBA %"],["ki","Kick-ins"]];
 function listRows(){
-  let b='';const pre=P.some(p=>p.prevOnly)&&!P.some(p=>p.games);
-  for(const[l,n]of LINES){const f=T.rules[l][0];const rows=(T.lines[l]||[]).map((id,i)=>{const bench=l!=="FLEX"&&i>=f;if(tfilter==="field"&&bench||tfilter==="bench"&&!bench)return "";const p=id&&byId(id);if(!p)return "";
-    const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg,tot=po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0),r=roleNow(p);
-    const last=po?"–":(p.s[p.s.length-1]==null?'<span class="sub">DNP</span>':p.s[p.s.length-1]);
-    return '<tr data-open="'+esc(id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+p.pos.map(x=>POS[x]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td><td>'+last+'</td><td>'+(g||"–")+'</td><td>'+(tot!=null&&g?tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(avg)+'</td><td>'+(po?"–":f1(p.l3))+'</td><td>'+(po?"–":f1(p.l5))+'</td><td>'+(avg?Math.round(p.price/avg).toLocaleString("en-AU"):"–")+'</td><td>'+(r&&r.cba!=null?Math.round(r.cba)+"%":"–")+'</td><td>'+(r&&r.kiTot?r.ki.toFixed(1):"–")+'</td></tr>'}).join("");
-    if(rows)b+='<tr class="grp"><td colspan="10">'+n.toUpperCase()+'</td></tr>'+rows}
+  const pre=P.some(p=>p.prevOnly)&&!P.some(p=>p.games),items=[];
+  for(const[l,n]of LINES){const f=T.rules[l][0];(T.lines[l]||[]).forEach((id,i)=>{const bench=l!=="FLEX"&&i>=f;if(tfilter==="field"&&bench||tfilter==="bench"&&!bench)return;const p=id&&byId(id);if(!p)return;
+    const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg,r=roleNow(p),lastv=po?null:p.s[p.s.length-1];
+    items.push({id,p,l,n,bench,po,name:p.name,last:lastv,g:g||null,tot:g?(po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0)):null,avg,l3:po?null:p.l3,l5:po?null:p.l5,ppt:avg?Math.round(p.price/avg):null,cba:r&&r.cba!=null?r.cba:null,ki:r&&r.kiTot?r.ki:null})})}
+  const row=x=>{const p=x.p;return '<tr data-open="'+esc(x.id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(x.bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+(tlsort?x.n.replace(/s$/,"")+' · ':'')+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td><td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(x.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td><td>'+(x.cba!=null?Math.round(x.cba)+"%":"–")+'</td><td>'+(x.ki!=null?x.ki.toFixed(1):"–")+'</td></tr>'};
+  $("#tltbl thead").innerHTML='<tr>'+TLCOLS.map(([k,t])=>'<th data-tls="'+k+'"'+(tlsort&&tlsort.k===k?' aria-sort="'+(tlsort.d>0?"ascending":"descending")+'"':'')+'><button class="thb">'+t+(tlsort&&tlsort.k===k?(tlsort.d>0?" ▲":" ▼"):"")+'</button></th>').join("")+'</tr>';
+  let b='';
+  if(tlsort){const{k,d}=tlsort;items.sort((a,c)=>{const x=a[k],y=c[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});b=items.map(row).join("")}
+  else for(const[l,n]of LINES){const g=items.filter(x=>x.l===l);if(g.length)b+='<tr class="grp"><td colspan="10">'+n.toUpperCase()+'</td></tr>'+g.map(row).join("")}
   $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players picked yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
-  $("#tlnote").textContent=pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. $ per point is price divided by average.":"$ per point is price divided by season average. CBA % and kick-ins are per game.";
+  $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.";
 }
 function renderTeam(){
   if(!P.length)return;teamFigs();
@@ -665,6 +670,8 @@ async function copy2026(){
 }
 function bindTeam(){
   const v=$("#v-team");
+  $("#tltbl").addEventListener("click",e=>{const th=e.target.closest("[data-tls]");if(!th)return;e.stopPropagation();const k=th.dataset.tls,dflt=k==="name"?1:-1;
+    tlsort=!tlsort||tlsort.k!==k?{k,d:dflt}:tlsort.d===dflt?{k,d:-dflt}:null;store.set("sc.tlsort",tlsort);listRows()});
   $("#tfilter").addEventListener("change",e=>{tfilter=e.target.value;store.set("sc.tfilter",tfilter);renderTeam()});
   v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open]");if(!t)return;const d=t.dataset;
     if(t.id==="tsort"){sortByPrice(T.lines);tsel=null;changed();return}
