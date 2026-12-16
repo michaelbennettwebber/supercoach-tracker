@@ -24,7 +24,7 @@ h2{font-size:clamp(26px,3.6vw,34px);line-height:1.1;margin:0 0 6px}
 h3{font-size:22px;margin:0 0 8px;line-height:1.1}
 p{margin:0 0 10px;max-width:68ch}
 a{color:inherit}
-.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.band{position:relative;padding:clamp(24px,4vw,48px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{background:var(--field);color:var(--fieldink);position:relative;overflow:hidden}
 header .wrap{position:relative}
@@ -235,10 +235,36 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 #tpanel{max-width:900px;margin:16px auto 0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate[hidden]{display:none}
+#gate form{width:100%;max-width:360px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:grid;gap:12px}
+#gate h2{margin:4px 0 0;font-size:1.5rem}
+#gate p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.4}
+#gate label{display:grid;gap:5px;font-size:.85rem;color:var(--mute)}
+#gate input{font:inherit;font-size:1rem;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#gate input:focus{outline:2px solid var(--field);outline-offset:1px}
+#gate button{font:inherit;font-weight:700;padding:11px;border:0;border-radius:8px;background:var(--field);color:var(--fieldink);cursor:pointer}
+#gate button:disabled{opacity:.6;cursor:wait}
+#gateErr{color:var(--down)!important;min-height:1.2em}
+.acct{position:absolute;top:12px;right:16px;display:flex;gap:10px;align-items:center;font-size:.8rem;color:var(--mute);z-index:2}
+.acct button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.acct button:hover{border-color:var(--field)}
+@media(max-width:600px){.acct span{display:none}}
 </style>
 </head>
 <body>
+<div id="gate" hidden><form id="gateForm" autocomplete="on">
+<div class="brand"><span class="drsc">DRSC</span><span>Doctor SuperCoach</span></div>
+<h2>SuperCoach Tracker</h2>
+<p>Sign in to see your team, trades and bye plans on any device.</p>
+<label>Email<input type="email" id="gEmail" autocomplete="username" required></label>
+<label>Password<input type="password" id="gPass" autocomplete="current-password" required></label>
+<button type="submit" id="gBtn">Sign in</button>
+<p id="gateErr" role="alert"></p>
+<p>No login yet? Ask the Doctor SuperCoach team for one.</p>
+</form></div>
 <header class="band">
+<div class="acct" id="acct" hidden><span id="acctEmail"></span><button type="button" id="signOut">Sign out</button></div>
 <svg class="oval" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="150" rx="190" ry="140" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="200" cy="150" rx="60" ry="45" fill="none" stroke="#fff" stroke-width="4"/><rect x="185" y="120" width="30" height="60" fill="none" stroke="#fff" stroke-width="4"/><line x1="200" y1="10" x2="200" y2="290" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg>
 <div class="wrap">
 <div class="brand"><a class="drsc" href="https://doctorsupercoach.com.au/en-aud" target="_blank" rel="noopener">DRSC</a><span>Doctor SuperCoach</span></div>
@@ -366,7 +392,40 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 </footer>
 
 <script>
-{
+(function(){
+const URL_="https://rfmpwppekluowtywuvrd.supabase.co",KEY="sb_publishable_ik_mI1R47WyjiVh7lHICww_0XmH86A-";
+const HOSTED=/github\.io$/.test(location.hostname)||/[?&]auth=1/.test(location.search);
+const SB={s:null,busy:null,
+  load(){try{this.s=JSON.parse(localStorage.getItem("sc.sb")||"null")}catch(e){this.s=null}},
+  keep(j){this.s={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id};try{localStorage.setItem("sc.sb",JSON.stringify(this.s))}catch(e){}},
+  async auth(body,grant){const r=await fetch(URL_+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error_description||j.msg||j.message||"Sign-in failed");e.status=r.status;throw e}this.keep(j);return j},
+  signIn(email,password){return this.auth({email,password},"password")},
+  async token(){if(!this.s)throw new Error("signed out");if(Date.now()>this.s.exp-60000){if(!this.busy)this.busy=this.auth({refresh_token:this.s.rt},"refresh_token").catch(e=>{if(e.status>=400&&e.status<500)SB.expired();throw e}).finally(()=>{this.busy=null});await this.busy}return this.s.at},
+  async req(path,opt){opt=opt||{};const at=await this.token();const r=await fetch(URL_+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:KEY,Authorization:"Bearer "+at,"Content-Type":"application/json"},opt.headers||{})}));if(r.status===401){this.s.exp=0}if(!r.ok)throw new Error("Save failed ("+r.status+")");return r},
+  doc(name){return{
+    get:async()=>{const r=await SB.req("user_data?select=data&doc=eq."+encodeURIComponent(name));const a=await r.json();return{exists:a.length>0&&a[0].data!=null,data:()=>a[0]&&a[0].data,metadata:{fromCache:false}}},
+    set:async v=>{await SB.req("user_data?on_conflict=user_id,doc",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:SB.s.uid,doc:name,data:v,updated_at:new Date().toISOString()})})}}},
+  clearLocal(){["sc.sb","sc.team27","sc.plan27","sc.pscores527","sc.watch","sc.ui"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}})},
+  async signOut(){const at=this.s&&this.s.at;try{if(at)await fetch(URL_+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+at}})}catch(e){}this.s=null;this.clearLocal();location.reload()},
+  expired(){this.s=null;try{localStorage.removeItem("sc.sb")}catch(e){}const n=document.getElementById("teamNote");if(n)n.textContent="Your sign-in has expired. Refresh the page to sign in again."}
+};
+function importFromHash(){const m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/);if(!m)return;try{const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(j.team)localStorage.setItem("sc.team27",JSON.stringify(j.team));if(j.plan)localStorage.setItem("sc.plan27",JSON.stringify(j.plan))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#my-team")}
+function showAcct(){const a=document.getElementById("acct");if(!a||!SB.s)return;document.getElementById("acctEmail").textContent=SB.s.email||"";a.hidden=false;document.getElementById("signOut").onclick=()=>SB.signOut()}
+window.SB=null;
+window.__gateReady=function(run){
+  if(!HOSTED){run();return}
+  SB.load();
+  if(SB.s){window.SB=SB;importFromHash();showAcct();run();return}
+  const g=document.getElementById("gate"),f=document.getElementById("gateForm"),err=document.getElementById("gateErr"),btn=document.getElementById("gBtn");
+  g.hidden=false;document.getElementById("gEmail").focus();
+  f.addEventListener("submit",async ev=>{ev.preventDefault();err.textContent="";btn.disabled=true;btn.textContent="Signing in…";
+    try{SB.clearLocal();await SB.signIn(document.getElementById("gEmail").value.trim(),document.getElementById("gPass").value);window.SB=SB;g.hidden=true;importFromHash();showAcct();run()}
+    catch(e){err.textContent=/invalid/i.test(e.message)?"That email and password don't match. Check them and try again.":e.message==="Failed to fetch"?"Couldn't reach the sign-in service. Check your connection and try again.":e.message;btn.disabled=false;btn.textContent="Sign in"}});
+};
+})();
+</script>
+<script>
+function runApp(){
 const POS={DE:"Def",MI:"Mid",RU:"Ruc",FO:"Fwd"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -928,10 +987,12 @@ function bindPrices(){
 function route(){const h=location.hash,t=h==="#my-team",pr=h==="#prices",tp=h==="#trades",by=h==="#byes"||tp;if(by){const m=tp?"all":"byes";if(m!==PMODE){PMODE=m;bsel=null}}$("#v-team").hidden=!t;$("#v-prices").hidden=!pr;$("#v-byes").hidden=!by;$("#v-players").hidden=t||pr||by;[["#t-team",t],["#t-prices",pr],["#t-trades",tp],["#t-byes",by&&!tp],["#t-players",!t&&!pr&&!by]].forEach(([q,on])=>on?$(q).setAttribute("aria-current","page"):$(q).removeAttribute("aria-current"));if(t)renderTeam();if(pr)renderPrices();if(by)renderByes()}
 let ROOT=null;
 async function connectDb(){
-  try{const c=window.claude;if(!c||!c.use)return;db=await c.use("db");if(!db)return;
+  try{const c=window.claude;
+    if(window.SB&&window.SB.s){db=window.SB;ROOT=""}
+    else{if(!c||!c.use)return;db=await c.use("db");if(!db)return;
     let u=null;try{u=await c.use("user")}catch(e){}
     const own=u?(await u.isOwner())??false:false;
-    if(own)ROOT="team/";else{const id=u?await u.id():null;if(!id){db=null;return}ROOT="data/users/"+id+"/"}
+    if(own)ROOT="team/";else{const id=u?await u.id():null;if(!id){db=null;return}ROOT="data/users/"+id+"/"}}
     const snap=await db.doc(ROOT+"main"+SFX).get();
     if(snap.exists){const d=snap.data();T=JSON.parse(JSON.stringify(Object.assign({},T,d)));T.rules=Object.assign(JSON.parse(JSON.stringify(DEF_RULES)),T.rules||{});}
     else if(!snap.metadata||snap.metadata.fromCache===false){dbReady=true;if(allIds().length)persist()}
@@ -967,6 +1028,7 @@ async function start(){
 }
 start();
 }
+window.__gateReady(runApp);
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </body>
