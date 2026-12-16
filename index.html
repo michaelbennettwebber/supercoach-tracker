@@ -64,7 +64,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .spark i.hot{background:var(--up)}
 .more{margin-top:12px}
 .card{border:1px solid var(--line);border-radius:14px;padding:18px}
-@media(min-width:961px){#detail{position:sticky;top:12px}}
+@media(min-width:961px){#detail{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}}
 .dhead{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .price{font:700 40px/1 "Barlow Condensed",sans-serif}
 .roles{margin-top:14px}.roles h4{margin:0 0 6px;font:700 18px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
@@ -443,7 +443,7 @@ function renderTable(){
 }
 
 function renderDetail(){
-  const p=sel,el=$("#detail");
+  const p=sel,el=$("#detail");if(!p||el.dataset.pid!==p.id){el.scrollTop=0;el.dataset.pid=p?p.id:""}
   if(!p){el.innerHTML='<p>Pick a player in the table to see their scores and test a price move.</p>';return}
   const chg=p.price-p.start;
   const ex=expect(p),def=Math.round(ex??p.be??80);
