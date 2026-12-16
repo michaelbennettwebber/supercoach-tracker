@@ -57,6 +57,8 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .nm{font-weight:600}
 .sub{color:var(--mute);font-size:13px}
 .up{color:var(--up)}.down{color:var(--down)}
+.addp{width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);font:700 16px/1 Barlow,sans-serif;cursor:pointer;padding:0;margin-inline-end:2px;vertical-align:middle}.addp:hover{background:var(--field);color:#fff}.addp.in{background:var(--field);color:#fff}
+.addmenu{position:absolute;z-index:50;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.addmenu p{margin:0 0 8px}.addmenu button{display:block;width:100%;text-align:start;min-height:40px;margin-top:4px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}.addmenu button:hover:not([disabled]){border-color:var(--field)}.addmenu button[disabled]{opacity:.45;cursor:not-allowed}
 .star{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;color:var(--mute);min-height:32px}
 .star[aria-pressed=true]{color:#d7a900}
 .spark{display:inline-flex;gap:2px;align-items:flex-end;height:22px;vertical-align:middle}
@@ -265,7 +267,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 </tr></thead><tbody></tbody></table></div>
 <button class="btn more" id="more" hidden>Show more players</button>
 </div>
-<aside class="card" id="detail" aria-live="polite"></aside>
+<aside class="card" id="detail" aria-live="polite"></aside><div id="addMenu" class="addmenu" role="menu" hidden></div>
 </div>
 </div>
 </section>
@@ -429,6 +431,17 @@ function roleBlock(p){
   return '<div class="roles"><h4>Role</h4>'+(none?'<p class="sub">No centre bounces or kick-ins recorded.</p>':
     '<table class="rtbl"><thead><tr><th></th><th>CBA %</th><th>CBA % last 3</th><th>Kick-ins / game</th><th>Play-on %</th></tr></thead><tbody>'+yrs.map(row).join("")+'</tbody></table>'+strip)+
     (SEASON===2027&&!(p.r27&&(p.r27.cg||p.r27.kg))?'<p class="sub">2027 numbers fill in once games start.</p>':'')+'</div>'}
+function addBtn(p){const i=inTeam(p.id);return '<button class="addp'+(i?' in':'')+'" data-addp="'+esc(p.id)+'" aria-label="'+(i?'In your team. Remove ':'Add ')+esc(p.name)+(i?'':' to your team')+'" title="'+(i?'In your team · click to remove':'Add to my team')+'">'+(i?'✓':'+')+'</button>'}
+function freeIn(l){return (T.lines[l]||[]).indexOf(null)}
+function addMenu(btn,id){
+  const m=$("#addMenu"),p=byId(id);if(!p)return;
+  if(m.dataset.id===id&&!m.hidden){m.hidden=true;m.dataset.id="";return}
+  const opt=(l,lab)=>{const f=freeIn(l)>=0;return '<button data-addto="'+l+'"'+(f?'':' disabled')+'>'+lab+(f?'':' <span class="sub">(full)</span>')+'</button>'};
+  m.innerHTML='<p><b>'+esc(p.name)+'</b><br><span class="sub">'+(p.pos.length>1?'Which position?':'Add to')+'</span></p>'+p.pos.map(l=>opt(l,'Add as '+({DE:"defender",MI:"midfielder",RU:"ruck",FO:"forward"})[l])).join("")+(T.rules.FLEX[0]?opt("FLEX","Add to flex"):'');
+  m.dataset.id=id;m.hidden=false;
+  const r=btn.getBoundingClientRect();m.style.top=(r.bottom+window.scrollY+4)+"px";m.style.left=Math.min(r.left+window.scrollX,document.documentElement.clientWidth-m.offsetWidth-8)+"px";
+  m.querySelector("button:not([disabled])")?.focus();
+}
 function renderTable(){
   const k=st.sort,d=st.dir;
   const list=filtered().sort((a,b)=>{const x=sortv(a,k),y=sortv(b,k);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});
@@ -436,7 +449,7 @@ function renderTable(){
   $("#load").textContent=list.length+" players"+(st.watch&&!list.length?" in your watchlist yet. Star a player to add them.":"");
   $("#tbl tbody").innerHTML=list.slice(0,shown).map(p=>{
     const pj=proj(p);
-    return '<tr data-id="'+esc(p.id)+'" aria-selected="'+(sel&&sel.id===p.id)+'"><td><button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button><span class="nm">'+esc(p.name)+'</span> <span class="sub">'+esc(p.team)+" · "+p.pos.map(x=>POS[x]).join("/")+'</span></td>'+
+    return '<tr data-id="'+esc(p.id)+'" aria-selected="'+(sel&&sel.id===p.id)+'"><td>'+addBtn(p)+'<button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button><span class="nm">'+esc(p.name)+'</span> <span class="sub">'+esc(p.team)+" · "+p.pos.map(x=>POS[x]).join("/")+'</span></td>'+
     '<td>'+money(p.price)+'</td><td>'+f1(p.avg)+'</td><td>'+f1(p.l3)+'</td><td>'+(p.be==null?"–":p.be)+'</td><td class="'+(pj>0?"up":pj<0?"down":"")+'">'+signed(pj)+'</td><td>'+spark(p)+'</td>'+roleCells(p)+'</tr>';
   }).join("");
   $("#more").hidden=list.length<=shown;
@@ -513,7 +526,10 @@ function bind(){
   $("#watch").addEventListener("click",e=>{st.watch=!st.watch;e.currentTarget.setAttribute("aria-pressed",st.watch);shown=50;save();renderTable()});
   $("#more").addEventListener("click",()=>{shown+=100;renderTable()});
   $("#tbl thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=k==="name"||k==="be"?1:-1}save();renderTable()});
-  $("#tbl tbody").addEventListener("click",e=>{const s=e.target.closest("[data-star]");if(s){toggleWatch(s.dataset.star);return}const tr=e.target.closest("tr");if(tr)pick(tr.dataset.id)});
+  $("#addMenu").addEventListener("click",e=>{const b=e.target.closest("[data-addto]");if(!b||b.disabled)return;const m=$("#addMenu"),id=m.dataset.id;m.hidden=true;m.dataset.id="";const msg=addPlayer(id,b.dataset.addto);if(msg)$("#load").textContent=msg});
+  document.addEventListener("click",e=>{const m=$("#addMenu");if(!m.hidden&&!e.target.closest("#addMenu,[data-addp]")){m.hidden=true;m.dataset.id=""}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("#addMenu");if(!m.hidden){m.hidden=true;m.dataset.id=""}}});
+  $("#tbl tbody").addEventListener("click",e=>{const a=e.target.closest("[data-addp]");if(a){const id=a.dataset.addp;if(inTeam(id)){removePlayer(id);$("#addMenu").hidden=true}else addMenu(a,id);return}const s=e.target.closest("[data-star]");if(s){toggleWatch(s.dataset.star);return}const tr=e.target.closest("tr");if(tr)pick(tr.dataset.id)});
   $("#detail").addEventListener("input",e=>{if(e.target.id==="wi")whatif()});
   $("#detail").addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(b){$("#wi").value=b.dataset.set;whatif()}if(e.target.closest("#dstar")&&sel)toggleWatch(sel.id)});
   const lists=e=>{const r=e.target.closest(".row");if(r&&(e.type==="click"||e.key==="Enter"||e.key===" ")){e.preventDefault();pick(r.dataset.id,true)}};
