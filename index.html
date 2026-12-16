@@ -257,7 +257,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <div class="brand"><span class="drsc">DRSC</span><span>Doctor SuperCoach</span></div>
 <h2>SuperCoach Tracker</h2>
 <p>Sign in to see your team, trades and bye plans on any device.</p>
-<label>Email<input type="email" id="gEmail" autocomplete="username" required></label>
+<label>Login name<input type="text" id="gEmail" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>Password<input type="password" id="gPass" autocomplete="current-password" required></label>
 <button type="submit" id="gBtn">Sign in</button>
 <p id="gateErr" role="alert"></p>
@@ -410,7 +410,7 @@ const SB={s:null,busy:null,
   expired(){this.s=null;try{localStorage.removeItem("sc.sb")}catch(e){}const n=document.getElementById("teamNote");if(n)n.textContent="Your sign-in has expired. Refresh the page to sign in again."}
 };
 function importFromHash(){const m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/);if(!m)return;try{const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(j.team)localStorage.setItem("sc.team27",JSON.stringify(j.team));if(j.plan)localStorage.setItem("sc.plan27",JSON.stringify(j.plan))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#my-team")}
-function showAcct(){const a=document.getElementById("acct");if(!a||!SB.s)return;document.getElementById("acctEmail").textContent=SB.s.email||"";a.hidden=false;document.getElementById("signOut").onclick=()=>SB.signOut()}
+function showAcct(){const a=document.getElementById("acct");if(!a||!SB.s)return;document.getElementById("acctEmail").textContent=(SB.s.email||"").replace("@tracker.doctorsupercoach.com.au","");a.hidden=false;document.getElementById("signOut").onclick=()=>SB.signOut()}
 window.SB=null;
 window.__gateReady=function(run){
   if(!HOSTED){run();return}
@@ -419,8 +419,8 @@ window.__gateReady=function(run){
   const g=document.getElementById("gate"),f=document.getElementById("gateForm"),err=document.getElementById("gateErr"),btn=document.getElementById("gBtn");
   g.hidden=false;document.getElementById("gEmail").focus();
   f.addEventListener("submit",async ev=>{ev.preventDefault();err.textContent="";btn.disabled=true;btn.textContent="Signing in…";
-    try{SB.clearLocal();await SB.signIn(document.getElementById("gEmail").value.trim(),document.getElementById("gPass").value);window.SB=SB;g.hidden=true;importFromHash();showAcct();run()}
-    catch(e){err.textContent=/invalid/i.test(e.message)?"That email and password don't match. Check them and try again.":e.message==="Failed to fetch"?"Couldn't reach the sign-in service. Check your connection and try again.":e.message;btn.disabled=false;btn.textContent="Sign in"}});
+    try{SB.clearLocal();let lg=document.getElementById("gEmail").value.trim().toLowerCase();if(!lg.includes("@"))lg+="@tracker.doctorsupercoach.com.au";await SB.signIn(lg,document.getElementById("gPass").value);window.SB=SB;g.hidden=true;importFromHash();showAcct();run()}
+    catch(e){err.textContent=/invalid/i.test(e.message)?"That login name and password don't match. Check them and try again.":e.message==="Failed to fetch"?"Couldn't reach the sign-in service. Check your connection and try again.":e.message;btn.disabled=false;btn.textContent="Sign in"}});
 };
 })();
 </script>
