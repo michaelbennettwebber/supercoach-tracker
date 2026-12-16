@@ -422,7 +422,9 @@ function roleBlock(p){
   const row=([y,r])=>'<tr><th scope="row">'+y+'</th><td>'+(r&&r.cba!=null?Math.round(r.cba)+"%":"–")+'</td><td>'+(r&&r.cbaL3!=null?Math.round(r.cbaL3)+"%":"–")+'</td><td>'+(r&&r.kiTot?r.ki.toFixed(1):"–")+'</td><td>'+(r&&r.po!=null?Math.round(r.po)+"%":"–")+'</td></tr>';
   const r=roleNow(p),y=r&&r===p.r27?2027:2026;
   let strip="";
-  if(r&&(r.cg||r.kiTot)){const L=25;strip='<p class="sub" style="margin:10px 0 4px">'+y+' by round: CBA % on top, kick-ins underneath</p><div class="rstrip">'+Array.from({length:L},(_,i)=>{const c=r.c[i],k=r.k[i];return '<div><span class="rl">'+(i?i:"OR")+'</span><b style="background:'+(c==null?"transparent":"hsl("+Math.round(Math.min(100,c)*1.2)+" 62% 40%);color:#fff")+'">'+(c==null?"":c)+'</b><i>'+(k?k:"")+'</i></div>'}).join("")+'</div>'}
+  const cell=(i,v,h)=>'<div><span class="rl">'+(i?i:"OR")+'</span><b style="background:'+(v==null?"transparent":"hsl("+Math.round(h)+" 62% 40%);color:#fff")+'">'+(v==null?"":v)+'</b></div>';
+  if(r&&r.cg)strip+='<p class="sub" style="margin:10px 0 4px">'+y+' centre bounce attendance % by round</p><div class="rstrip">'+Array.from({length:25},(_,i)=>cell(i,r.c[i],Math.min(100,r.c[i]??0)*1.2)).join("")+'</div>';
+  if(r&&r.kiTot)strip+='<p class="sub" style="margin:10px 0 4px">'+y+' kick-ins by round</p><div class="rstrip">'+Array.from({length:25},(_,i)=>cell(i,r.k[i],Math.min(6,r.k[i]??0)*20)).join("")+'</div>';
   const none=!p.r26&&!(p.r27&&(p.r27.cg||p.r27.kg));
   return '<div class="roles"><h4>Role</h4>'+(none?'<p class="sub">No centre bounces or kick-ins recorded.</p>':
     '<table class="rtbl"><thead><tr><th></th><th>CBA %</th><th>CBA % last 3</th><th>Kick-ins / game</th><th>Play-on %</th></tr></thead><tbody>'+yrs.map(row).join("")+'</tbody></table>'+strip)+
