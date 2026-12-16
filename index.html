@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#0f1a14,#e6eee8);--mute:light-dark(#5b6b61,#9aaca0);
---line:light-dark(#e2e8e4,#22302a);--soft:light-dark(#f2f6f3,#131e18);
---field:light-dark(#0e4d32,#0a3523);--fieldink:#f4f8f5;
---up:light-dark(#13804a,#4fd08a);--down:light-dark(#c8352a,#ff7a6b);--hi:#f2d43d;--bar:light-dark(#9fb5a8,#3d5446)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+--bg:#323233;--ink:#f2f2ef;--mute:#b4b5b1;
+--line:#4a4b4c;--soft:#3d3e3f;
+--field:#00a651;--fieldink:#ffffff;
+--up:#3ee07f;--down:#ff7a6b;--hi:#f2d43d;--bar:#6b6d6e}
+
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -129,7 +129,7 @@ details.rules{margin-top:22px}details.rules summary{cursor:pointer;font-weight:6
 .addbtn{margin-top:12px}
 .tmetric{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px;align-items:center}
 .ground{position:relative;max-width:760px;margin:0 auto;padding:clamp(22px,5vw,44px) clamp(10px,4vw,40px);display:flex;flex-direction:column;gap:clamp(8px,2vw,16px);
-background:radial-gradient(ellipse at 50% 50%,#3f9a52 0%,#2f8443 55%,#236b35 100%);border-radius:50%/42%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 10px light-dark(#e7efe9,#16231c)}
+background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100%);border-radius:50%/42%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 10px light-dark(#e7efe9,#16231c)}
 .ground::before{content:"";position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1.3;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none}
 .ground::after{content:"";position:absolute;left:50%;top:50%;width:10%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5);pointer-events:none}
 .ground .arc{position:absolute;left:28%;right:28%;height:22%;border:2px solid rgba(255,255,255,.4);pointer-events:none}
@@ -213,7 +213,7 @@ background:radial-gradient(ellipse at 50% 50%,#3f9a52 0%,#2f8443 55%,#236b35 100
 .btbl td:nth-child(2),.btbl th:nth-child(2){text-align:start;white-space:normal}.btbl td:first-child{white-space:nowrap}
 .btbl tr.on{background:var(--soft);font-weight:600}
 .pitch{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(8px,2vw,18px);max-width:900px;margin:0 auto;position:relative}
-.pitch .ovalbg{grid-column:1;grid-row:1/5;background:radial-gradient(ellipse at 50% 50%,#3f9a52 0%,#2f8443 55%,#236b35 100%);border-radius:46%/24%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 8px light-dark(#e7efe9,#16231c);position:relative;overflow:hidden}
+.pitch .ovalbg{grid-column:1;grid-row:1/5;background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100%);border-radius:46%/24%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 8px #2a2a2b;position:relative;overflow:hidden}
 .pitch .ovalbg::before{content:"";position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1.3;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5);border-radius:50%}
 .pitch .ovalbg::after{content:"";position:absolute;left:50%;top:50%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5)}
 .pitch .benchbg{grid-column:2;grid-row:1/5;background:var(--soft);border-radius:14px}
