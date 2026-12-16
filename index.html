@@ -317,7 +317,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
 <div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric"></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
-<div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select></div>
+<div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
 <div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
 <div id="tpanel"></div>
@@ -627,24 +627,26 @@ function groundHtml(tk){
 }
 let tview=store.get("sc.tview","oval"),tfilter=store.get("sc.tfilter","all");
 let tlsort=store.get("sc.tlsort",null);
+let tlpos=store.get("sc.tlpos","");
 const TLCOLS=[["name","Player"],["last","Last rd"],["g","Played"],["tot","Total"],["avg","Avg"],["l3","3 Rd avg"],["l5","5 Rd avg"],["ppt","$ per point"],["cba","CBA %"],["ki","Kick-ins"]];
 function listRows(){
   const pre=P.some(p=>p.prevOnly)&&!P.some(p=>p.games),items=[];
-  for(const[l,n]of LINES){const f=T.rules[l][0];(T.lines[l]||[]).forEach((id,i)=>{const bench=l!=="FLEX"&&i>=f;if(tfilter==="field"&&bench||tfilter==="bench"&&!bench)return;const p=id&&byId(id);if(!p)return;
+  for(const[l,n]of LINES){const f=T.rules[l][0];(T.lines[l]||[]).forEach((id,i)=>{const bench=l!=="FLEX"&&i>=f;if(tfilter==="field"&&bench||tfilter==="bench"&&!bench)return;if(tlpos&&l!==tlpos)return;const p=id&&byId(id);if(!p)return;
     const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg,r=roleNow(p),lastv=po?null:p.s[p.s.length-1];
     items.push({id,p,l,n,bench,po,name:p.name,last:lastv,g:g||null,tot:g?(po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0)):null,avg,l3:po?null:p.l3,l5:po?null:p.l5,ppt:avg?Math.round(p.price/avg):null,cba:r&&r.cba!=null?r.cba:null,ki:r&&r.kiTot?r.ki:null})})}
   const row=x=>{const p=x.p;return '<tr data-open="'+esc(x.id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(x.bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+(tlsort?x.n.replace(/s$/,"")+' · ':'')+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td><td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(x.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td><td>'+(x.cba!=null?Math.round(x.cba)+"%":"–")+'</td><td>'+(x.ki!=null?x.ki.toFixed(1):"–")+'</td></tr>'};
+  $("#tlpos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-tlpos="'+k+'" aria-pressed="'+(tlpos===k)+'">'+t+'</button>').join("");
   $("#tltbl thead").innerHTML='<tr>'+TLCOLS.map(([k,t])=>'<th data-tls="'+k+'"'+(tlsort&&tlsort.k===k?' aria-sort="'+(tlsort.d>0?"ascending":"descending")+'"':'')+'><button class="thb">'+t+(tlsort&&tlsort.k===k?(tlsort.d>0?" ▲":" ▼"):"")+'</button></th>').join("")+'</tr>';
   let b='';
   if(tlsort){const{k,d}=tlsort;items.sort((a,c)=>{const x=a[k],y=c[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});b=items.map(row).join("")}
   else for(const[l,n]of LINES){const g=items.filter(x=>x.l===l);if(g.length)b+='<tr class="grp"><td colspan="10">'+n.toUpperCase()+'</td></tr>'+g.map(row).join("")}
-  $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players picked yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
+  $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players here yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
   $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.";
 }
 function renderTeam(){
   if(!P.length)return;teamFigs();
   $("#tmetric").innerHTML='<span class="sub">Show:</span>'+[["price","Price"],["avg","Average"],["be","Breakeven"],["proj","Proj. change"]].map(([k,l])=>'<button class="chip" data-metric="'+k+'" aria-pressed="'+(tmetric===k)+'">'+l+'</button>').join("");
-  document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=tview!=="list";
+  document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=$("#tlpos").hidden=tview!=="list";
   $("#ground").hidden=tview==="list";$("#tlist").hidden=tview!=="list";$("#tmetric").style.visibility=tview==="list"?"hidden":"";if(tview==="list")listRows();
   $("#ground").innerHTML=groundHtml(tok);
   $("#tpanel").innerHTML=panelHtml();
@@ -675,6 +677,7 @@ function bindTeam(){
   $("#tfilter").addEventListener("change",e=>{tfilter=e.target.value;store.set("sc.tfilter",tfilter);renderTeam()});
   v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open]");if(!t)return;const d=t.dataset;
     if(t.id==="tsort"){sortByPrice(T.lines);tsel=null;changed();return}
+    if(d.tlpos!=null){tlpos=d.tlpos;store.set("sc.tlpos",tlpos);listRows();return}
     if(d.tview){tview=d.tview;store.set("sc.tview",tview);renderTeam();return}
     if(d.copy26){copy2026();return}
     if(d.metric){tmetric=d.metric;store.set("sc.tmetric",tmetric);renderTeam();return}
