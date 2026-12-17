@@ -303,6 +303,13 @@ body.sheet #sheetX{display:grid;place-items:center;position:fixed;right:12px;bot
 .tr,.tb{width:16px;height:16px;font-size:9px}
 .tacts{gap:3px}
 }
+.clubs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.cb{all:unset;cursor:pointer;border-radius:50%;padding:2px;line-height:0;transition:opacity .15s,transform .15s}
+.cb .disc{width:32px;height:32px;border-radius:50%;border:2px solid;display:block;box-sizing:border-box}
+.cb:hover{transform:translateY(-1px)}.cb.dim{opacity:.35}.cb.on{box-shadow:0 0 0 2px var(--field)}
+.cb:focus-visible{outline:2px solid var(--field);outline-offset:2px}
+.cbx{margin-inline-start:4px;padding:6px 12px!important;font-size:13px}
+@media(max-width:600px){.clubs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.cb{justify-self:center}.cb .disc{width:30px;height:30px}.cbx{grid-column:1/-1;justify-self:start}}
 </style>
 </head>
 <body>
@@ -343,9 +350,9 @@ body.sheet #sheetX{display:grid;place-items:center;position:fixed;right:12px;bot
 <div id="v-players">
 <section class="band" id="tracker">
 <div class="wrap">
+<div class="clubs" id="clubs" role="group" aria-label="Filter by club"></div>
 <div class="controls">
 <div class="chips" id="pos" role="group" aria-label="Position"></div>
-<select id="team" aria-label="Team"><option value="">All teams</option></select>
 <select id="mode" aria-label="Expected next score">
 <option value="l3">Expect last-3 average</option>
 <option value="l5">Expect last-5 average</option>
@@ -520,7 +527,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const SEASON=2027,SFX="27";
 
 let META,P=[],MN=5000,sel=null,shown=50,ks=[];
-const st=Object.assign({pos:"",team:"",mode:"l3",q:"",watch:false,sort:"price",dir:-1},store.get("sc.ui",{}));
+const st=Object.assign({pos:"",teams:[],mode:"l3",q:"",watch:false,sort:"price",dir:-1},store.get("sc.ui",{}));if(!Array.isArray(st.teams))st.teams=[];if(st.team){st.teams=[st.team];delete st.team}
 let watch=new Set(store.get("sc.watch",[]));
 
 function parse(txt){
@@ -556,11 +563,11 @@ function nextPrice(p,x){
 function expect(p){return st.mode==="avg"?p.avg:st.mode==="l5"?p.l5:p.l3}
 function proj(p){const e=expect(p);if(e==null||p.games<2)return null;return nextPrice(p,Math.round(e))-p.price}
 
-function save(){store.set("sc.ui",{pos:st.pos,team:st.team,mode:st.mode,sort:st.sort,dir:st.dir,watch:st.watch});store.set("sc.watch",[...watch])}
+function save(){store.set("sc.ui",{pos:st.pos,teams:st.teams,mode:st.mode,sort:st.sort,dir:st.dir,watch:st.watch});store.set("sc.watch",[...watch])}
 
 function filtered(){
   const q=st.q.trim().toLowerCase();
-  return P.filter(p=>(!st.pos||p.pos.includes(st.pos))&&(!st.team||p.team===st.team)&&(!q||p.name.toLowerCase().includes(q))&&(!st.watch||watch.has(p.id)));
+  return P.filter(p=>(!st.pos||p.pos.includes(st.pos))&&(!st.teams.length||st.teams.includes(p.team))&&(!q||p.name.toLowerCase().includes(q))&&(!st.watch||watch.has(p.id)));
 }
 function sortv(p,k){if(k==="cba"||k==="ki"){const r=roleNow(p);return r?r[k]:null}return k==="name"?p.name:k==="proj"?proj(p):p[k]}
 function spark(p){
@@ -674,9 +681,12 @@ function bind(){
   posEl.innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].map(([v,l])=>'<button class="chip" data-pos="'+v+'" aria-pressed="'+(st.pos===v)+'">'+l+'</button>').join("");
   posEl.addEventListener("click",e=>{const b=e.target.closest("[data-pos]");if(!b)return;st.pos=b.dataset.pos;posEl.querySelectorAll("[data-pos]").forEach(x=>x.setAttribute("aria-pressed",x===b));shown=50;save();renderTable()});
   const teams=[...new Set(P.map(p=>p.team))].sort();
-  $("#team").innerHTML+=teams.map(t=>'<option>'+esc(t)+'</option>').join("");
-  $("#team").value=st.team;$("#mode").value=st.mode;$("#watch").setAttribute("aria-pressed",st.watch);
-  $("#team").addEventListener("change",e=>{st.team=e.target.value;shown=50;save();renderTable()});
+  st.teams=st.teams.filter(t=>teams.includes(t));
+  const clubOrder=teams.slice().sort((a,b)=>((CLUB[a]||[a])[0]).localeCompare((CLUB[b]||[b])[0]));
+  const drawClubs=()=>{const any=st.teams.length;$("#clubs").innerHTML=clubOrder.map(t=>{const c=CLUB[t],on=st.teams.includes(t);return '<button type="button" class="cb'+(on?" on":any?" dim":"")+'" data-club="'+esc(t)+'" aria-pressed="'+on+'" title="'+esc(t)+'" aria-label="'+esc(t)+'"><span class="disc gu" style="'+(c?gst(t,c):"")+'"></span></button>'}).join("")+(any?'<button type="button" class="chip cbx" data-club="">Clear clubs</button>':'')};
+  drawClubs();
+  $("#clubs").addEventListener("click",e=>{const b=e.target.closest("[data-club]");if(!b)return;const t=b.dataset.club;if(!t)st.teams=[];else st.teams=st.teams.includes(t)?st.teams.filter(x=>x!==t):st.teams.concat(t);shown=50;save();drawClubs();renderTable()});
+  $("#mode").value=st.mode;$("#watch").setAttribute("aria-pressed",st.watch);
   $("#mode").addEventListener("change",e=>{st.mode=e.target.value;save();renderTable();renderLists();renderDetail();renderTeam()});
   $("#q").addEventListener("input",e=>{st.q=e.target.value;shown=50;renderTable()});
   $("#watch").addEventListener("click",e=>{st.watch=!st.watch;e.currentTarget.setAttribute("aria-pressed",st.watch);shown=50;save();renderTable()});
