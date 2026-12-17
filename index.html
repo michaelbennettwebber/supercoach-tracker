@@ -135,7 +135,7 @@ details.rules{margin-top:22px}details.rules summary{cursor:pointer;font-weight:6
 .rgrid label{display:grid;font-size:14px;color:var(--mute)}
 .rgrid input{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
 .addbtn{margin-top:12px}
-.tmetric{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px;align-items:center}
+.tmetric{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 10px;align-items:center}.tmetric[hidden]{display:none}
 .ground{position:relative;max-width:760px;margin:0 auto;padding:clamp(22px,5vw,44px) clamp(10px,4vw,40px);display:flex;flex-direction:column;gap:clamp(8px,2vw,16px);
 background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100%);border-radius:50%/42%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),0 0 0 10px light-dark(#e7efe9,#16231c)}
 .ground::before{content:"";position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1.3;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none}
@@ -232,6 +232,16 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .bl .tok{color:var(--ink)}.bl .tok .nmt{background:var(--field);color:var(--fieldink)}.bl .tok.empty .disc{border-color:var(--bar);color:var(--mute)}.bl .tok .mt{border:1px solid var(--line)}
 .bh{grid-column:2;grid-row:1;position:relative;z-index:2;align-self:start;justify-self:center;font:700 14px/1 "Barlow Condensed",sans-serif;color:var(--mute);margin-top:6px}
 .bl.first{padding-top:24px}
+.tok.pcard{width:clamp(156px,22vw,176px);grid-template-columns:auto 1fr auto;grid-template-areas:"dc nm ls" "pr no av";align-items:center;gap:4px 8px;background:#fff;color:#111;border-radius:10px;padding:7px 9px;box-shadow:0 2px 6px rgba(0,0,0,.3);text-align:left}
+.tok.pcard .disc{grid-area:dc;justify-self:center;width:30px;border-width:2px;box-shadow:none}
+.tok.pcard .nmt{grid-area:nm;background:none;color:#111;padding:0;font:700 13px/1.15 Barlow,sans-serif}
+.tok.pcard .ls{grid-area:ls;font:700 19px/1 "Barlow Condensed",sans-serif;text-align:right}
+.tok.pcard .pr{grid-area:pr;font:600 12px/1 Barlow,sans-serif;color:#333}
+.tok.pcard .no{grid-area:no;justify-self:center;font:700 11px/1 "Barlow Condensed",sans-serif;background:#111;color:#ffd400;border-radius:4px;padding:3px 5px;white-space:nowrap}.tok.pcard .no.bye{background:#c8352a;color:#fff}
+.tok.pcard .av{grid-area:av;font:600 13px/1 "Barlow Condensed",sans-serif;color:#555;text-align:right}
+.tok.pcard .badge{top:-8px;right:-6px}.tok.pcard .prs{display:none}
+.tok.pcard[aria-pressed=true]{outline:3px solid var(--hi);outline-offset:2px}.tok.pcard[aria-pressed=true] .disc{outline:none}
+@media(max-width:600px){.tok.pcard,.bl .tok.pcard{width:100%;max-width:96px;grid-template-columns:auto 1fr;grid-template-areas:"nm nm" "dc ls" "no no" "pr av";padding:5px 6px;gap:3px 4px}.tok.pcard .disc{width:24px}.tok.pcard .nmt{font-size:11px;text-align:center}.tok.pcard .ls{font-size:16px}.tok.pcard .pr{font-size:10px;text-align:center}.tok.pcard .no{font-size:10px;padding:2px 3px;justify-self:center}.tok.pcard .pr{text-align:left}.tok.pcard .prl{display:none}.tok.pcard .prs{display:inline}.tok.pcard .av{font-size:11px}}
 @media(max-width:560px){.tok{width:clamp(58px,19vw,72px)}.bl .tok{width:62px}.tok .nmt{font-size:12px}.tok .mt{font-size:12px}}
 #tpanel{max-width:900px;margin:16px auto 0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
@@ -425,7 +435,7 @@ td[data-role]{cursor:help}
 <h2>My team</h2>
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
-<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric"></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
+<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
 <div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
 <div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
@@ -772,9 +782,10 @@ const CLUB={Crows:["ADE","#002b5c","#e21937","#ffd200"],Lions:["BRL","#7b003c","
 const GUERN={Crows:"linear-gradient(#002b5c 0 30%,#e21937 30% 48%,#ffd200 48% 62%,#002b5c 62%)",Lions:"linear-gradient(#7b003c 0 45%,#fdbe57 45% 55%,#0054a4 55%)",Blues:"#0e1e2d",Magpies:"repeating-linear-gradient(90deg,#000 0 6px,#fff 6px 10px)",Bombers:"linear-gradient(135deg,#000 0 38%,#cc2031 38% 62%,#000 62%)",Dockers:"linear-gradient(to top right,transparent 44%,#fff 44% 64%,transparent 64%) left top/50% 72% no-repeat,linear-gradient(to top left,transparent 44%,#fff 44% 64%,transparent 64%) right top/50% 72% no-repeat,#2a0d54",Cats:"repeating-linear-gradient(#1c3c63 0 6px,#fff 6px 10px)",Suns:"linear-gradient(#d93e39 0 55%,#ffd700 55%)",Giants:"linear-gradient(135deg,#f15c22 0 50%,#4a4f55 50%)",Hawks:"repeating-linear-gradient(90deg,#4d2004 0 6px,#fbbf15 6px 10px)",Demons:"linear-gradient(#0f1131 0 55%,#cc2031 55%)",Kangaroos:"repeating-linear-gradient(90deg,#013b9f 0 6px,#fff 6px 10px)",Power:"url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpath d=%27M4 72 L62 24 L54 48 L96 30 L38 78 L46 54 Z%27 fill=%27%23fff%27 stroke=%27%23000%27 stroke-width=%272.5%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E') center/100% 100% no-repeat,linear-gradient(#008aab 0 50%,#000 50%)",Tigers:"linear-gradient(135deg,#000 0 38%,#fed102 38% 62%,#000 62%)",Saints:"linear-gradient(90deg,#ed0f05 0 33.3%,#fff 33.3% 66.6%,#000 66.6%)",Swans:"linear-gradient(#ed171f 0 50%,#fff 50%)",Eagles:"linear-gradient(#062ee2 0 40%,#ffd200 40% 58%,#062ee2 58%)",Bulldogs:"linear-gradient(#014896 0 30%,#fff 30% 40%,#e31937 40% 60%,#fff 60% 70%,#014896 70%)"};
 const lab=()=>'';
 const gst=(t,c)=>'background:'+(GUERN[t]||c[1])+';border-color:'+c[2]+';color:#fff';
-// Opponents by round (OR=0..R24), one letter per club in CLUB order, '-' = bye. Source: Squiggle fixture.
-const FIX={2026:{A:"-DRGFCOBMNLJ-GRKMQHPDENFI",B:"RP-ODLKAECGIFHN-PGEQMCJHD",C:"PN-KLADFOBRMGE-IQNJDHBORF",D:"OA-IBFCEJGPQRK-MNHLCAGQJB",E:"-JMLRKHDBIFNQCK-LOBIJAGPM",F:"-GKNADQCRJEOBL-GHIPMQRKAC",G:"HF-AJQRMLDBPCAHF-BIOKDELN",H:"GQN-KPEJIOML-BGJFDARCKIBO",I:"JROD-NPLHEQBK-OCJFGEPMHQA",J:"IEP-GRMHDFKAOR-HIKCNELBDQ",K:"-OFCHEBNPQJRIDEA-JNLGHFMR",L:"-MQECBNIGPAH-FQNEMDKOJRGP",M:"-LEQNOJGARHC-QPDALOFBIPKE",N:"-CHFMILKQAOEP-BLDCKJRQAOG",O:"DKIB-MAQCHNFJPIR-EMGLPCNH",P:"CBJ-QHIRKLDGNOM-BRFAIOMEL",Q:"-HLMPGFONKIDEML-CARBFNDIJ",R:"BIA-EJGPFMCKDJAO-PQHNFLCK"},2027:{A:"-IFRBHPKMGE-NJKLQORMCNDFG",B:"-JDCAIQPFOM-HGNPFDLREOGHK",C:"-NLBKDMJGRHFQE-OLIKGADPMI",D:"-OBFPCEQRLNMJK-HIBGEFCAON",E:"-KPJLGDFHNAIOCL-NQIDBRMGQ",F:"-RADJQOEBIKCL-JGBNMQDHIAP",G:"-PJNOELICAQK-BRFHJDCOMBEA",H:"-QNLIAJREKC-BMIDGRJOPFLBM",I:"-AQPHBRGJFOE-NHMDCEKRLFPC",J:"-BGEFRHCIMPODAF-MGHLKPNQR",K:"-EMOCPNAQHFGRDA-PMCIJQRLB",L:"-MCHENGOPDRQF-EACPBJNIHKO",M:"-LKQROCNAJBD-HPIJKFAQGECH",N:"-CHGQLKMOED-AIBQEFOPLAJRD",O:"-DRKGMFLNBIJEP-CRANHGBQDL",P:"-GEIDKABLQJR-OMBKLQNHJCIF",Q:"-HIMNFBDKPGLCR-NAEPFMKOJE",R:"-FOAMJIHDCLPKQG-OHABIEKNJ"}};
-function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[yr])return null;const ch=(FIX[yr][String.fromCharCode(65+k)]||"")[i];if(!ch||ch==="-")return null;return ks[ch.charCodeAt(0)-65]}
+// Opponents by round (OR=0..R24), one letter per club in CLUB order (upper case = home, lower case = away), '-' = bye. Source: Squiggle fixture.
+const FIX={2026:{A:"-dRgFCObMnLj-GrKmqHpDeNfI",B:"Rp-oDlkAeCGiFhn-PgEqMcJHd",C:"pN-KlaDfObRmGe-iQnJdHBorF",D:"oA-IbFceJgpQrK-MNhLCaGqjB",E:"-JmLrKhDBiFnqCk-lObIjAgPM",F:"-gKNadqCrJeObl-GHiPmQRkAc",G:"hF-AjQRmLDbPcaHf-BiOkdElN",H:"GQn-kpEjIOMl-BgJfDaRcKibo",I:"JrOd-NpLhEqBk-oCjFGePmHQa",J:"ieP-GRMHdfkAoR-hIKcnELbDq",K:"-OfcHeBnpQJrIdEa-jNlGhFmR",L:"-MqeCBNigPaH-FQnEmdKOjrGp",M:"-lEQnOjGaRhC-qPdALoFbIpKe",N:"-cHfMilKqAoEp-BLdCkJrQaOg",O:"DkiB-maQchNfJpIR-eMglPCnH",P:"CBj-qHIrKlDgNOm-bRfAioMeL",Q:"-hLmPgFoNkIdEMl-cArBfnDiJ",R:"bIa-EjgPFmcKDjAo-pQhNfLCk"},2027:{A:"-IfRBHpkmGe-nJKLqOrMcNdFg",B:"-jDcaIQPfOm-HgNpFdLrEoGhk",C:"-nlBKDmjGRhFqE-oLiKgAdpMI",D:"-obFpcEqRlNmJk-hIBGefCAOn",E:"-kPjLGdFhnAiOcL-NqIDbRmgQ",F:"-RAdJQOeBiKcl-jGbNmqDhIaP",G:"-pJNoeLicaQK-BrfHjdCoMbEA",H:"-qNLIaJrEkC-bMiDgRjOpFlBm",I:"-aQphbRGjFoE-nHMdCeKrLfPc",J:"-BgEfrhCIMpOdaF-mGHlkPnqR",K:"-EmocPNAQHfgrDa-pMciJqRlB",L:"-MChengOpDrQF-eacPbJNiHKo",M:"-lKqRoCnAjBD-hPiJkFaQgEcH",N:"-ChgQLkMoEd-AIbQefOPlaJrD",O:"-DrKGMflNbIjep-CRanhGBQdL",P:"-GeIDkAbLqJr-OmBKlQnHjCif",Q:"-HiMnfbDkPglCR-nAEpFmKoJe",R:"-fOamJiHdcLPKqG-ohABIekNj"}};
+function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[yr])return null;const ch=(FIX[yr][String.fromCharCode(65+k)]||"")[i];if(!ch||ch==="-")return null;return ks[ch.toUpperCase().charCodeAt(0)-65]}
+function nextOpp(team){const r=lastRound()+1,ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[SEASON])return "";const ch=(FIX[SEASON][String.fromCharCode(65+k)]||"")[r];if(!ch)return "";if(ch==="-")return "BYE";return (ch===ch.toUpperCase()?"H":"A")+" v "+CLUB[ks[ch.toUpperCase().charCodeAt(0)-65]][0]}
 function oppDisc(team,yr,i){const o=oppOf(team,yr,i),c=o&&CLUB[o];return c?'<i class="od gu" style="'+gst(o,c)+'" title="v '+o+'"></i>':'<i class="od"></i>'}
 function disc(p){const c=CLUB[p.team];if(!c)return '<span class="disc">'+esc(p.team.slice(0,3).toUpperCase())+'</span>';return '<span class="disc gu" style="'+gst(p.team,c)+'" aria-hidden="true">'+lab(p.team,c)+'</span>'}
 function shortName(n){const a=n.split(" ");return a.length>1?a[0][0]+". "+a.slice(1).join(" "):n}
@@ -783,7 +794,8 @@ function tok(l,i){
   const id=T.lines[l][i],p=id&&byId(id),on=tsel&&tsel.l===l&&tsel.i===i;
   if(!p)return '<button class="tok empty" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="Add '+SHORT[l]+'"><span class="disc">+</span><span class="nmt">'+SHORT[l]+'</span></button>';
   const [m,c]=metricOf(p),b=T.cap===id?"C":T.vc===id?"VC":(T.emergencies||[]).includes(id)?"E":"";
-  return '<button class="tok" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+'">'+(b?'<span class="badge">'+b+'</span>':'')+''+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="mt '+c+'">'+esc(m)+'</span></button>';
+  const last=p.prevOnly?null:p.s[p.s.length-1],no=nextOpp(p.team);
+  return '<button class="tok pcard" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+'">'+(b?'<span class="badge">'+b+'</span>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span><span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="no'+(no==="BYE"?" bye":"")+'">'+(no||"–")+'</span><span class="av">'+f1(p.avg)+'</span></button>';
 }
 function chunk(n){if(n<=4)return [n];const a=Math.ceil(n/2);return [a,n-a]}
 function fieldRows(l,tk=tok){const f=T.rules[l][0];let i=0;return chunk(f).filter(k=>k>0).map(k=>{let s='<div class="frow">';for(let j=0;j<k;j++)s+=tk(l,i++);return s+'</div>'}).join("")}
@@ -847,9 +859,9 @@ function listRows(){
 }
 function renderTeam(){
   if(!P.length)return;teamFigs();
-  $("#tmetric").innerHTML='<span class="sub">Show:</span>'+[["price","Price"],["avg","Average"],["be","Breakeven"],["proj","Proj. change"]].map(([k,l])=>'<button class="chip" data-metric="'+k+'" aria-pressed="'+(tmetric===k)+'">'+l+'</button>').join("");
+  $("#tmetric").hidden=true;if(0)$("#tmetric").innerHTML='<span class="sub">Show:</span>'+[["price","Price"],["avg","Average"],["be","Breakeven"],["proj","Proj. change"]].map(([k,l])=>'<button class="chip" data-metric="'+k+'" aria-pressed="'+(tmetric===k)+'">'+l+'</button>').join("");
   document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=$("#tlpos").hidden=tview!=="list";
-  $("#ground").hidden=tview==="list";$("#tlist").hidden=tview!=="list";$("#tmetric").style.visibility=tview==="list"?"hidden":"";if(tview==="list")listRows();
+  $("#ground").hidden=tview==="list";$("#tlist").hidden=tview!=="list";if(tview==="list")listRows();
   $("#ground").innerHTML=groundHtml(tok);
   $("#tpanel").innerHTML=panelHtml();
   if(tsel&&!T.lines[tsel.l][tsel.i]){fillPicker();$("#pq")?.focus({preventScroll:true})}
