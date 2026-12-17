@@ -58,7 +58,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .sub{color:var(--mute);font-size:13px}
 .up{color:var(--up)}.down{color:var(--down)}
 .addp{width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);font:700 16px/1 Barlow,sans-serif;cursor:pointer;padding:0;margin-inline-end:2px;vertical-align:middle}.addp:hover{background:var(--field);color:var(--fieldink)}.addp.in{background:var(--field);color:var(--fieldink)}
-.addmenu{position:absolute;z-index:50;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.addmenu p{margin:0 0 8px}.addmenu button{display:block;width:100%;text-align:start;min-height:40px;margin-top:4px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}.addmenu button:hover:not([disabled]){border-color:var(--field)}.addmenu button[disabled]{opacity:.45;cursor:not-allowed}
+.addmenu{position:fixed;z-index:70;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.addmenu p{margin:0 0 8px}.addmenu button{display:block;width:100%;text-align:start;min-height:40px;margin-top:4px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}.addmenu button:hover:not([disabled]){border-color:var(--field)}.addmenu button[disabled]{opacity:.45;cursor:not-allowed}
 .star{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;color:var(--mute);min-height:32px}
 .star[aria-pressed=true]{color:#d7a900}
 .spark{display:inline-flex;gap:2px;align-items:flex-end;height:22px;vertical-align:middle}
@@ -589,13 +589,14 @@ function roleBlock(p){
     (SEASON===2027&&!(p.r27&&(p.r27.cg||p.r27.kg))?'<p class="sub">2027 numbers fill in once games start.</p>':'')+'</div>'}
 function addBtn(p){const i=inTeam(p.id);return '<button class="addp'+(i?' in':'')+'" data-addp="'+esc(p.id)+'" aria-label="'+(i?'In your team. Remove ':'Add ')+esc(p.name)+(i?'':' to your team')+'" title="'+(i?'In your team · click to remove':'Add to my team')+'">'+(i?'✓':'+')+'</button>'}
 function freeIn(l){return (T.lines[l]||[]).indexOf(null)}
+let amY=0;window.addEventListener("scroll",()=>{const m=document.getElementById("addMenu");if(m&&!m.hidden&&Math.abs(window.scrollY-amY)>60){m.hidden=true;m.dataset.id=""}},{passive:true});
 function addMenu(btn,id){
   const m=$("#addMenu"),p=byId(id);if(!p)return;
   if(m.dataset.id===id&&!m.hidden){m.hidden=true;m.dataset.id="";return}
   const opt=(l,lab)=>{const f=freeIn(l)>=0;return '<button data-addto="'+l+'"'+(f?'':' disabled')+'>'+lab+(f?'':' <span class="sub">(full)</span>')+'</button>'};
   m.innerHTML='<p><b>'+esc(p.name)+'</b><br><span class="sub">'+(p.pos.length>1?'Which position?':'Add to')+'</span></p>'+p.pos.map(l=>opt(l,'Add as '+({DE:"defender",MI:"midfielder",RU:"ruck",FO:"forward"})[l])).join("")+(T.rules.FLEX[0]?opt("FLEX","Add to flex"):'');
-  m.dataset.id=id;m.hidden=false;
-  const r=btn.getBoundingClientRect();m.style.top=(r.bottom+window.scrollY+4)+"px";m.style.left=Math.min(r.left+window.scrollX,document.documentElement.clientWidth-m.offsetWidth-8)+"px";
+  m.dataset.id=id;m.hidden=false;amY=window.scrollY;
+  const r=btn.getBoundingClientRect(),vh=window.innerHeight,mh=m.offsetHeight;m.style.top=Math.max(8,(r.bottom+4+mh>vh-8?r.top-4-mh:r.bottom+4))+"px";m.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-m.offsetWidth-8))+"px";
   m.querySelector("button:not([disabled])")?.focus();
 }
 function renderTable(){
