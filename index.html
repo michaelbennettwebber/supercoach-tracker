@@ -375,7 +375,7 @@ td[data-role]{cursor:help}
 <div class="grid">
 <div>
 <p id="load">Loading…</p>
-<div class="scroll"><table class="stack" id="tbl"><thead><tr>
+<div class="tlsm"><label for="psortSel">Sort by</label><select id="psortSel"></select><button class="chip" id="psortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tbl"><thead><tr>
 <th data-k="name">Player</th><th data-k="price">Price</th><th data-k="avg">Avg</th><th data-k="l3">L3</th><th data-k="be">BE</th><th data-k="proj">Proj. change</th><th data-k="trend">Form</th><th data-k="cba" id="h-cba">CBA %</th><th data-k="ki" id="h-ki">Kick-ins</th>
 </tr></thead><tbody></tbody></table></div>
 <button class="btn more" id="more" hidden>Show more players</button>
@@ -631,6 +631,8 @@ function renderTable(){
   const k=st.sort,d=st.dir;
   const list=filtered().sort((a,b)=>{const x=sortv(a,k),y=sortv(b,k);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});
   document.querySelectorAll("#tbl th").forEach(th=>{if(th.dataset.k===k)th.setAttribute("aria-sort",d>0?"ascending":"descending");else th.removeAttribute("aria-sort")});
+  $("#psortSel").innerHTML=[...document.querySelectorAll("#tbl th[data-k]")].map(th=>'<option value="'+th.dataset.k+'"'+(th.dataset.k===k?' selected':'')+'>'+(th.dataset.k==="name"?"Name":esc(th.textContent))+'</option>').join("");
+  $("#psortDir").textContent=d>0?(k==="name"?"A–Z ▲":"Low to high ▲"):(k==="name"?"Z–A ▼":"High to low ▼");
   $("#load").textContent=list.length+" players"+(st.watch&&!list.length?" in your watchlist yet. Star a player to add them.":"");
   $("#tbl tbody").innerHTML=list.slice(0,shown).map(p=>{
     const pj=proj(p);
@@ -720,6 +722,8 @@ function bind(){
   $("#q").addEventListener("input",e=>{st.q=e.target.value;shown=50;renderTable()});
   $("#watch").addEventListener("click",e=>{st.watch=!st.watch;e.currentTarget.setAttribute("aria-pressed",st.watch);shown=50;save();renderTable()});
   $("#more").addEventListener("click",()=>{shown+=100;renderTable()});
+  $("#psortSel").addEventListener("change",e=>{const k=e.target.value;st.sort=k;st.dir=k==="name"||k==="be"?1:-1;save();renderTable()});
+  $("#psortDir").addEventListener("click",()=>{st.dir*=-1;save();renderTable()});
   $("#tbl thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=k==="name"||k==="be"?1:-1}save();renderTable()});
   $("#addMenu").addEventListener("click",e=>{const b=e.target.closest("[data-addto]");if(!b||b.disabled)return;const m=$("#addMenu"),id=m.dataset.id;m.hidden=true;m.dataset.id="";const msg=addPlayer(id,b.dataset.addto);if(msg)$("#load").textContent=msg});
   document.addEventListener("click",e=>{const m=$("#addMenu");if(!m.hidden&&!e.target.closest("#addMenu,[data-addp]")){m.hidden=true;m.dataset.id=""}});
