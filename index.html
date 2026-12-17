@@ -396,6 +396,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 <span class="sub">Fill every score with:</span>
 <button class="chip" data-fill="last">Last score</button><button class="chip" data-fill="l3">Last 3 avg</button><button class="chip" data-fill="avg">Season avg</button><button class="chip" data-fill="be">Breakeven</button><button class="chip" data-fill="">Clear</button>
 </div>
+<span class="chips" id="ppos" role="group" aria-label="Position" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"></span>
 <div class="scroll"><table class="stack" id="ptbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
 <p class="sub">Each round's price = 75% of the previous price + 25% of the magic number × the average of the player's last three scores, rounded to the nearest $100, using your scores for the rounds ahead. Breakeven is the score needed next round to hold that price. Prices only start moving after a player's third game. The magic number is held fixed, though in reality it drifts a little each round, so later rounds are less certain.</p>
 </div>
@@ -999,18 +1000,22 @@ function pTotals(){
   $("#pfigs").innerHTML='<div><b>'+money(now)+'</b><span>squad value now</span></div><div><b>'+money(per[NR-1])+'</b><span>projected after '+R[NR-1].label+'</span></div><div><b class="'+(d>0?"up":d<0?"down":"")+'">'+signed(d)+'</b><span>change over 5 rounds</span></div><div><b class="up">'+up+'</b><span>players rising</span></div><div><b class="down">'+dn+'</b><span>players falling</span></div>';
   $("#ptbl tfoot").innerHTML='<tr><td>Squad value</td><td>'+money(now)+'</td>'+per.map((v,k)=>'<td class="rc"><span class="pp">'+money(v)+'</span><span class="pb '+(v-(k?per[k-1]:now)>0?"up":v-(k?per[k-1]:now)<0?"down":"")+'">'+signed(v-(k?per[k-1]:now))+'</span></td>').join("")+'<td class="'+(d>0?"up":d<0?"down":"")+'">'+signed(d)+'</td></tr>';
 }
+let ppos=store.get("sc.ppos","");
 function renderPrices(){
   if(!P.length||$("#v-prices").hidden)return;
+  if(ppos==="FLEX"&&!T.rules.FLEX[0])ppos="";
+  $("#ppos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-ppos="'+k+'" aria-pressed="'+(ppos===k)+'">'+t+'</button>').join("");
   $("#pmn").textContent="$"+pmn().toLocaleString("en-AU");
   const R=aheadRounds();
   $("#ptbl thead").innerHTML='<tr><th>Player</th><th>Now</th>'+R.map(r=>'<th class="rc">'+r.label+'</th>').join("")+'<th>5-round change</th></tr>';
   let b='';
-  for(const[l,n]of LINES){const f=T.rules[l][0],a=T.lines[l];const rows=a.map((id,i)=>{const p=id&&byId(id);return p?prow(p,i<f||l==="FLEX"?"field":"bench"):""}).join("");if(rows)b+='<tr class="grp"><td colspan="'+(NR+3)+'">'+n.toUpperCase()+'</td></tr>'+rows}
-  $("#ptbl tbody").innerHTML=b||'<tr><td colspan="'+(NR+3)+'" class="sub">Your team is empty. Add players on the My team tab.</td></tr>';
+  for(const[l,n]of LINES){const f=T.rules[l][0],a=T.lines[l];const rows=a.map((id,i)=>{const p=id&&byId(id);if(p&&ppos&&(ppos==="FLEX"?l!=="FLEX":!p.pos.includes(ppos)))return "";return p?prow(p,i<f||l==="FLEX"?"field":"bench"):""}).join("");if(rows)b+='<tr class="grp"><td colspan="'+(NR+3)+'">'+n.toUpperCase()+'</td></tr>'+rows}
+  $("#ptbl tbody").innerHTML=b||'<tr><td colspan="'+(NR+3)+'" class="sub">'+(ppos&&allIds().length?'No players in your team for this position.':'Your team is empty. Add players on the My team tab.')+'</td></tr>';
   pTotals();
 }
 function updRow(tr){const p=byId(tr.dataset.pid),S=sim(p);tr.querySelectorAll("td.rc").forEach(td=>{td.querySelector(".out").innerHTML=cellHtml(S[+td.dataset.k])});const t=S[NR-1].price-p.price,c=tr.querySelector(".tch");c.textContent=signed(t);c.className="tch "+(t>0?"up":t<0?"down":"")}
 function bindPrices(){
+  $("#ppos").addEventListener("click",e=>{const b=e.target.closest("[data-ppos]");if(!b)return;ppos=b.dataset.ppos;store.set("sc.ppos",ppos);renderPrices()});
   const v=$("#v-prices");
   v.addEventListener("input",e=>{const t=e.target;if(!t.dataset.ps)return;const id=t.dataset.ps,k=+t.dataset.k,a=PS5[id]||(PS5[id]=Array(NR).fill(null));
     a[k]=t.value===""?null:Math.max(0,Math.min(300,Math.round(+t.value)));if(a.every(x=>x==null))delete PS5[id];store.set("sc.pscores5"+SFX,PS5);updRow(t.closest("tr"));pTotals()});
