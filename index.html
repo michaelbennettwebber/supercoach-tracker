@@ -78,6 +78,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .drsc{display:inline-grid;place-items:center;background:#111;color:var(--field);font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:8px;text-decoration:none;transform:rotate(-4deg)}
 .drlinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}.drlinks b{color:var(--field);font:700 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em}.drlinks a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--field);padding-bottom:1px}
 .tview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tlsm{display:none;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}.tlsm label{font-size:13px;color:var(--mute)}.tlsm select{flex:1;min-width:0;min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit}.tlsm [hidden]{display:none}
 #tltbl td{font-variant-numeric:tabular-nums}#tltbl .pl{display:flex;align-items:center;gap:10px}#tltbl .pl .disc{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 12px/1 "Barlow Condensed",sans-serif;border:2px solid}.thb{all:unset;cursor:pointer;font:inherit;color:inherit}.thb:focus-visible{outline:2px solid var(--field);outline-offset:2px}#tltbl th[aria-sort] .thb{color:var(--field)}#tltbl tbody tr[data-open]{cursor:pointer}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
 .kv div{background:var(--soft);border-radius:10px;padding:8px 10px}
@@ -272,6 +273,7 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 #tbl td::before,#tltbl td::before,#byeScores td::before{float:none;display:block;width:auto;margin:0 0 1px;font-size:11px;line-height:1.2}
 #tbl td:first-child,#tltbl td:first-child,#byeScores td:first-child{grid-column:1/-1}
 #tltbl tr.grp{display:block;padding:12px 0 4px}
+.tlsm{display:flex!important}#tltbl thead{display:none}
 #ptbl tr{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 6px}
 #ptbl td{display:block;padding:0!important;min-width:0!important;text-align:center}
 #ptbl td::before{float:none;display:block;width:auto;margin:0 0 2px;font-size:11px}
@@ -424,7 +426,7 @@ td[data-role]{cursor:help}
 <div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric"></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
 <div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
-<div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
+<div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
 <div id="tpanel"></div>
 <details class="rules"><summary>Salary cap and squad rules</summary>
 <p class="sub">Set to the 2026 SuperCoach Classic rules ($10m cap; 6+2 defenders, 8+3 midfielders, 2+1 rucks, 6+2 forwards, 1 flex). Adjust if the 2027 rules change.</p>
@@ -829,11 +831,13 @@ function listRows(){
   const row=x=>{const p=x.p;return '<tr data-open="'+esc(x.id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(x.bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+(tlsort?x.n.replace(/s$/,"")+' · ':'')+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td><td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(x.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td><td data-role="cba" data-rid="'+esc(x.id)+'">'+(x.cba!=null?Math.round(x.cba)+"%":"–")+'</td><td data-role="ki" data-rid="'+esc(x.id)+'">'+(x.ki!=null?x.ki.toFixed(1):"–")+'</td></tr>'};
   $("#tlpos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-tlpos="'+k+'" aria-pressed="'+(tlpos===k)+'">'+t+'</button>').join("");
   $("#tltbl thead").innerHTML='<tr>'+TLCOLS.map(([k,t])=>'<th data-tls="'+k+'"'+(tlsort&&tlsort.k===k?' aria-sort="'+(tlsort.d>0?"ascending":"descending")+'"':'')+'><button class="thb">'+t+(tlsort&&tlsort.k===k?(tlsort.d>0?" ▲":" ▼"):"")+'</button></th>').join("")+'</tr>';
+  $("#tlsortSel").innerHTML='<option value="">Line (default)</option>'+TLCOLS.map(([k,t])=>'<option value="'+k+'"'+(tlsort&&tlsort.k===k?' selected':'')+'>'+(k==="name"?"Name":t)+'</option>').join("");
+  $("#tlsortDir").hidden=!tlsort;$("#tlsortDir").textContent=tlsort?(tlsort.d>0?(tlsort.k==="name"?"A–Z ▲":"Low to high ▲"):(tlsort.k==="name"?"Z–A ▼":"High to low ▼")):"";
   let b='';
   if(tlsort){const{k,d}=tlsort;items.sort((a,c)=>{const x=a[k],y=c[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});b=items.map(row).join("")}
   else for(const[l,n]of LINES){const g=items.filter(x=>x.l===l);if(g.length)b+='<tr class="grp"><td colspan="10">'+n.toUpperCase()+'</td></tr>'+g.map(row).join("")}
   $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players here yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
-  $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.";
+  $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+(matchMedia("(max-width:600px)").matches?"Use Sort by to order the list.":"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.");
 }
 function renderTeam(){
   if(!P.length)return;teamFigs();
@@ -866,6 +870,8 @@ function bindTeam(){
   const v=$("#v-team");
   $("#tltbl").addEventListener("click",e=>{const th=e.target.closest("[data-tls]");if(!th)return;e.stopPropagation();const k=th.dataset.tls,dflt=k==="name"?1:-1;
     tlsort=!tlsort||tlsort.k!==k?{k,d:dflt}:tlsort.d===dflt?{k,d:-dflt}:null;store.set("sc.tlsort",tlsort);listRows()});
+  $("#tlsortSel").addEventListener("change",e=>{const k=e.target.value;tlsort=k?{k,d:k==="name"?1:-1}:null;store.set("sc.tlsort",tlsort);listRows()});
+  $("#tlsortDir").addEventListener("click",()=>{if(!tlsort)return;tlsort={k:tlsort.k,d:-tlsort.d};store.set("sc.tlsort",tlsort);listRows()});
   $("#tfilter").addEventListener("change",e=>{tfilter=e.target.value;store.set("sc.tfilter",tfilter);renderTeam()});
   v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open]");if(!t)return;const d=t.dataset;
     if(t.id==="tsort"){sortByPrice(T.lines);tsel=null;changed();return}
