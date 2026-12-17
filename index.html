@@ -588,7 +588,7 @@ function rolePopHtml(p,kind){const r=roleNow(p);if(!r)return "";const yr=r===p.r
   const head='<div class="rp-h"><b>'+esc(p.name)+'</b><span class="sub">'+yr+(kind==="cba"?" centre bounce attendance":" kick-ins")+'</span></div>';
   let tot="",cells="";
   if(kind==="cba"){if(!r.cg)return "";tot='<div class="rp-t"><div><b>'+Math.round(r.cba)+'%</b><span>season</span></div><div><b>'+(r.cbaL3!=null?Math.round(r.cbaL3)+"%":"–")+'</b><span>last 3</span></div><div><b>'+r.cg+'</b><span>games</span></div></div>';
-    r.c.forEach((v,i)=>{if(v==null)return;cells+='<div><span>'+rl(i)+'</span>'+oppDisc(p.team,yr,i)+'<b style="background:hsl('+Math.round(Math.min(v,100)*1.2)+' 62% 40%)">'+Math.round(v)+'</b></div>'})}
+    r.c.forEach((v,i)=>{if(v==null)return;cells+='<div><span>'+rl(i)+'</span>'+oppDisc(p.team,yr,i)+'<b style="background:hsl('+Math.round(Math.min(v,100)*1.2)+' 62% 40%)">'+Math.round(v)+'%</b></div>'})}
   else{if(!r.kiTot)return "";const ps=(r.p||[]).reduce((a,b)=>a+(b||0),0);tot='<div class="rp-t"><div><b>'+r.kiTot+'</b><span>KI</span></div><div><b>'+ps+'</b><span>PO</span></div><div><b>'+(r.po!=null?Math.round(r.po)+"%":"–")+'</b><span>PO%</span></div><div><b>'+r.ki.toFixed(1)+'</b><span>per game</span></div></div>';
     r.k.forEach((v,i)=>{if(v==null)return;const po=(r.p||[])[i];cells+='<div><span>'+rl(i)+'</span>'+oppDisc(p.team,yr,i)+'<b style="background:'+(v?"hsl("+Math.min(v,6)*20+" 62% 40%)":"var(--soft)")+'">'+v+(v?'/'+(po||0):"")+'</b></div>'})}
   return head+tot+'<div class="rp-g">'+cells+'</div>'+(kind==="ki"?'<p class="sub">Each round: kick-ins / play-ons</p>':'')}
