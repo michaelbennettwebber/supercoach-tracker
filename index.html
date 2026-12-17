@@ -247,6 +247,11 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .tok.pcard .ct .tiers,.tok.pcard .ct .tacts{position:static;transform:none;display:flex;gap:3px}
 .tok.pcard.out .ls{color:#ff7a6e}.tok.pcard.sel{outline:3px solid var(--hi);outline-offset:2px}.tok.pcard.sel .disc{outline:none}
 @media(max-width:600px){.tok.pcard.pl{grid-template-areas:"nm nm" "dc ls" "no no" "pr av" "ct ct"}}
+.inj{display:inline-block;margin-left:6px;font:700 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:4px;vertical-align:middle;background:#c8352a;color:#fff}.inj.test{background:#e8a317;color:#111}
+.tok.pcard .inj{position:absolute;top:-7px;left:-5px;margin:0;z-index:2}.tok.pcard.hurt{border-color:#c8352a}
+.no.g1{background:#2e7d4f!important;color:#fff!important}.no.g2{background:#18a558!important;color:#fff!important}.no.r1{background:#8a3a33!important;color:#fff!important}.no.r2{background:#c8352a!important;color:#fff!important}
+#tbl .fx{white-space:nowrap}#tbl .fx .no,.fx3 .no{display:inline-block;font:700 11px/1 "Barlow Condensed",sans-serif;background:rgba(0,0,0,.45);color:#ffd400;border-radius:4px;padding:3px 4px;margin-right:3px}#tbl .fx .no.bye,.fx3 .no.bye{background:#555;color:#fff}
+.fx3{display:flex;gap:10px}.fx3>div{display:grid;gap:3px;justify-items:start}.fx3 .no{font-size:13px;padding:4px 6px}.injline{margin:10px 0 0}
 @media(max-width:560px){.tok{width:clamp(58px,19vw,72px)}.bl .tok{width:62px}.tok .nmt{font-size:12px}.tok .mt{font-size:12px}}
 #tpanel{max-width:900px;margin:16px auto 0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
@@ -290,6 +295,7 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 #tbl td::before,#tltbl td::before,#byeScores td::before{float:none;display:block;width:auto;margin:0 0 1px;font-size:11px;line-height:1.2}
 #tbl td:first-child,#tltbl td:first-child,#byeScores td:first-child{grid-column:1/-1}
 #tltbl tr.grp{display:block;padding:12px 0 4px}
+#tbl td.fx{grid-column:span 2;white-space:normal}
 .tlsm{display:flex!important}#tltbl thead{display:none}
 #ptbl tr{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 6px}
 #ptbl td{display:block;padding:0!important;min-width:0!important;text-align:center}
@@ -393,7 +399,7 @@ td[data-role]{cursor:help}
 <div>
 <p id="load">Loading…</p>
 <div class="tlsm"><label for="psortSel">Sort by</label><select id="psortSel"></select><button class="chip" id="psortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tbl"><thead><tr>
-<th data-k="name">Player</th><th data-k="price">Price</th><th data-k="avg">Avg</th><th data-k="l3">L3</th><th data-k="be">BE</th><th data-k="proj">Proj. change</th><th data-k="trend">Form</th><th data-k="cba" id="h-cba">CBA %</th><th data-k="ki" id="h-ki">Kick-ins</th>
+<th data-k="name">Player</th><th data-k="price">Price</th><th data-k="avg">Avg</th><th data-k="l3">L3</th><th data-k="be">BE</th><th data-k="proj">Proj. change</th><th data-k="trend">Form</th><th data-k="fix" title="Next 3 rounds, coloured by how many points those opponents gave up to this position in 2026">Next</th><th data-k="cba" id="h-cba">CBA %</th><th data-k="ki" id="h-ki">Kick-ins</th><th data-k="p100" title="Share of games with 100 or more">100+ %</th>
 </tr></thead><tbody></tbody></table></div>
 <button class="btn more" id="more" hidden>Show more players</button>
 </div>
@@ -582,6 +588,17 @@ function roleStats(r){if(!r)return null;const c=r.c.filter(v=>v!=null),k=r.k.fil
   return {team:r.team,c:r.c,k:r.k,p:r.p,cg:c.length,cba:c.length?mean(c):null,cbaL3:c.length?mean(c.slice(-3)):null,kg:k.length,ki:k.length?ks/k.length:null,kiTot:ks,po:ks?100*ps/ks:null}}
 function attachRoles(m,key){const byN={};for(const id in m){const n=nrmN(m[id].name);(byN[n]=byN[n]||[]).push(m[id])}
   for(const p of P){let r=m[p.id];if(!r){const c=byN[nrmN(p.name)]||[];r=c.find(x=>x.team===p.team)||(c.length===1?c[0]:null)}p[key]=roleStats(r)}}
+let DVP={},INJ={},GT=false;
+function attachBy(txt,fn){const m={};(txt||"").split("\n").forEach(l=>{l=l.trim();if(!l||l[0]==="#")return;const a=l.split("|");m[nrmN(a[0])+"|"+a[1]]=a;(m[nrmN(a[0])]=m[nrmN(a[0])]||[]).push(a)});
+  for(const p of P){const n=nrmN(p.name);let a=m[n+"|"+p.team];if(!a){const c=m[n]||[];a=c.length===1?c[0]:null}if(a)fn(p,a)}}
+function consOf(p){const v=p.games>=3?p.vals:null;if(v){const n=v.length,m=v.reduce((a,b)=>a+b,0)/n;return {yr:SEASON,g:n,p100:Math.round(100*v.filter(x=>x>=100).length/n),lo:Math.min(...v),hi:Math.max(...v),sd:Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/n)}}return p.c26||null}
+function dvpFor(p,o){const v=p.pos.map(q=>DVP[q]&&DVP[q][o]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+const POSL={DE:"defenders",MI:"midfielders",RU:"rucks",FO:"forwards"};
+function dvpCls(d){return d==null?"":d>=4?" g2":d>=1.5?" g1":d<=-4?" r2":d<=-1.5?" r1":""}
+function oppInfo(p,r){const tag=oppTag(p.team,r),o=oppOf(p.team,SEASON,r),d=o?dvpFor(p,o):null;return {tag,o,d,cls:tag==="BYE"?" bye":dvpCls(d),title:o&&d!=null?CLUB[o][0]+" gave up "+(d>0?"+":"")+d.toFixed(1)+" pts to "+p.pos.map(q=>POSL[q]).join("/")+" vs their average in 2026":""}}
+function fix3(p){const r0=lastRound()+1,a=[];for(let r=r0;r<r0+3&&r<=24;r++)a.push(oppInfo(p,r));return a}
+function fixScore(p){const a=fix3(p).filter(x=>x.tag!=="BYE"&&x.d!=null);return a.length?a.reduce((s,x)=>s+x.d,0)/a.length:null}
+function injTag(p){const j=p.inj;if(!j)return "";return '<span class="inj '+j.c+'" title="'+esc(j.txt)+'">'+esc(j.s)+'</span>'}
 function roleNow(p){return p.r27&&(p.r27.cg||p.r27.kg)?p.r27:p.r26}
 function nextPrice(p,x){
   if(p.games+1<3)return p.price;
@@ -597,11 +614,14 @@ function filtered(){
   const q=st.q.trim().toLowerCase();
   return P.filter(p=>(!st.pos||p.pos.includes(st.pos))&&(!st.teams.length||st.teams.includes(p.team))&&(!q||p.name.toLowerCase().includes(q))&&(!st.watch||watch.has(p.id)));
 }
-function sortv(p,k){if(k==="cba"||k==="ki"){const r=roleNow(p);return r?r[k]:null}return k==="name"?p.name:k==="proj"?proj(p):p[k]}
+function sortv(p,k){if(k==="fix")return fixScore(p);if(k==="p100"){const c=consOf(p);return c?c.p100:null}if(k==="tog"||k==="ppm"||k==="own")return p.gt?p.gt[k]:null;if(k==="cba"||k==="ki"){const r=roleNow(p);return r?r[k]:null}return k==="name"?p.name:k==="proj"?proj(p):p[k]}
 function spark(p){
   const v=p.vals.slice(-8),m=Math.max(150,...v);
   return '<span class="spark" aria-label="Last '+v.length+' scores: '+v.join(", ")+'">'+v.map(x=>'<i class="'+(p.avg!=null&&x>=p.avg?"hot":"")+'" style="height:'+Math.max(2,Math.round(22*Math.max(0,x)/m))+'px"></i>').join("")+'</span>';
 }
+function fixCell(p){const a=fix3(p);return '<td class="fx">'+(a.length?a.map(x=>'<span class="no'+x.cls+'"'+(x.title?' title="'+esc(x.title)+'"':'')+'>'+esc(x.tag||"–")+'</span>').join(""):"–")+'</td>'}
+function consCell(p){const c=consOf(p);return '<td>'+(c?c.p100+"%":"–")+'</td>'}
+function gtCells(p){if(!GT)return "";const g=p.gt||{};return '<td>'+(g.tog!=null?Math.round(g.tog)+"%":"–")+'</td><td>'+(g.ppm!=null?g.ppm.toFixed(2):"–")+'</td><td>'+(g.own!=null?g.own.toFixed(1)+"%":"–")+'</td>'}
 function roleCells(p){const r=roleNow(p);return '<td data-role="cba" data-rid="'+esc(p.id)+'">'+(r&&r.cba!=null?Math.round(r.cba)+"%":"–")+'</td><td data-role="ki" data-rid="'+esc(p.id)+'">'+(r&&r.kiTot?r.ki.toFixed(1)+'<span class="sub"> /g</span>':"–")+'</td>'}
 function rolePopHtml(p,kind){const r=roleNow(p);if(!r)return "";const yr=r===p.r27?2027:2026,rl=i=>i?"R"+i:"OR";
   const head='<div class="rp-h"><b>'+esc(p.name)+'</b><span class="sub">'+yr+(kind==="cba"?" centre bounce attendance":" kick-ins")+'</span></div>';
@@ -620,6 +640,12 @@ function rolePopHtml(p,kind){const r=roleNow(p);if(!r)return "";const yr=r===p.r
     document.addEventListener("mouseover",e=>{const td=e.target.closest("td[data-role]");if(td){if(td!==cur)show(td)}else if(cur&&!e.target.closest("#rolePop"))hide()});
     window.addEventListener("scroll",hide,{passive:true})}
 })();
+function extraBlock(p){const c=consOf(p),a=fix3(p),g=p.gt;let h='';
+  if(p.inj)h+='<p class="injline">'+injTag(p)+' '+esc(p.inj.txt)+'</p>';
+  if(a.length)h+='<div class="roles"><h4>Next 3 rounds</h4><div class="fx3">'+a.map((x,k)=>'<div><span class="sub">R'+(lastRound()+1+k)+'</span><span class="no'+x.cls+'">'+esc(x.tag||"–")+'</span><span class="sub">'+(x.d!=null&&x.tag!=="BYE"?(x.d>0?"+":"")+x.d.toFixed(1):"")+'</span></div>').join("")+'</div><p class="sub">Green = opponent gave up more points to '+p.pos.map(q=>POSL[q]).join("/")+' than usual in 2026, red = fewer.</p></div>';
+  if(c)h+='<div class="roles"><h4>Consistency '+(c.yr||2026)+'</h4><div class="kv"><div><b>'+c.p100+'%</b><span>games 100+</span></div><div><b>'+c.lo+'</b><span>lowest</span></div><div><b>'+c.hi+'</b><span>highest</span></div><div><b>'+Math.round(c.sd)+'</b><span>swing (std dev)</span></div></div><p class="sub">From '+c.g+' games.</p></div>';
+  if(g)h+='<div class="roles"><h4>Game time '+SEASON+'</h4><div class="kv"><div><b>'+(g.tog!=null?Math.round(g.tog)+"%":"–")+'</b><span>time on ground</span></div><div><b>'+(g.mins!=null?Math.round(g.mins):"–")+'</b><span>minutes / game</span></div><div><b>'+(g.ppm!=null?g.ppm.toFixed(2):"–")+'</b><span>points / minute</span></div><div><b>'+(g.own!=null?g.own.toFixed(1)+"%":"–")+'</b><span>owned</span></div></div></div>';
+  return h}
 function roleBlock(p){
   const yrs=[[2026,p.r26]].concat(SEASON===2027?[[2027,p.r27]]:[]);
   const row=([y,r])=>'<tr><th scope="row">'+y+'</th><td>'+(r&&r.cba!=null?Math.round(r.cba)+"%":"–")+'</td><td>'+(r&&r.cbaL3!=null?Math.round(r.cbaL3)+"%":"–")+'</td><td>'+(r&&r.kiTot?r.ki.toFixed(1):"–")+'</td><td>'+(r&&r.po!=null?Math.round(r.po)+"%":"–")+'</td></tr>';
@@ -653,8 +679,8 @@ function renderTable(){
   $("#load").textContent=list.length+" players"+(st.watch&&!list.length?" in your watchlist yet. Star a player to add them.":"");
   $("#tbl tbody").innerHTML=list.slice(0,shown).map(p=>{
     const pj=proj(p);
-    return '<tr data-id="'+esc(p.id)+'" aria-selected="'+(sel&&sel.id===p.id)+'"><td>'+addBtn(p)+'<button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button><span class="nm">'+esc(p.name)+'</span> <span class="sub">'+esc(p.team)+" · "+p.pos.map(x=>POS[x]).join("/")+'</span></td>'+
-    '<td>'+money(p.price)+'</td><td>'+f1(p.avg)+'</td><td>'+f1(p.l3)+'</td><td>'+(p.be==null?"–":p.be)+'</td><td class="'+(pj>0?"up":pj<0?"down":"")+'">'+signed(pj)+'</td><td>'+spark(p)+'</td>'+roleCells(p)+'</tr>';
+    return '<tr data-id="'+esc(p.id)+'" aria-selected="'+(sel&&sel.id===p.id)+'"><td>'+addBtn(p)+'<button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button><span class="nm">'+esc(p.name)+'</span>'+injTag(p)+' <span class="sub">'+esc(p.team)+" · "+p.pos.map(x=>POS[x]).join("/")+'</span></td>'+
+    '<td>'+money(p.price)+'</td><td>'+f1(p.avg)+'</td><td>'+f1(p.l3)+'</td><td>'+(p.be==null?"–":p.be)+'</td><td class="'+(pj>0?"up":pj<0?"down":"")+'">'+signed(pj)+'</td><td>'+spark(p)+'</td>'+fixCell(p)+roleCells(p)+consCell(p)+gtCells(p)+'</tr>';
   }).join("");
   $("#more").hidden=list.length<=shown;
 }
@@ -667,7 +693,7 @@ function renderDetail(){
   el.innerHTML='<div class="dhead"><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.team)+" · "+p.pos.map(x=>POS[x]).join(" / ")+" · "+p.games+' games</div></div><button class="star" id="dstar" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button></div>'+
   '<div style="margin-top:10px"><span class="price">'+money(p.price)+'</span> <span class="'+(chg>0?"up":chg<0?"down":"sub")+'">'+signed(chg)+' this season</span></div>'+
   '<div class="kv"><div><b>'+f1(p.avg)+'</b><span>Season avg</span></div><div><b>'+f1(p.l3)+'</b><span>Last 3</span></div><div><b>'+f1(p.l5)+'</b><span>Last 5</span></div><div><b>'+(p.be??"–")+'</b><span>Breakeven</span></div></div>'+
-  '<button class="btn addbtn" id="addMine">'+(inTeam(p.id)?'In my team · remove':'Add to my team')+'</button><p class="sub" id="addMsg"></p>'+'<svg id="chart" role="img" aria-label="Round by round scores for '+esc(p.name)+'"></svg>'+roleBlock(p)+
+  '<button class="btn addbtn" id="addMine">'+(inTeam(p.id)?'In my team · remove':'Add to my team')+'</button><p class="sub" id="addMsg"></p>'+'<svg id="chart" role="img" aria-label="Round by round scores for '+esc(p.name)+'"></svg>'+extraBlock(p)+roleBlock(p)+
   '<div class="whatif">'+(p.games>=2?
     '<label for="wi">Try a next-game score: <span id="wv">'+def+'</span></label><input type="range" id="wi" min="0" max="200" value="'+Math.min(200,Math.max(0,def))+'">'+
     '<div class="wres"><span class="big" id="wp"></span><span id="wc"></span></div>'+
@@ -790,7 +816,7 @@ const gst=(t,c)=>'background:'+(GUERN[t]||c[1])+';border-color:'+c[2]+';color:#f
 // Opponents by round (OR=0..R24), one letter per club in CLUB order (upper case = home, lower case = away), '-' = bye. Source: Squiggle fixture.
 const FIX={2026:{A:"-dRgFCObMnLj-GrKmqHpDeNfI",B:"Rp-oDlkAeCGiFhn-PgEqMcJHd",C:"pN-KlaDfObRmGe-iQnJdHBorF",D:"oA-IbFceJgpQrK-MNhLCaGqjB",E:"-JmLrKhDBiFnqCk-lObIjAgPM",F:"-gKNadqCrJeObl-GHiPmQRkAc",G:"hF-AjQRmLDbPcaHf-BiOkdElN",H:"GQn-kpEjIOMl-BgJfDaRcKibo",I:"JrOd-NpLhEqBk-oCjFGePmHQa",J:"ieP-GRMHdfkAoR-hIKcnELbDq",K:"-OfcHeBnpQJrIdEa-jNlGhFmR",L:"-MqeCBNigPaH-FQnEmdKOjrGp",M:"-lEQnOjGaRhC-qPdALoFbIpKe",N:"-cHfMilKqAoEp-BLdCkJrQaOg",O:"DkiB-maQchNfJpIR-eMglPCnH",P:"CBj-qHIrKlDgNOm-bRfAioMeL",Q:"-hLmPgFoNkIdEMl-cArBfnDiJ",R:"bIa-EjgPFmcKDjAo-pQhNfLCk"},2027:{A:"-IfRBHpkmGe-nJKLqOrMcNdFg",B:"-jDcaIQPfOm-HgNpFdLrEoGhk",C:"-nlBKDmjGRhFqE-oLiKgAdpMI",D:"-obFpcEqRlNmJk-hIBGefCAOn",E:"-kPjLGdFhnAiOcL-NqIDbRmgQ",F:"-RAdJQOeBiKcl-jGbNmqDhIaP",G:"-pJNoeLicaQK-BrfHjdCoMbEA",H:"-qNLIaJrEkC-bMiDgRjOpFlBm",I:"-aQphbRGjFoE-nHMdCeKrLfPc",J:"-BgEfrhCIMpOdaF-mGHlkPnqR",K:"-EmocPNAQHfgrDa-pMciJqRlB",L:"-MChengOpDrQF-eacPbJNiHKo",M:"-lKqRoCnAjBD-hPiJkFaQgEcH",N:"-ChgQLkMoEd-AIbQefOPlaJrD",O:"-DrKGMflNbIjep-CRanhGBQdL",P:"-GeIDkAbLqJr-OmBKlQnHjCif",Q:"-HiMnfbDkPglCR-nAEpFmKoJe",R:"-fOamJiHdcLPKqG-ohABIekNj"}};
 function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[yr])return null;const ch=(FIX[yr][String.fromCharCode(65+k)]||"")[i];if(!ch||ch==="-")return null;return ks[ch.toUpperCase().charCodeAt(0)-65]}
-function cardMid(p,no){return '<span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="no'+(no==="BYE"?" bye":"")+'">'+(no||"–")+'</span><span class="av">'+f1(p.avg)+'</span>'}
+function cardMid(p,r){const x=oppInfo(p,r),no=x.tag;return '<span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="no'+x.cls+'"'+(x.title?' title="'+esc(x.title)+'"':'')+'>'+(no||"–")+'</span><span class="av">'+f1(p.avg)+'</span>'}
 function nextOpp(team){return oppTag(team,lastRound()+1)}
 function oppTag(team,r){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[SEASON])return "";const ch=(FIX[SEASON][String.fromCharCode(65+k)]||"")[r];if(!ch)return "";if(ch==="-")return "BYE";return (ch===ch.toUpperCase()?"H":"A")+" v "+CLUB[ks[ch.toUpperCase().charCodeAt(0)-65]][0]}
 function oppDisc(team,yr,i){const o=oppOf(team,yr,i),c=o&&CLUB[o];return c?'<i class="od gu" style="'+gst(o,c)+'" title="v '+o+'"></i>':'<i class="od"></i>'}
@@ -801,8 +827,8 @@ function tok(l,i){
   const id=T.lines[l][i],p=id&&byId(id),on=tsel&&tsel.l===l&&tsel.i===i;
   if(!p)return '<button class="tok empty" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="Add '+SHORT[l]+'"><span class="disc">+</span><span class="nmt">'+SHORT[l]+'</span></button>';
   const [m,c]=metricOf(p),b=T.cap===id?"C":T.vc===id?"VC":(T.emergencies||[]).includes(id)?"E":"";
-  const last=p.prevOnly?null:p.s[p.s.length-1],no=nextOpp(p.team);
-  return '<button class="tok pcard" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+'">'+(b?'<span class="badge">'+b+'</span>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span>'+cardMid(p,no)+'</button>';
+  const last=p.prevOnly?null:p.s[p.s.length-1];
+  return '<button class="tok pcard'+(p.inj?' hurt':'')+'" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+(p.inj?' ('+esc(p.inj.s)+')':'')+'">'+(b?'<span class="badge">'+b+'</span>':'')+injTag(p)+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span>'+cardMid(p,lastRound()+1)+'</button>';
 }
 function chunk(n){if(n<=4)return [n];const a=Math.ceil(n/2);return [a,n-a]}
 function fieldRows(l,tk=tok){const f=T.rules[l][0];let i=0;return chunk(f).filter(k=>k>0).map(k=>{let s='<div class="frow">';for(let j=0;j<k;j++)s+=tk(l,i++);return s+'</div>'}).join("")}
@@ -976,7 +1002,7 @@ function byeTok(r,c){return (l,i)=>{
   const o=c.off.has(p.team),isNew=!allIds().includes(id),b=c.capId===id?(id===T.cap?"C":"VC"):isNew?"IN":"",used=c.counted.has(id),tr=tierOf(p);
   const radios='<span class="tiers" role="radiogroup" aria-label="Type for '+esc(p.name)+'">'+TIERS.map(([k,n])=>'<button class="tr t'+k+'" role="radio" aria-checked="'+(tr===k)+'" data-tier="'+k+'" data-tid="'+esc(id)+'" title="'+n+'" aria-label="'+n+'">'+k+'</button>').join("")+'</span>';
   const acts='<span class="tacts"><button class="tb t" data-ttrade="'+esc(id)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button>'+sBtn+'</span>';
-  return '<div class="tok pcard pl'+(o?" out":"")+(!o&&!used?" idle":"")+(on?" sel":"")+'" aria-label="'+esc(p.name)+(o?" (bye)":"")+'">'+(b?'<span class="badge">'+b+'</span>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(o?"BYE":pscore(r,p,c.off))+'</span>'+cardMid(p,oppTag(p.team,r))+'<span class="ct">'+radios+acts+'</span></div>'}}
+  return '<div class="tok pcard pl'+(p.inj?' hurt':'')+(o?" out":"")+(!o&&!used?" idle":"")+(on?" sel":"")+'" aria-label="'+esc(p.name)+(o?" (bye)":"")+'">'+(b?'<span class="badge">'+b+'</span>':'')+injTag(p)+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(o?"BYE":pscore(r,p,c.off))+'</span>'+cardMid(p,r)+'<span class="ct">'+radios+acts+'</span></div>'}}
 const clubChip=t=>{const c=CLUB[t];return '<span class="club">'+(c?'<span class="disc gu" style="'+gst(t,c)+'">'+lab(t,c)+'</span>':'')+esc(t)+'</span>'};
 const clubDisc=t=>{const c=CLUB[t];return c?'<span class="disc gu" title="'+esc(t)+'" style="'+gst(t,c)+'">'+lab(t,c)+'</span>':esc(t)};
 function tradesHtml(r){
@@ -1179,6 +1205,13 @@ async function start(){
     const txt=new TextDecoder().decode(await new Blob(chunks).arrayBuffer());
     P=parse(txt);
     try{const rf=await Promise.all(["roles2026.csv"].concat(SEASON===2027?["roles2027.csv"]:[]).map(f=>fetch(f).then(r=>r.ok?r.text():"").catch(()=>"")));attachRoles(parseRoles(rf[0]),"r26");if(SEASON===2027)attachRoles(parseRoles(rf[1]),"r27")}catch(e){}
+    try{const [c26,dv,inj,gt]=await Promise.all(["cons2026.csv","dvp2026.json","injuries.csv","gametime"+SEASON+".csv"].map(f=>fetch(f).then(r=>r.ok?r.text():"").catch(()=>"")));
+      attachBy(c26,(p,a)=>{p.c26={yr:2026,g:+a[2],p100:+a[3],lo:+a[4],hi:+a[5],sd:+a[6]}});
+      try{DVP=JSON.parse(dv).dvp||{}}catch(e){}
+      attachBy(inj,(p,a)=>{const st=(a[2]||"").toUpperCase(),c=/TEST|TBC|DOUBT/.test(st)?"test":"out";p.inj={s:c==="test"?"TEST":/SUSP/.test(st)?"SUSP":"OUT",c,txt:[a[3],a[4]&&("return: "+a[4])].filter(Boolean).join(" · ")||st}});
+      attachBy(gt,(p,a)=>{const n=x=>x===""||x==null?null:+x;p.gt={tog:n(a[2]),mins:n(a[3]),ppm:n(a[4]),own:n(a[5])};GT=true});
+      if(GT)document.querySelector("#tbl thead tr").insertAdjacentHTML("beforeend",'<th data-k="tog">TOG %</th><th data-k="ppm">PPM</th><th data-k="own">Own %</th>');
+    }catch(e){}
     {const has27=SEASON===2027&&P.some(p=>p.r27&&(p.r27.cg||p.r27.kg)),tag=has27?" ’27":" ’26";$("#h-cba").textContent="CBA %"+tag;$("#h-ki").textContent="Kick-ins"+tag}
   }catch(e){$("#status").textContent="The player data didn't load. Refresh the page to try again.";$("#load").textContent="";return}
   $("#status").textContent=META.status;
