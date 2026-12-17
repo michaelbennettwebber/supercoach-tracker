@@ -250,6 +250,8 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .acct{position:absolute;top:12px;right:16px;display:flex;gap:10px;align-items:center;font-size:.8rem;font-weight:600;color:var(--fieldink);z-index:2}
 .acct button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.45);background:transparent;color:var(--fieldink);cursor:pointer}
 .acct button:hover{background:rgba(0,0,0,.1)}
+.tipw{position:relative;display:inline-flex;align-items:center;gap:6px}.tipb{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 13px/1 inherit;cursor:help;padding:0}.tipb:hover,.tipb:focus-visible{color:var(--ink);border-color:var(--field)}
+.tipt{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:min(320px,calc(100vw - 24px));background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.5)}.tipt b{display:block;margin-bottom:4px}.tipb:hover+.tipt,.tipb:focus+.tipt{display:block}
 @media(max-width:600px){.acct span{display:none}}
 #pw{background:rgba(20,20,20,.75)}
 #pw .row{display:flex;gap:8px}#pw .row button{flex:1}
@@ -364,11 +366,11 @@ td[data-role]{cursor:help}
 <div class="clubs" id="clubs" role="group" aria-label="Filter by club"></div>
 <div class="controls">
 <div class="chips" id="pos" role="group" aria-label="Position"></div>
-<select id="mode" aria-label="Expected next score">
+<span class="tipw"><select id="mode" aria-label="Expected next score">
 <option value="l3">Expect last-3 average</option>
 <option value="l5">Expect last-5 average</option>
 <option value="avg">Expect season average</option>
-</select>
+</select><button type="button" class="tipb" aria-label="What does this do?" aria-describedby="modeTip">?</button><span class="tipt" role="tooltip" id="modeTip"><b>Expected next score</b>This doesn't filter or sort. It sets the score each player is assumed to make next round, which drives the projected price figures: Proj. change on this tab, projected squad value on My team, and the default next score on Price projections.<br><br>Example: on last-3 average, a player averaging 110 over his last 3 is assumed to score 110, and the price formula works out his rise or drop. Prices only move after a player's 3rd game.</span></span>
 <input type="search" id="q" placeholder="Search a player" aria-label="Search a player">
 <button class="chip" id="watch" aria-pressed="false">Watchlist only</button>
 </div>
