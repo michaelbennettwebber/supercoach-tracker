@@ -393,7 +393,7 @@ td[data-role]{cursor:help}
 <div class="figs" id="figs"></div>
 </div>
 </header>
-<nav class="tabs" aria-label="Views"><div class="wrap"><a href="#players" id="t-players">Players</a><a href="#my-team" id="t-team">My team</a><a href="#prices" id="t-prices">Price projections</a><a href="#captain" id="t-cap">Captaincy</a><a href="#trades" id="t-trades">Trade planner</a><a href="#byes" id="t-byes">Bye planner</a></div></nav>
+<nav class="tabs" aria-label="Views"><div class="wrap"><a href="#my-team" id="t-team">My team</a><a href="#players" id="t-players">Players</a><a href="#prices" id="t-prices">Price projections</a><a href="#captain" id="t-cap">Captaincy</a><a href="#trades" id="t-trades">Trade planner</a><a href="#byes" id="t-byes">Bye planner</a></div></nav>
 
 <main>
 <div id="v-players">
@@ -1272,7 +1272,7 @@ function renderCap(){const sel=$("#capR");const r0=Math.max(1,lastRound()+1);if(
     const yrs=HYRS.filter(y=>Object.values(HIST).some(a=>a.some(g=>g.y===y)));
     $("#capFoot").textContent="Rating ranks every option out of 100 using all of this (hover the ? for the weights). History covers "+(yrs.length?yrs.join(" and "):"no seasons yet")+(SEASON===2027&&P.some(p=>p.games)?" plus 2027":"")+". Opp. effect is how many points that club gave up to this position in 2026 versus usual. Captain proj. = expected + half the opp. effect + half the player's own gap against this club (full weight after 3 games). Colours on past scores run red (low) to green (high). C and VC set your captain and vice-captain on My team.";
   })}
-function route(){const h=location.hash,cp=h==="#captain",t=h==="#my-team",pr=h==="#prices",tp=h==="#trades",by=h==="#byes"||tp;if(by){const m=tp?"all":"byes";if(m!==PMODE){PMODE=m;bsel=null}}$("#v-team").hidden=!t;$("#v-prices").hidden=!pr;$("#v-byes").hidden=!by;$("#v-cap").hidden=!cp;$("#v-players").hidden=t||pr||by||cp;[["#t-team",t],["#t-prices",pr],["#t-trades",tp],["#t-byes",by&&!tp],["#t-cap",cp],["#t-players",!t&&!pr&&!by&&!cp]].forEach(([q,on])=>on?$(q).setAttribute("aria-current","page"):$(q).removeAttribute("aria-current"));if(cp)renderCap();if(t)renderTeam();if(pr)renderPrices();if(by)renderByes()}
+function route(){const h=["#players","#my-team","#prices","#captain","#trades","#byes"].includes(location.hash)?location.hash:"#my-team",cp=h==="#captain",t=h==="#my-team",pr=h==="#prices",tp=h==="#trades",by=h==="#byes"||tp;if(by){const m=tp?"all":"byes";if(m!==PMODE){PMODE=m;bsel=null}}$("#v-team").hidden=!t;$("#v-prices").hidden=!pr;$("#v-byes").hidden=!by;$("#v-cap").hidden=!cp;$("#v-players").hidden=t||pr||by||cp;[["#t-team",t],["#t-prices",pr],["#t-trades",tp],["#t-byes",by&&!tp],["#t-cap",cp],["#t-players",!t&&!pr&&!by&&!cp]].forEach(([q,on])=>on?$(q).setAttribute("aria-current","page"):$(q).removeAttribute("aria-current"));if(cp)renderCap();if(t)renderTeam();if(pr)renderPrices();if(by)renderByes()}
 let ROOT=null;
 async function connectDb(){
   try{const c=window.claude;
