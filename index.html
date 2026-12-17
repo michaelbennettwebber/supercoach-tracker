@@ -256,9 +256,57 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 #pwMsg.ok{color:var(--up)!important}
 #pw [hidden]{display:none!important}
 .disc.gu{letter-spacing:.02em}.disc.gu i{font-style:normal;background:rgba(0,0,0,.6);padding:2px 2px 1px;border-radius:3px;line-height:1}
+@media(max-width:600px){
+.band{padding-block:20px}
+h1{font-size:32px}
+.status{font-size:13px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.figs b{font-size:22px}.figs span{font-size:11px;line-height:1.25}
+nav.tabs{position:sticky;top:0;z-index:20;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+nav.tabs .wrap{overflow-x:auto;scrollbar-width:none;padding:6px 10px 0;gap:2px;-webkit-overflow-scrolling:touch}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
+.acct{top:8px;right:10px}
+#tbl tr,#tltbl tr,#byeScores tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;padding-block:10px}
+#tbl td,#tltbl td,#byeScores td{display:block;padding:0!important;font-size:14px;min-width:0}
+#tbl td::before,#tltbl td::before,#byeScores td::before{float:none;display:block;width:auto;margin:0 0 1px;font-size:11px;line-height:1.2}
+#tbl td:first-child,#tltbl td:first-child,#byeScores td:first-child{grid-column:1/-1}
+#tltbl tr.grp{display:block;padding:12px 0 4px}
+#ptbl tr{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 6px}
+#ptbl td{display:block;padding:0!important;min-width:0!important;text-align:center}
+#ptbl td::before{float:none;display:block;width:auto;margin:0 0 2px;font-size:11px}
+#ptbl td:first-child{grid-column:1/-1;order:-3;text-align:start}
+#ptbl td:nth-child(2){grid-column:span 3;order:-2;text-align:start}
+#ptbl td:last-child{grid-column:span 2;order:-1;text-align:end}
+#ptbl tr.grp{display:block}#ptbl tr.grp td{text-align:start}
+#ptbl .rc .sc{width:100%;min-height:34px;font-size:15px}
+#ptbl .pb{font-size:10px;line-height:1.2}#ptbl .pp{font-size:13px}
+#ptbl tfoot tr{border-top:2px solid var(--line)}
+.btbl{font-size:13px}.btbl td,.btbl th{padding:8px 5px}
+.btbl .disc{width:18px;height:18px;border-width:1.5px}
+.btbl .offs{display:flex!important;flex-wrap:wrap;gap:3px!important;width:42px}
+#tbl td:first-child::before,#tltbl td:first-child::before,#byeScores td:first-child::before,#ptbl td:first-child::before{display:none}
+#ptbl .pb{white-space:normal;overflow-wrap:anywhere}
+}
+#sheetBg,#sheetX{display:none}
+@media(max-width:960px){
+#detail{display:none}
+body.sheet{overflow:hidden}
+body.sheet #detail{display:block;position:fixed;left:0;right:0;bottom:0;height:84vh;max-height:none;overflow-y:auto;z-index:60;margin:0;border-radius:18px 18px 0 0;background:var(--bg);padding-top:46px;overscroll-behavior:contain;box-shadow:0 -6px 24px rgba(0,0,0,.5)}
+body.sheet #sheetBg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55}
+body.sheet #sheetX{display:grid;place-items:center;position:fixed;right:12px;bottom:calc(84vh - 42px);z-index:61;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:16px;cursor:pointer}
+}
+@media(max-width:600px){
+.tiers{right:auto;left:-3px;top:-4px;transform:none}
+.tacts{left:auto;right:-3px;top:-4px;transform:none}
+.tr[aria-checked=false]{display:none}
+.tr,.tb{width:16px;height:16px;font-size:9px}
+.tacts{gap:3px}
+}
 </style>
 </head>
 <body>
+<div id="sheetBg"></div><button type="button" id="sheetX" aria-label="Close player details">✕</button>
 <div id="pw" hidden><form id="pwForm" autocomplete="off">
 <h2 id="pwTitle">Change password</h2>
 <p id="pwIntro" hidden>Welcome! Your login was set up for you, so please choose your own password before you start.</p>
@@ -607,9 +655,16 @@ function renderLists(){
   rows($("#hot"),[...tr].sort((a,b)=>b.trend-a.trend).slice(0,10),p=>p.trend,pts,"up");
   rows($("#cold"),[...tr].sort((a,b)=>a.trend-b.trend).slice(0,10),p=>p.trend,pts,"down");
 }
+const DET=$("#detail"),DPAR=DET.parentNode,DNEXT=DET.nextSibling,isMob=()=>matchMedia("(max-width:960px)").matches;
+function openSheet(){if(DET.parentNode!==document.body)document.body.appendChild(DET);document.body.classList.add("sheet");DET.scrollTop=0}
+function closeSheet(){document.body.classList.remove("sheet");if(DET.parentNode===document.body)DPAR.insertBefore(DET,DNEXT)}
+$("#sheetBg").addEventListener("click",closeSheet);$("#sheetX").addEventListener("click",closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sheet"))closeSheet()});
+window.addEventListener("resize",()=>{if(!isMob()&&document.body.classList.contains("sheet"))closeSheet()});
 function pick(id,scroll){
   sel=P.find(p=>p.id===id)||null;renderDetail();
   document.querySelectorAll("#tbl tbody tr").forEach(tr=>tr.setAttribute("aria-selected",tr.dataset.id===id));
+  if(isMob()){openSheet();return}
   if(scroll)$("#tracker").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 }
 function toggleWatch(id){watch.has(id)?watch.delete(id):watch.add(id);save();renderTable();if(sel&&sel.id===id)$("#dstar")?.setAttribute("aria-pressed",watch.has(id))}
@@ -783,7 +838,7 @@ function bindTeam(){
     if(d.c){T.cap=T.cap===d.c?null:d.c;if(T.vc===d.c)T.vc=null;changed();return}
     if(d.vc){T.vc=T.vc===d.vc?null:d.vc;if(T.cap===d.vc)T.cap=null;changed();return}
     if(d.sw){const[l,i]=d.sw.split(":");swapBench(l,+i);tsel=null;renderTeam();return}
-    if(d.open){location.hash="players";pick(d.open,true);return}
+    if(d.open){if(isMob()){pick(d.open);return}location.hash="players";pick(d.open,true);return}
     if(t.id==="clearTeam"){T.lines={DE:[],MI:[],RU:[],FO:[],FLEX:[]};T.cap=T.vc=null;T.source="manual";tsel=null;changed()}
   });
   v.addEventListener("input",e=>{if(e.target.id==="pq")fillPicker()});
@@ -884,7 +939,7 @@ function renderByeCalc(){
   $("#byeFigs").innerHTML='<div><b>'+c.total+'</b><span>projected team score'+(c.capId?" ("+(c.capId===T.cap?"captain":"vice-captain")+" doubled)":"")+'</span></div><div><b class="'+(c.scoring<c.fieldN?"down":"up")+'">'+c.scoring+' / '+c.fieldN+'</b><span>scoring players</span></div>'+TIERS.map(([k,n])=>'<div><b><span class="tdot t'+k+'">'+k+'</span>'+c.tiers[k][0]+'</b><span>'+n+(k==="M"?"":"s")+' scoring</span></div>').join("");
   $("#byeGround").innerHTML=groundHtml(byeTok(byeR,c));
   const mvAll=(PLAN.moves||{})[byeR]||[],mv=mvAll.filter(m=>m[0]!=="sort");
-  $("#byeMove").innerHTML=bsel?'<b>'+esc(byId(c.S.lines[bsel.l][bsel.i])?.name||"Empty spot")+'</b> selected. Tap S on a player or spot in the same line (or the flex spot) to swap them. Tap S again to cancel.':'Tap S on a bench player, then S on the player they should replace, to swap them. Tap T to trade a player out. P, M and R on the left set each player as premium, mid-priced or rookie. Swaps carry into later rounds.'+(mv.length?' '+mv.length+' swap'+(mv.length>1?"s":"")+' made this round.':'');
+  $("#byeMove").innerHTML=bsel?'<b>'+esc(byId(c.S.lines[bsel.l][bsel.i])?.name||"Empty spot")+'</b> selected. Tap S on a player or spot in the same line (or the flex spot) to swap them. Tap S again to cancel.':'Tap S on a bench player, then S on the player they should replace, to swap them. Tap T to trade a player out. P, M and R on the left set each player as premium, mid-priced or rookie'+(matchMedia("(max-width:600px)").matches?' (on a phone, tap the badge to switch it)':'')+'. Swaps carry into later rounds.'+(mv.length?' '+mv.length+' swap'+(mv.length>1?"s":"")+' made this round.':'');
   $("#byeReset").hidden=!mvAll.length;
   return c;
 }
@@ -922,7 +977,7 @@ function bindByes(){
   const v=$("#v-byes");
   v.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
     if(d.bye!=null){byeR=+d.bye;RSEL[PMODE]=byeR;bsel=null;store.set("sc.rsel",RSEL);renderByes();return}
-    if(d.tier){PLAN.tiers=PLAN.tiers||{};PLAN.tiers[d.tid]=d.tier;persistPlan();renderByes();return}
+    if(d.tier){PLAN.tiers=PLAN.tiers||{};let nt=d.tier;if(matchMedia("(max-width:600px)").matches&&b.getAttribute("aria-checked")==="true")nt=TIERS[(TIERS.findIndex(t=>t[0]===nt)+1)%3][0];PLAN.tiers[d.tid]=nt;persistPlan();renderByes();return}
     if(d.ttrade){const id=d.ttrade,p=byId(id),ts=tradesOf(byeR);let k=ts.findIndex(t=>t.out===id);if(k<0){ts.push({out:id,in:"",op:p.price,ip:null});k=ts.length-1;persistPlan()}bsel=null;renderByes();
       const row=document.querySelector('#byeTrades [data-tk="'+k+'"]');if(row){row.scrollIntoView({block:"center",behavior:"smooth"});const inp=row.querySelector('[data-tf=in]');if(inp&&!inp.disabled)setTimeout(()=>inp.focus({preventScroll:true}),300)}return}
     if(d.bslot){const[l,i]=d.bslot.split(":"),s={l,i:+i};
