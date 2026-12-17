@@ -242,6 +242,11 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .tok.pcard .badge{top:-8px;right:-6px}.tok.pcard .prs{display:none}
 .tok.pcard[aria-pressed=true]{outline:3px solid var(--hi);outline-offset:2px}.tok.pcard[aria-pressed=true] .disc{outline:none}
 @media(max-width:600px){.tok.pcard,.bl .tok.pcard{width:100%;max-width:96px;grid-template-columns:auto 1fr;grid-template-areas:"nm nm" "dc ls" "no no" "pr av";padding:5px 6px;gap:3px 4px}.tok.pcard .disc{width:24px}.tok.pcard .nmt{font-size:11px;text-align:center}.tok.pcard .ls{font-size:16px}.tok.pcard .pr{font-size:10px;text-align:center}.tok.pcard .no{font-size:10px;padding:2px 3px;justify-self:center}.tok.pcard .pr{text-align:left}.tok.pcard .prl{display:none}.tok.pcard .prs{display:inline}.tok.pcard .av{font-size:11px}}
+.tok.pcard.pl{grid-template-areas:"dc nm ls" "pr no av" "ct ct ct"}
+.tok.pcard .ct{grid-area:ct;display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.tok.pcard .ct .tiers,.tok.pcard .ct .tacts{position:static;transform:none;display:flex;gap:3px}
+.tok.pcard.out .ls{color:#ff7a6e}.tok.pcard.sel{outline:3px solid var(--hi);outline-offset:2px}.tok.pcard.sel .disc{outline:none}
+@media(max-width:600px){.tok.pcard.pl{grid-template-areas:"nm nm" "dc ls" "no no" "pr av" "ct ct"}}
 @media(max-width:560px){.tok{width:clamp(58px,19vw,72px)}.bl .tok{width:62px}.tok .nmt{font-size:12px}.tok .mt{font-size:12px}}
 #tpanel{max-width:900px;margin:16px auto 0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
@@ -785,7 +790,9 @@ const gst=(t,c)=>'background:'+(GUERN[t]||c[1])+';border-color:'+c[2]+';color:#f
 // Opponents by round (OR=0..R24), one letter per club in CLUB order (upper case = home, lower case = away), '-' = bye. Source: Squiggle fixture.
 const FIX={2026:{A:"-dRgFCObMnLj-GrKmqHpDeNfI",B:"Rp-oDlkAeCGiFhn-PgEqMcJHd",C:"pN-KlaDfObRmGe-iQnJdHBorF",D:"oA-IbFceJgpQrK-MNhLCaGqjB",E:"-JmLrKhDBiFnqCk-lObIjAgPM",F:"-gKNadqCrJeObl-GHiPmQRkAc",G:"hF-AjQRmLDbPcaHf-BiOkdElN",H:"GQn-kpEjIOMl-BgJfDaRcKibo",I:"JrOd-NpLhEqBk-oCjFGePmHQa",J:"ieP-GRMHdfkAoR-hIKcnELbDq",K:"-OfcHeBnpQJrIdEa-jNlGhFmR",L:"-MqeCBNigPaH-FQnEmdKOjrGp",M:"-lEQnOjGaRhC-qPdALoFbIpKe",N:"-cHfMilKqAoEp-BLdCkJrQaOg",O:"DkiB-maQchNfJpIR-eMglPCnH",P:"CBj-qHIrKlDgNOm-bRfAioMeL",Q:"-hLmPgFoNkIdEMl-cArBfnDiJ",R:"bIa-EjgPFmcKDjAo-pQhNfLCk"},2027:{A:"-IfRBHpkmGe-nJKLqOrMcNdFg",B:"-jDcaIQPfOm-HgNpFdLrEoGhk",C:"-nlBKDmjGRhFqE-oLiKgAdpMI",D:"-obFpcEqRlNmJk-hIBGefCAOn",E:"-kPjLGdFhnAiOcL-NqIDbRmgQ",F:"-RAdJQOeBiKcl-jGbNmqDhIaP",G:"-pJNoeLicaQK-BrfHjdCoMbEA",H:"-qNLIaJrEkC-bMiDgRjOpFlBm",I:"-aQphbRGjFoE-nHMdCeKrLfPc",J:"-BgEfrhCIMpOdaF-mGHlkPnqR",K:"-EmocPNAQHfgrDa-pMciJqRlB",L:"-MChengOpDrQF-eacPbJNiHKo",M:"-lKqRoCnAjBD-hPiJkFaQgEcH",N:"-ChgQLkMoEd-AIbQefOPlaJrD",O:"-DrKGMflNbIjep-CRanhGBQdL",P:"-GeIDkAbLqJr-OmBKlQnHjCif",Q:"-HiMnfbDkPglCR-nAEpFmKoJe",R:"-fOamJiHdcLPKqG-ohABIekNj"}};
 function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[yr])return null;const ch=(FIX[yr][String.fromCharCode(65+k)]||"")[i];if(!ch||ch==="-")return null;return ks[ch.toUpperCase().charCodeAt(0)-65]}
-function nextOpp(team){const r=lastRound()+1,ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[SEASON])return "";const ch=(FIX[SEASON][String.fromCharCode(65+k)]||"")[r];if(!ch)return "";if(ch==="-")return "BYE";return (ch===ch.toUpperCase()?"H":"A")+" v "+CLUB[ks[ch.toUpperCase().charCodeAt(0)-65]][0]}
+function cardMid(p,no){return '<span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="no'+(no==="BYE"?" bye":"")+'">'+(no||"–")+'</span><span class="av">'+f1(p.avg)+'</span>'}
+function nextOpp(team){return oppTag(team,lastRound()+1)}
+function oppTag(team,r){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[SEASON])return "";const ch=(FIX[SEASON][String.fromCharCode(65+k)]||"")[r];if(!ch)return "";if(ch==="-")return "BYE";return (ch===ch.toUpperCase()?"H":"A")+" v "+CLUB[ks[ch.toUpperCase().charCodeAt(0)-65]][0]}
 function oppDisc(team,yr,i){const o=oppOf(team,yr,i),c=o&&CLUB[o];return c?'<i class="od gu" style="'+gst(o,c)+'" title="v '+o+'"></i>':'<i class="od"></i>'}
 function disc(p){const c=CLUB[p.team];if(!c)return '<span class="disc">'+esc(p.team.slice(0,3).toUpperCase())+'</span>';return '<span class="disc gu" style="'+gst(p.team,c)+'" aria-hidden="true">'+lab(p.team,c)+'</span>'}
 function shortName(n){const a=n.split(" ");return a.length>1?a[0][0]+". "+a.slice(1).join(" "):n}
@@ -795,7 +802,7 @@ function tok(l,i){
   if(!p)return '<button class="tok empty" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="Add '+SHORT[l]+'"><span class="disc">+</span><span class="nmt">'+SHORT[l]+'</span></button>';
   const [m,c]=metricOf(p),b=T.cap===id?"C":T.vc===id?"VC":(T.emergencies||[]).includes(id)?"E":"";
   const last=p.prevOnly?null:p.s[p.s.length-1],no=nextOpp(p.team);
-  return '<button class="tok pcard" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+'">'+(b?'<span class="badge">'+b+'</span>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span><span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="no'+(no==="BYE"?" bye":"")+'">'+(no||"–")+'</span><span class="av">'+f1(p.avg)+'</span></button>';
+  return '<button class="tok pcard" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+'">'+(b?'<span class="badge">'+b+'</span>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span>'+cardMid(p,no)+'</button>';
 }
 function chunk(n){if(n<=4)return [n];const a=Math.ceil(n/2);return [a,n-a]}
 function fieldRows(l,tk=tok){const f=T.rules[l][0];let i=0;return chunk(f).filter(k=>k>0).map(k=>{let s='<div class="frow">';for(let j=0;j<k;j++)s+=tk(l,i++);return s+'</div>'}).join("")}
@@ -969,7 +976,7 @@ function byeTok(r,c){return (l,i)=>{
   const o=c.off.has(p.team),isNew=!allIds().includes(id),b=c.capId===id?(id===T.cap?"C":"VC"):isNew?"IN":"",used=c.counted.has(id),tr=tierOf(p);
   const radios='<span class="tiers" role="radiogroup" aria-label="Type for '+esc(p.name)+'">'+TIERS.map(([k,n])=>'<button class="tr t'+k+'" role="radio" aria-checked="'+(tr===k)+'" data-tier="'+k+'" data-tid="'+esc(id)+'" title="'+n+'" aria-label="'+n+'">'+k+'</button>').join("")+'</span>';
   const acts='<span class="tacts"><button class="tb t" data-ttrade="'+esc(id)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button>'+sBtn+'</span>';
-  return '<div class="tok'+(o?" out":"")+(!o&&!used?" idle":"")+(on?" sel":"")+'" aria-label="'+esc(p.name)+(o?" (bye)":"")+'">'+(b?'<span class="badge">'+b+'</span>':'')+'<span class="dw">'+radios+disc(p)+acts+'</span><span class="nmt">'+esc(shortName(p.name))+'</span><span class="mt">'+(o?"BYE":pscore(r,p,c.off))+'</span></div>'}}
+  return '<div class="tok pcard pl'+(o?" out":"")+(!o&&!used?" idle":"")+(on?" sel":"")+'" aria-label="'+esc(p.name)+(o?" (bye)":"")+'">'+(b?'<span class="badge">'+b+'</span>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(o?"BYE":pscore(r,p,c.off))+'</span>'+cardMid(p,oppTag(p.team,r))+'<span class="ct">'+radios+acts+'</span></div>'}}
 const clubChip=t=>{const c=CLUB[t];return '<span class="club">'+(c?'<span class="disc gu" style="'+gst(t,c)+'">'+lab(t,c)+'</span>':'')+esc(t)+'</span>'};
 const clubDisc=t=>{const c=CLUB[t];return c?'<span class="disc gu" title="'+esc(t)+'" style="'+gst(t,c)+'">'+lab(t,c)+'</span>':esc(t)};
 function tradesHtml(r){
