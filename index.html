@@ -271,7 +271,13 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 #tpanel{max-width:900px;margin:16px auto 0}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#gate,#pw{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+#gate,#scimp{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:16px}#scimp[hidden]{display:none}
+.scbox{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:grid;gap:10px}.scbox h2{margin:0;font-size:1.5rem}.scbox p{margin:0;font-size:.9rem;line-height:1.45;color:var(--mute)}.scbox p b{color:var(--ink)}.scbox a{color:var(--field)}
+.scx{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;line-height:1}.bml{display:inline-block;background:var(--field);color:var(--fieldink)!important;font-weight:700;padding:3px 10px;border-radius:6px;text-decoration:none;cursor:grab}
+#scTxt{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+#scRes{font-size:.9rem}#scRes .scl{display:grid;grid-template-columns:5.5em 1fr;gap:2px 8px;margin:6px 0}#scRes .scl span:nth-child(odd){color:var(--mute)}#scRes .bad{color:#ff8f84}#scRes .ok{color:#6fe3a0}
+.scact{display:flex;gap:8px;justify-content:flex-end}.btn.pri{background:var(--field);color:var(--fieldink);border-color:var(--field)}.btn.pri:disabled{opacity:.45}
+#pw{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
 #gate[hidden],#pw[hidden]{display:none}
 #gate form,#pw form{width:100%;max-width:360px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:26px 24px;display:grid;gap:12px}
 #gate h2,#pw h2{margin:4px 0 0;font-size:1.5rem}
@@ -363,6 +369,11 @@ td[data-role]{cursor:help}
 </head>
 <body>
 <div id="sheetBg"></div><button type="button" id="sheetX" aria-label="Close player details">✕</button>
+<div id="scimp" hidden><div class="scbox" role="dialog" aria-modal="true" aria-labelledby="scH"><button class="scx" type="button" data-scclose aria-label="Close">×</button><h2 id="scH">Import from SuperCoach</h2>
+<div id="scSteps"><p><b>Quickest (computer):</b> drag this button to your bookmarks bar once: <a class="bml" id="scBml" href="#">Send to DRSC</a>. Then open your <a href="https://www.supercoach.com.au/afl/classic/teampicker" target="_blank" rel="noopener">Team Picker</a> or <a href="https://www.supercoach.com.au/afl/classic/team/field" target="_blank" rel="noopener">My Team</a> on SuperCoach and click the bookmark.</p>
+<p><b>Any device:</b> open your Team Picker or My Team on SuperCoach, select all (Cmd/Ctrl+A, or long-press › Select all), copy, and paste it here:</p>
+<textarea id="scTxt" rows="4" placeholder="Paste the SuperCoach page here"></textarea></div>
+<div id="scRes"></div><div class="scact"><button class="btn" type="button" data-scclose>Cancel</button><button class="btn pri" type="button" id="scGo" disabled>Replace my team</button></div></div></div>
 <div id="pw" hidden><form id="pwForm" autocomplete="off">
 <h2 id="pwTitle">Change password</h2>
 <p id="pwIntro" hidden>Welcome! Your login was set up for you, so please choose your own password before you start.</p>
@@ -461,7 +472,7 @@ td[data-role]{cursor:help}
 <h2>My team</h2>
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
-<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
+<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button><button class="btn" id="scImpBtn" type="button">Import from SC</button></div>
 <div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
 <div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
@@ -954,6 +965,35 @@ function bindCap(){const v=$("#v-cap");
     if(d.capvc){T.vc=T.vc===d.capvc?null:d.capvc;if(T.vc===T.cap)T.cap=null;changed();renderCap();return}
     if(d.capgo){const p=byId(d.capgo);if(p){sel=p;renderDetail();location.hash="#players"}return}
     if(d.open){capOpen=capOpen===d.open?null:d.open;renderCap()}})}
+
+const SCURL="https://michaelbennettwebber.github.io/supercoach-tracker/";let SCNEW=null;
+function scParse(txt){const L=txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),SEC={Defenders:"DE",Midfielders:"MI",Rucks:"RU",Forwards:"FO",Flex:"FLEX"},ab={};Object.entries(CLUB).forEach(([k,v])=>ab[v[0]]=k);
+  const out={DE:[],MI:[],RU:[],FO:[],FLEX:[]},miss=[];let sec=null,seen=0;
+  for(let i=0;i<L.length;i++){const w=L[i];if(SEC[w]&&out[SEC[w]].length===0&&!(seen&&SEC[w]==="DE")){sec=SEC[w];if(sec==="DE")seen=1;continue}
+    if(/^Total Selected/.test(w)&&sec)break;if(!sec)continue;if(sec==="FLEX"&&out.FLEX.length>=size("FLEX"))break;
+    const m=w.match(/^([A-Z])\.$/);let ini,sur,j;if(m){ini=m[1];sur=L[i+1];j=i+2}else{const m2=w.match(/^([A-Z])\. (.+)$/);if(!m2)continue;ini=m2[1];sur=m2[2];j=i+1}
+    let club=null,price=null,k=j;for(;k<Math.min(L.length,j+6);k++){const c=L[k].match(/^([A-Z]{3})( \| [A-Z]{3})?$/);if(c&&!club)club=c[1];const pm=L[k].match(/^\$([\d,]+)$/);if(pm){price=+pm[1].replace(/,/g,"");break}}
+    if(!club||price==null)continue;i=k;
+    const nick=ab[club],nm=" "+sur.toLowerCase();let c=P.filter(p=>p.name[0]===ini&&(" "+p.name.toLowerCase()).endsWith(nm));const ct=c.filter(p=>p.team===nick);if(ct.length)c=ct;
+    c.sort((a,b)=>Math.abs(a.price-price)-Math.abs(b.price-price));const label=ini+". "+sur+" ("+club+")";
+    if(!c.length){miss.push(label);out[sec].push(null)}else out[sec].push(c[0].id)}
+  return {out,miss}}
+function scShow(txt){const r=scParse(txt||""),box=$("#scRes"),n=Object.values(r.out).reduce((a,v)=>a+v.filter(Boolean).length,0);SCNEW=null;
+  if(!txt||!txt.trim()){box.innerHTML="";$("#scGo").disabled=true;return}
+  if(!n){box.innerHTML='<p class="bad">No players found. Copy the whole Team Picker or My Team page, starting from the top.</p>';$("#scGo").disabled=true;return}
+  const over=LINES.filter(([l])=>r.out[l].length>size(l));
+  box.innerHTML='<p class="ok">Found '+n+' players'+(r.miss.length?'':' and matched them all')+'.</p><div class="scl">'+LINES.map(([l,t])=>'<span>'+esc(t||l)+'</span><span>'+r.out[l].map(id=>id?esc(byId(id).name):'<span class="bad">?</span>').join(", ")+'</span>').join("")+'</div>'+
+    (r.miss.length?'<p class="bad">Not found in the tracker: '+r.miss.map(esc).join(", ")+'. Their spots stay empty.</p>':'')+(over.length?'<p class="bad">More players than spots in: '+over.map(x=>x[1]||x[0]).join(", ")+'. Extras are left off.</p>':'')+'<p>This replaces your current team on My team. Your trade and bye plans stay as they are. Set your captain after importing.</p>';
+  SCNEW=r.out;$("#scGo").disabled=false}
+function scOpen(txt){$("#scimp").hidden=false;$("#scTxt").value=txt||"";$("#scSteps").hidden=!!txt;scShow(txt||"");if(!txt)setTimeout(()=>$("#scTxt").focus(),50)}
+function bindScImp(){const b=$("#scImpBtn");if(!b)return;b.addEventListener("click",()=>scOpen(""));
+  $("#scBml").href="javascript:(()=>{var t=document.body.innerText,i=t.indexOf('Defenders');if(!/supercoach/.test(location.host)||i<0){alert('Open your SuperCoach Team Picker or My Team page first, then click this bookmark.');return}open('"+SCURL+"#sc='+encodeURIComponent(t.slice(Math.max(0,i-20),i+7000)),'_blank')})()";
+  $("#scBml").addEventListener("click",e=>{e.preventDefault();alert("Drag this button to your bookmarks bar, then click it while you're on your SuperCoach team page.")});
+  $("#scTxt").addEventListener("input",e=>scShow(e.target.value));
+  $("#scimp").addEventListener("click",e=>{if(e.target.closest("[data-scclose]")||e.target.id==="scimp"){$("#scimp").hidden=true;$("#scSteps").hidden=false}});
+  $("#scGo").addEventListener("click",()=>{if(!SCNEW)return;LINES.forEach(([l])=>{T.lines[l]=SCNEW[l].slice(0,size(l))});const ids=new Set(allIds());if(!ids.has(T.cap))T.cap=null;if(!ids.has(T.vc))T.vc=null;T.source="supercoach";T.synced=new Date().toISOString().slice(0,10);
+    $("#scimp").hidden=true;$("#scSteps").hidden=false;changed();location.hash="#my-team"});
+  const m=location.hash.match(/^#sc=(.+)$/);if(m){let t="";try{t=decodeURIComponent(m[1])}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#my-team");route();scOpen(t)}}
 function bindTeam(){
   const v=$("#v-team");
   $("#tltbl").addEventListener("click",e=>{const th=e.target.closest("[data-tls]");if(!th)return;e.stopPropagation();const k=th.dataset.tls,dflt=k==="name"?1:-1;
@@ -1320,7 +1360,7 @@ async function start(){
   bind();bindTeam();bindCap();bindPrices();bindByes();window.addEventListener("hashchange",route);
   sel=P.find(p=>p.name==="Max Gawn")||P[0];
   renderTable();renderDetail();renderLists();route();
-  connectDb();
+  connectDb();bindScImp();
 }
 start();
 }
