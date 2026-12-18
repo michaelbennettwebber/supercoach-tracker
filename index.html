@@ -82,8 +82,14 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .tpos{display:inline-flex;flex:none;gap:4px;flex-wrap:nowrap}.tpos .chip{min-height:0!important;padding:5px 11px!important;font-size:13px}
 .tvr{display:inline-flex;flex:none;align-items:center;gap:10px;margin-left:auto}.tvr[hidden]{display:none}.tvr .fxkey{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin:0}.tvr .fxkey[hidden]{display:none}.kd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}.kd.fg{background:#2fa65a}.kd.fy{background:#e3b92f}.kd.fr{background:#d64235}
 @media(max-width:600px){.tview{flex-wrap:wrap;overflow:visible;gap:10px}.tpos{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.tpos::-webkit-scrollbar{display:none}.tvr .fxkey{display:none!important}.seg .chip{padding:6px 12px!important}}
+.tipsrc{display:none!important}h2 .tinfo{vertical-align:middle;margin-left:6px;font-size:12px;letter-spacing:0;text-transform:none}
+.controls .tvr{margin-left:auto}.wbtn{min-height:0!important;padding:5px 12px!important;font-size:13px}
+.pctl .chip{min-height:0!important;padding:5px 11px!important;font-size:13px}.pctl{gap:6px 8px;margin:12px 0}
+.pscope{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+#v-cap .capctl{gap:10px}
+.tinfo.open::after{content:attr(data-tip);position:fixed;left:16px;right:16px;top:auto;margin-top:34px;max-width:420px;background:#1d1d1e;color:#eee;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:400 12.5px/1.4 Inter,sans-serif;font-style:normal;z-index:50;white-space:pre-line;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .tinfo{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--mute);font:italic 700 12px/1 Georgia,serif;cursor:help;position:relative}
-.tinfo:hover::after,.tinfo:focus::after{content:attr(data-tip);position:fixed;right:16px;margin-top:34px;max-width:320px;background:#1d1d1e;color:#eee;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:400 12.5px/1.4 Inter,sans-serif;font-style:normal;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.4)}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tinfo:hover::after,.tinfo:focus::after{content:attr(data-tip);position:fixed;right:16px;margin-top:34px;max-width:380px;white-space:pre-line;background:#1d1d1e;color:#eee;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:400 12.5px/1.4 Inter,sans-serif;font-style:normal;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.4)}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .tlsm{display:none;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}.tlsm label{font-size:13px;color:var(--mute)}.tlsm select{flex:1;min-width:0;min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit}.tlsm [hidden]{display:none}
 #tltbl td{font-variant-numeric:tabular-nums}#tltbl .pl,#tbl .pl{display:flex;align-items:center;gap:10px}#tbl .pl .disc{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid}#tbl td{font-variant-numeric:tabular-nums}#tbl .pl .add,#tbl .pl .star{flex:none}#tltbl .pl .disc{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:400 14px/1 "Bebas Neue",sans-serif;border:2px solid}.thb{all:unset;cursor:pointer;font:inherit;color:inherit}.thb:focus-visible{outline:2px solid var(--field);outline-offset:2px}#tltbl th[aria-sort] .thb{color:var(--field)}#tltbl tbody tr[data-open]{cursor:pointer}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
@@ -463,18 +469,19 @@ td[data-role]{cursor:help}
 <div class="wrap">
 <div class="clubs" id="clubs" role="group" aria-label="Filter by club"></div>
 <div class="controls">
-<div class="chips" id="pos" role="group" aria-label="Position"></div>
+<div class="chips tpos" id="pos" role="group" aria-label="Position"></div>
 <span class="tipw"><select id="mode" aria-label="Expected next score">
 <option value="l3">Expect last-3 average</option>
 <option value="l5">Expect last-5 average</option>
 <option value="avg">Expect season average</option>
 </select><button type="button" class="tipb" aria-label="What does this do?" aria-describedby="modeTip">?</button><span class="tipt" role="tooltip" id="modeTip"><b>Expected next score</b>This doesn't filter or sort. It sets the score each player is assumed to make next round, which drives the projected price figures: Proj. change on this tab, projected squad value on My team, and the default next score on Price projections.<br><br>Example: on last-3 average, a player averaging 110 over his last 3 is assumed to score 110, and the price formula works out his rise or drop. Prices only move after a player's 3rd game.</span></span>
 <input type="search" id="q" placeholder="Search a player" aria-label="Search a player">
-<button class="chip" id="watch" aria-pressed="false">Watchlist only</button>
+<button class="chip wbtn" id="watch" aria-pressed="false" title="Show only your watchlist">★ Watchlist</button>
+<span class="tvr"><span class="fxkey"><i class="kd fg"></i>Easy<i class="kd fy"></i>Neutral<i class="kd fr"></i>Hard</span><span class="seg" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button></span></span>
 </div>
 <div class="grid">
 <div>
-<div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position</span></div><p id="load">Loading…</p>
+<p id="load">Loading…</p>
 <div class="tlsm"><label for="psortSel">Sort by</label><select id="psortSel"></select><button class="chip" id="psortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tbl"><thead><tr>
 <th data-k="name">Player</th><th data-k="last">Last rd</th><th data-k="g">Played</th><th data-k="tot">Total</th><th data-k="avg">Avg</th><th data-k="l3">3 Rd avg</th><th data-k="l5">5 Rd avg</th><th data-k="ppt">$ per point</th><th data-k="cba" id="h-cba">CBA %</th><th data-k="ki" id="h-ki">Kick-ins</th>
 </tr></thead><tbody></tbody></table></div>
@@ -520,8 +527,8 @@ td[data-role]{cursor:help}
 </div>
 <section class="band" id="v-team" hidden>
 <div class="wrap">
-<h2>My team</h2>
-<p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
+<h2>My team <span class="tinfo" data-tipfor="teamNote" tabindex="0">i</span></h2>
+<p class="sub tipsrc" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
 <div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
 <div class="tview" role="group" aria-label="Team view"><span class="seg"><button class="chip" data-tview="oval">Field</button><button class="chip" data-tview="list">List</button></span><span class="chips tpos" id="tlpos" role="group" aria-label="Position"></span><span class="tvr" id="tvr"><span class="fxkey"><i class="kd fg"></i>Easy<i class="kd fy"></i>Neutral<i class="kd fr"></i>Hard</span><span class="seg" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button></span><span class="tinfo" id="tlnote" tabindex="0" role="note">i</span></span></div>
@@ -537,43 +544,43 @@ td[data-role]{cursor:help}
 </section>
 <section class="band" id="v-byes" hidden>
 <div class="wrap">
-<h2 id="planTitle">Bye round planner</h2>
-<p class="sub" id="byeNote"></p>
+<h2><span id="planTitle">Bye round planner</span> <span class="tinfo" data-tipfor="byeNote,byeHelp" tabindex="0">i</span></h2>
+<p class="sub tipsrc" id="byeNote"></p>
 <div class="scroll" hidden><table class="btbl" id="byeSum"><thead><tr><th>Round</th><th>Clubs on a bye</th><th>Trades</th><th>Your players out</th><th>Scoring players</th><th>Projected score</th><th>Cash after trades</th></tr></thead><tbody></tbody></table></div>
 <div class="subtabs" role="tablist" aria-label="Bye rounds" id="byeTabs"></div>
 <div class="offs" id="byeOffs"></div>
 <div class="tfigs" id="byeFigs"></div>
 <div class="trades" id="byeTrades"></div>
-<div class="mvbar"><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
+<p class="tipsrc" id="byeHelp"></p><div class="mvbar"><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
 <div class="pitch" id="byeGround" style="margin-top:8px"></div>
 <h3 style="margin-top:28px">Projected scores</h3>
 <p class="sub">Type the score you expect from each player this round. A blank box uses their expected score, shown faintly. Bye players score nothing.</p>
 <div class="scroll"><table class="stack" id="byeScores"><thead><tr><th>Player</th><th>Status</th><th>Average</th><th>Last 3</th><th>Projected score</th></tr></thead><tbody></tbody></table></div>
-<div class="pctl"><span class="sub">Fill every score with:</span><button class="chip" data-bfill="l3">Last 3 avg</button><button class="chip" data-bfill="avg">Season avg</button><button class="chip" data-bfill="">Clear</button></div>
+<div class="pctl"><span class="sub pfl">Fill all:</span><button class="chip" data-bfill="l3">Last 3 avg</button><button class="chip" data-bfill="avg">Season avg</button><button class="chip" data-bfill="">Clear</button></div>
 </div>
 </section>
 <section class="band" id="v-cap" hidden>
 <div class="wrap">
-<h2>Captaincy planner</h2>
-<p class="sub" id="capNote">Pick a round to rank captain options. Each player's projection starts from their expected score (the setting on the Players page), then adds how that opponent has treated their position and how the player himself has scored against them in 2026.</p>
-<div class="capctl"><label>Round <select id="capR"></select></label><span class="chips" id="capScope" role="group" aria-label="Players to compare"><button class="chip" data-capscope="team">My team</button><button class="chip" data-capscope="all">All players</button></span><span class="chips" id="capPos" role="group" aria-label="Position"></span><input type="search" id="capQ" placeholder="Search a player" aria-label="Search a player"></div>
+<h2>Captaincy planner <span class="tinfo" data-tipfor="capNote" tabindex="0">i</span></h2>
+<p class="sub tipsrc" id="capNote">Pick a round to rank captain options. Each player's projection starts from their expected score (the setting on the Players page), then adds how that opponent has treated their position and how the player himself has scored against them in 2026.</p>
+<div class="capctl"><label>Round <select id="capR"></select></label><span class="seg" id="capScope" role="group" aria-label="Players to compare"><button class="chip" data-capscope="team">My team</button><button class="chip" data-capscope="all">All players</button></span><span class="chips tpos" id="capPos" role="group" aria-label="Position"></span><input type="search" id="capQ" placeholder="Search a player" aria-label="Search a player"></div>
 <div class="tlsm"><label for="capSortSel">Sort by</label><select id="capSortSel"></select><button class="chip" id="capSortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="capTbl"><thead></thead><tbody></tbody></table></div>
 <p class="sub" id="capFoot"></p>
 </div>
 </section>
 <section class="band" id="v-prices" hidden>
 <div class="wrap">
-<h2>Price projections</h2>
-<p class="sub" id="pNote">Type a score for each player in each of the next five rounds to see their price and breakeven after every round. A blank box uses the player's expected score, shown faintly. Players on a bye keep their price that round.</p>
+<h2>Price projections <span class="tinfo" data-tipfor="pNote,pHow" tabindex="0">i</span></h2>
+<p class="sub tipsrc" id="pNote">Type a score for each player in each of the next five rounds to see their price and breakeven after every round. A blank box uses the player's expected score, shown faintly. Players on a bye keep their price that round.</p>
 <div class="tfigs" id="pfigs"></div>
 <div class="pctl">
-<span class="sub">Magic number <b id="pmn" style="font:700 20px/1 'Bebas Neue',sans-serif;color:var(--ink);margin-inline-start:4px"></b> (calculated from the latest price changes)</span>
-<span class="sub">Fill every score with:</span>
+<span class="sub" title="Magic number, calculated from the latest price changes">MN <b id="pmn" style="font:700 18px/1 'Bebas Neue',sans-serif;color:var(--ink);margin-inline-start:3px"></b></span>
+<span class="sub pfl">Fill all:</span>
 <button class="chip" data-fill="last">Last score</button><button class="chip" data-fill="l3">Last 3 avg</button><button class="chip" data-fill="avg">Season avg</button><button class="chip" data-fill="be">Breakeven</button><button class="chip" data-fill="">Clear</button>
 </div>
-<div class="pscope"><span class="chips" id="pscope" role="group" aria-label="Players to show"><button class="chip" data-pscope="team">My team</button><button class="chip" data-pscope="all">All players</button><button class="chip" data-pscope="watch">Watchlist</button></span><input type="search" id="pq2" placeholder="Search a player" autocomplete="off" hidden></div><span class="chips" id="ppos" role="group" aria-label="Position" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"></span>
+<div class="pscope"><span class="seg" id="pscope" role="group" aria-label="Players to show"><button class="chip" data-pscope="team">My team</button><button class="chip" data-pscope="all">All players</button><button class="chip" data-pscope="watch">Watchlist</button></span><span class="chips tpos" id="ppos" role="group" aria-label="Position"></span><input type="search" id="pq2" placeholder="Search a player" autocomplete="off" hidden></div>
 <div class="scroll"><table class="stack" id="ptbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div><button class="btn" id="pmore" hidden>Show more players</button>
-<p class="sub">Each round's price = 75% of the previous price + 25% of the magic number × the average of the player's last three scores, rounded to the nearest $100, using your scores for the rounds ahead. Breakeven is the score needed next round to hold that price. Prices only start moving after a player's third game. The magic number is held fixed, though in reality it drifts a little each round, so later rounds are less certain.</p>
+<p class="sub tipsrc" id="pHow">Each round's price = 75% of the previous price + 25% of the magic number × the average of the player's last three scores, rounded to the nearest $100, using your scores for the rounds ahead. Breakeven is the score needed next round to hold that price. Prices only start moving after a player's third game. The magic number is held fixed, though in reality it drifts a little each round, so later rounds are less certain.</p>
 </div>
 </section>
 </main>
@@ -975,6 +982,9 @@ const gst=(t,c)=>'background:'+(GUERN[t]||c[1])+';border-color:'+c[2]+';color:#f
 const FIX={2026:{A:"-dRgFCObMnLj-GrKmqHpDeNfI",B:"Rp-oDlkAeCGiFhn-PgEqMcJHd",C:"pN-KlaDfObRmGe-iQnJdHBorF",D:"oA-IbFceJgpQrK-MNhLCaGqjB",E:"-JmLrKhDBiFnqCk-lObIjAgPM",F:"-gKNadqCrJeObl-GHiPmQRkAc",G:"hF-AjQRmLDbPcaHf-BiOkdElN",H:"GQn-kpEjIOMl-BgJfDaRcKibo",I:"JrOd-NpLhEqBk-oCjFGePmHQa",J:"ieP-GRMHdfkAoR-hIKcnELbDq",K:"-OfcHeBnpQJrIdEa-jNlGhFmR",L:"-MqeCBNigPaH-FQnEmdKOjrGp",M:"-lEQnOjGaRhC-qPdALoFbIpKe",N:"-cHfMilKqAoEp-BLdCkJrQaOg",O:"DkiB-maQchNfJpIR-eMglPCnH",P:"CBj-qHIrKlDgNOm-bRfAioMeL",Q:"-hLmPgFoNkIdEMl-cArBfnDiJ",R:"bIa-EjgPFmcKDjAo-pQhNfLCk"},2027:{A:"-IfRBHpkmGe-nJKLqOrMcNdFg",B:"-jDcaIQPfOm-HgNpFdLrEoGhk",C:"-nlBKDmjGRhFqE-oLiKgAdpMI",D:"-obFpcEqRlNmJk-hIBGefCAOn",E:"-kPjLGdFhnAiOcL-NqIDbRmgQ",F:"-RAdJQOeBiKcl-jGbNmqDhIaP",G:"-pJNoeLicaQK-BrfHjdCoMbEA",H:"-qNLIaJrEkC-bMiDgRjOpFlBm",I:"-aQphbRGjFoE-nHMdCeKrLfPc",J:"-BgEfrhCIMpOdaF-mGHlkPnqR",K:"-EmocPNAQHfgrDa-pMciJqRlB",L:"-MChengOpDrQF-eacPbJNiHKo",M:"-lKqRoCnAjBD-hPiJkFaQgEcH",N:"-ChgQLkMoEd-AIbQefOPlaJrD",O:"-DrKGMflNbIjep-CRanhGBQdL",P:"-GeIDkAbLqJr-OmBKlQnHjCif",Q:"-HiMnfbDkPglCR-nAEpFmKoJe",R:"-fOamJiHdcLPKqG-ohABIekNj"}};
 function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[yr])return null;const ch=(FIX[yr][String.fromCharCode(65+k)]||"")[i];if(!ch||ch==="-")return null;return ks[ch.toUpperCase().charCodeAt(0)-65]}
 function roleCls(id,l,i){return T.cap===id&&!isBench(l,i)?" rc":T.vc===id&&!isBench(l,i)?" rv":(T.emergencies||[]).includes(id)&&isBench(l,i)?" re":""}
+document.addEventListener("mouseover",e=>{const t=e.target.closest(".tinfo[data-tipfor]");if(t)t.dataset.tip=t.dataset.tipfor.split(",").map(i=>($("#"+i)||{}).textContent||"").filter(Boolean).join("\n\n")});
+document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest(".tinfo[data-tipfor]");if(t)t.dataset.tip=t.dataset.tipfor.split(",").map(i=>($("#"+i)||{}).textContent||"").filter(Boolean).join("\n\n")});
+document.addEventListener("click",e=>{const t=e.target.closest(".tinfo");document.querySelectorAll(".tinfo.open").forEach(x=>{if(x!==t)x.classList.remove("open")});if(t){if(t.dataset.tipfor)t.dataset.tip=t.dataset.tipfor.split(",").map(i=>($("#"+i)||{}).textContent||"").filter(Boolean).join("\n\n");t.classList.toggle("open")}});
 let CARDM=store.get("sc.cardm")||"last";
 function setCardM(){document.querySelectorAll("[data-cardm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cardm===CARDM)))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cardsw]");if(!b)return;e.stopPropagation();CARDM=CARDM==="pb"?"last":"pb";store.set("sc.cardm",CARDM);setCardM();renderTeam();if(!$("#v-byes").hidden)renderByes()});
@@ -1228,7 +1238,7 @@ function renderByeCalc(){
   $("#byeFigs").innerHTML='<div><b>'+c.total+'</b><span>projected team score'+(c.capId?" ("+(c.capId===T.cap?"captain":"vice-captain")+" doubled)":"")+'</span></div><div><b class="'+(c.scoring<c.fieldN?"down":"up")+'">'+c.scoring+' / '+c.fieldN+'</b><span>'+(isBye(byeR)?'best 18 scores counted':'scoring players')+'</span></div>'+(isBye(byeR)?TIERS:[]).map(([k,n])=>'<div><b><span class="tdot t'+k+'">'+k+'</span>'+c.tiers[k][0]+'</b><span>'+n+(k==="M"?"":"s")+' scoring</span></div>').join("");
   $("#byeGround").innerHTML=groundHtml(byeTok(byeR,c));
   const mvAll=(PLAN.moves||{})[byeR]||[],mv=mvAll.filter(m=>m[0]!=="sort");
-  $("#byeMove").innerHTML=bsel?'<b>'+esc(byId(c.S.lines[bsel.l][bsel.i])?.name||"Empty spot")+'</b> selected. Tap S on a player or spot in the same line (or the flex spot) to swap them. Tap S again to cancel.':'Tap S on a bench player, then S on the player they should replace, to swap them. Tap C or V to set your captain or vice-captain, and T to trade a player out.'+(isBye(byeR)?' In bye rounds, tap the P, M or R circle on the corner of a card to set each player as premium, mid-priced or rookie, so you can see who you have scoring across your best 18.':'')+' Swaps carry into later rounds.'+(mv.length?' '+mv.length+' swap'+(mv.length>1?"s":"")+' made this round.':'');
+  $("#byeMove").innerHTML=bsel?'<b>'+esc(byId(c.S.lines[bsel.l][bsel.i])?.name||"Empty spot")+'</b> selected. Tap S on a player or spot in the same line (or the flex spot) to swap them. Tap S again to cancel.':(mv.length?mv.length+' swap'+(mv.length>1?"s":"")+' made this round.':'');$("#byeHelp").textContent='Tap S on a bench player, then S on the player they should replace, to swap them. Tap C or V to set your captain or vice-captain, and T to trade a player out.'+(isBye(byeR)?' In bye rounds, tap the P, M or R circle on the corner of a card to set each player as premium, mid-priced or rookie, so you can see who you have scoring across your best 18.':'')+' Swaps carry into later rounds.';
   $("#byeReset").hidden=!mvAll.length;
   return c;
 }
