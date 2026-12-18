@@ -539,7 +539,7 @@ const SB={s:null,busy:null,
   async signOut(){const at=this.s&&this.s.at;try{if(at)await fetch(URL_+"/auth/v1/logout",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+at}})}catch(e){}this.s=null;this.clearLocal();location.reload()},
   expired(){this.s=null;try{localStorage.removeItem("sc.sb")}catch(e){}const n=document.getElementById("teamNote");if(n)n.textContent="Your sign-in has expired. Refresh the page to sign in again."}
 };
-function importFromHash(){const m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/);if(!m)return;try{const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(j.team)localStorage.setItem("sc.team27",JSON.stringify(j.team));if(j.plan)localStorage.setItem("sc.plan27",JSON.stringify(j.plan))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#my-team")}
+function importFromHash(){const m=location.hash.match(/^#import=([A-Za-z0-9_-]+)/);if(!m)return;try{const j=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));if(j.team){localStorage.setItem("sc.team27",JSON.stringify(j.team));window.IMPF=true}if(j.plan)localStorage.setItem("sc.plan27",JSON.stringify(j.plan))}catch(e){}history.replaceState(null,"",location.pathname+location.search+"#my-team")}
 function showAcct(firstPw){const a=document.getElementById("acct");if(!a||!SB.s)return;document.getElementById("acctEmail").textContent=(SB.s.email||"").replace("@drsctracker.com","");a.hidden=false;document.getElementById("signOut").onclick=()=>SB.signOut();
   const pw=document.getElementById("pw"),pf=document.getElementById("pwForm"),msg=document.getElementById("pwMsg"),pb=document.getElementById("pwBtn");
   let first=null;
@@ -1282,7 +1282,8 @@ async function connectDb(){
     const own=u?(await u.isOwner())??false:false;
     if(own)ROOT="team/";else{const id=u?await u.id():null;if(!id){db=null;return}ROOT="data/users/"+id+"/"}}
     const snap=await db.doc(ROOT+"main"+SFX).get();
-    if(snap.exists){const d=snap.data();T=JSON.parse(JSON.stringify(Object.assign({},T,d)));T.rules=Object.assign(JSON.parse(JSON.stringify(DEF_RULES)),T.rules||{});}
+    if(window.IMPF){window.IMPF=false;dbReady=true;if(allIds().length)persist()}
+    else if(snap.exists){const d=snap.data();T=JSON.parse(JSON.stringify(Object.assign({},T,d)));T.rules=Object.assign(JSON.parse(JSON.stringify(DEF_RULES)),T.rules||{});}
     else if(!snap.metadata||snap.metadata.fromCache===false){dbReady=true;if(allIds().length)persist()}
     try{const ps=await db.doc(ROOT+"plan"+SFX).get();if(ps.exists){PLAN=Object.assign({trades:{},scores:{},cash:null,moves:{}},JSON.parse(JSON.stringify(ps.data())));store.set("sc.plan"+SFX,PLAN)}else if(Object.keys(PLAN.trades).length||Object.keys(PLAN.scores).length||Object.keys(PLAN.moves||{}).length){dbReady=true;persistPlan()}}catch(e){}
     dbReady=true;norm();renderTeam();renderPrices();renderByes();renderTable();if(sel)renderDetail();
