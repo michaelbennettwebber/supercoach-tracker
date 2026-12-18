@@ -352,7 +352,7 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 .cl{color:var(--mute);font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}.cv{text-align:center;font:600 17px/1 Inter,sans-serif;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}.cv.best{color:var(--up);font-weight:800}.cv.best::after{content:" ▲";font-size:10px;vertical-align:2px}
 .cfxs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.cfx{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:41px;padding:4px 0 3px;border-radius:7px;font:400 14px/1 "Bebas Neue",sans-serif}.cfx b{font:600 9px/1 Inter,sans-serif;opacity:.85}.cfx i{font:600 9px/1 Inter,sans-serif;font-style:normal;opacity:.85}.cfx .disc{width:16px;height:16px;border-radius:50%;margin:0}.cfx.fg{background:#2fa65a;color:#fff}.cfx.fy{background:#e3b92f;color:#111}.cfx.fr{background:#c8352a;color:#fff}.cfx.fb{background:#555;color:#fff}.cfx.fn{background:transparent;color:#888}
 @media(max-width:700px){.cbox{margin:0;border-radius:0;min-height:100%;padding:14px 12px}.cg{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:6px}.cg .cl{grid-column:1/-1;padding:10px 0 2px;border:0;font-size:12px}.cg .ce{display:none}.ch .disc{width:34px;height:34px}.chn{font-size:15px}.chp{font-size:18px}.cv{font-size:16px}.cfx{width:calc(33% - 3px)}}
-.tacts2{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}.tacts2 .btn{margin:0}.tclear{border-color:#c8352a!important;color:#ff8a7f}.tclear.arm{background:#c8352a!important;color:#fff}#teamNote{max-width:720px}@media(max-width:600px){.tfigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tfigs div{padding:10px 12px}.tfigs b{font-size:28px}}#sheetBg,#sheetX{display:none}
+.tacts2{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}.tacts2 .btn{margin:0}.tclear{border-color:#c8352a!important;color:#ff8a7f}.tclear.arm{background:#c8352a!important;color:#fff}#teamNote{max-width:720px}@media(max-width:600px){.tfigs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tfigs div{padding:10px 12px}.tfigs b{font-size:28px}}.pscope{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}.pscope .chips{display:flex;gap:6px;flex-wrap:wrap}#pq2{padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit;width:min(320px,100%)}#pmore{margin-top:12px}#sheetBg,#sheetX{display:none}
 #v-players .grid{grid-template-columns:minmax(0,1fr)}#detail{display:none}
 body.sheet #detail{display:block;position:fixed;top:0;right:0;bottom:0;left:auto;width:min(480px,94vw);height:auto;max-height:none;overflow-y:auto;z-index:60;margin:0;border-radius:0;background:var(--bg);padding-top:52px;overscroll-behavior:contain;box-shadow:-8px 0 28px rgba(0,0,0,.5)}
 body.sheet #sheetBg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55}
@@ -537,8 +537,8 @@ td[data-role]{cursor:help}
 <span class="sub">Fill every score with:</span>
 <button class="chip" data-fill="last">Last score</button><button class="chip" data-fill="l3">Last 3 avg</button><button class="chip" data-fill="avg">Season avg</button><button class="chip" data-fill="be">Breakeven</button><button class="chip" data-fill="">Clear</button>
 </div>
-<span class="chips" id="ppos" role="group" aria-label="Position" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"></span>
-<div class="scroll"><table class="stack" id="ptbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="pscope"><span class="chips" id="pscope" role="group" aria-label="Players to show"><button class="chip" data-pscope="team">My team</button><button class="chip" data-pscope="all">All players</button><button class="chip" data-pscope="watch">Watchlist</button></span><input type="search" id="pq2" placeholder="Search a player" autocomplete="off" hidden></div><span class="chips" id="ppos" role="group" aria-label="Position" style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0"></span>
+<div class="scroll"><table class="stack" id="ptbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div><button class="btn" id="pmore" hidden>Show more players</button>
 <p class="sub">Each round's price = 75% of the previous price + 25% of the magic number × the average of the player's last three scores, rounded to the nearest $100, using your scores for the rounds ahead. Breakeven is the score needed next round to hold that price. Prices only start moving after a player's third game. The magic number is held fixed, though in reality it drifts a little each round, so later rounds are less certain.</p>
 </div>
 </section>
@@ -1008,7 +1008,7 @@ function listRows(){
     const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg,r=roleNow(p),lastv=po?null:p.s[p.s.length-1];
     items.push({id,p,l,n,bench,po,name:p.name,last:lastv,g:g||null,tot:g?(po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0)):null,avg,l3:po?null:p.l3,l5:po?null:p.l5,ppt:avg?Math.round(p.price/avg):null,cba:r&&r.cba!=null?r.cba:null,ki:r&&r.kiTot?r.ki:null})})}
   const row=x=>{const p=x.p;return '<tr data-open="'+esc(x.id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(x.bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+(tlsort?x.n.replace(/s$/,"")+' · ':'')+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td>'+(fxv?'<td>'+f1(x.avg)+'</td>'+fxEaseCell(p)+fxCells(p)+'</tr>':'<td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(x.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td><td data-role="cba" data-rid="'+esc(x.id)+'">'+(x.cba!=null?Math.round(x.cba)+"%":"–")+'</td><td data-role="ki" data-rid="'+esc(x.id)+'">'+(x.ki!=null?x.ki.toFixed(1):"–")+'</td></tr>')};
-  $("#tlpos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-tlpos="'+k+'" aria-pressed="'+(tlpos===k)+'">'+t+'</button>').join("");
+  $("#tlpos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]&&pscope==="team"?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-tlpos="'+k+'" aria-pressed="'+(tlpos===k)+'">'+t+'</button>').join("");
   const COLS=fxv?[["name","Player"],["avg","Avg"],["ease","Ease"]]:TLCOLS;if(tlsort&&!COLS.some(c=>c[0]===tlsort.k))tlsort=null;items.forEach(x=>x.ease=fxEase(x.p));$("#tltbl").classList.toggle("fxmode",fxv);setFxTog();
   $("#tltbl thead").innerHTML='<tr>'+COLS.map(([k,t])=>'<th data-tls="'+k+'"'+(tlsort&&tlsort.k===k?' aria-sort="'+(tlsort.d>0?"ascending":"descending")+'"':'')+'><button class="thb">'+t+(tlsort&&tlsort.k===k?(tlsort.d>0?" ▲":" ▼"):"")+'</button></th>').join("")+(fxv?fxHead():"")+'</tr>';
   $("#tlsortSel").innerHTML='<option value="">Line (default)</option>'+COLS.map(([k,t])=>'<option value="'+k+'"'+(tlsort&&tlsort.k===k?' selected':'')+'>'+(k==="name"?"Name":t)+'</option>').join("");
@@ -1292,7 +1292,7 @@ function cellHtml(c){if(c.bye)return '<span class="pbye">BYE</span><span class="
   return '<span class="pp '+(c.ch>0?"up":c.ch<0?"down":"")+'">'+money(c.price)+'</span><span class="pb">'+(c.early?"no change yet · ":"")+'BE '+(c.be??"–")+'</span>'}
 function prow(p,where){
   const id=p.id,c=CLUB[p.team],S=sim(p),R=aheadRounds(),tot=S[NR-1].price-p.price;
-  const tag=T.cap===id?'<span class="tag c">C</span>':T.vc===id?'<span class="tag c">VC</span>':where==="bench"?'<span class="tag">BENCH</span>':"";
+  const tag=T.cap===id?'<span class="tag c">C</span>':T.vc===id?'<span class="tag c">VC</span>':where==="bench"?'<span class="tag">BENCH</span>':where==="mine"?'<span class="rb m">MY TEAM</span>':"";
   const ds=c?'<span class="disc gu" style="'+gst(p.team,c)+'" aria-hidden="true">'+lab(p.team,c)+'</span>':'<span class="disc" aria-hidden="true"></span>';
   return '<tr data-pid="'+esc(id)+'"><td><span class="pl">'+ds+'<span><b>'+esc(p.name)+'</b>'+tag+'<br><span class="sub">'+esc(p.team)+' · '+p.pos.map(x=>POS[x]).join("/")+' · last '+(p.last??"–")+'</span></span></span></td>'+
     '<td><span class="pp">'+money(p.price)+'</span><span class="pb">BE '+(beAt(p)??"–")+'</span></td>'+
@@ -1306,14 +1306,18 @@ function pTotals(){
   $("#pfigs").innerHTML='<div><b>'+money(now)+'</b><span>squad value now</span></div><div><b>'+money(per[NR-1])+'</b><span>projected after '+R[NR-1].label+'</span></div><div><b class="'+(d>0?"up":d<0?"down":"")+'">'+signed(d)+'</b><span>change over 5 rounds</span></div><div><b class="up">'+up+'</b><span>players rising</span></div><div><b class="down">'+dn+'</b><span>players falling</span></div>';
   $("#ptbl tfoot").innerHTML='<tr><td>Squad value</td><td>'+money(now)+'</td>'+per.map((v,k)=>'<td class="rc"><span class="pp">'+money(v)+'</span><span class="pb '+(v-(k?per[k-1]:now)>0?"up":v-(k?per[k-1]:now)<0?"down":"")+'">'+signed(v-(k?per[k-1]:now))+'</span></td>').join("")+'<td class="'+(d>0?"up":d<0?"down":"")+'">'+signed(d)+'</td></tr>';
 }
-let ppos=store.get("sc.ppos","");
+let ppos=store.get("sc.ppos",""),pscope=store.get("sc.pscope","team"),pq2="",pshown=40;
+function pList(){const q=pq2.trim().toLowerCase();return P.filter(p=>(pscope==="watch"?watch.has(p.id):true)&&(!ppos||ppos==="FLEX"||p.pos.includes(ppos))&&(!q||p.name.toLowerCase().includes(q)||p.team.toLowerCase().startsWith(q))).sort((a,b)=>(b.avg??-1)-(a.avg??-1))}
 function renderPrices(){
   if(!P.length||$("#v-prices").hidden)return;
-  if(ppos==="FLEX"&&!T.rules.FLEX[0])ppos="";
-  $("#ppos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-ppos="'+k+'" aria-pressed="'+(ppos===k)+'">'+t+'</button>').join("");
+  if(ppos==="FLEX"&&(!T.rules.FLEX[0]||pscope!=="team"))ppos="";
+  $("#ppos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]&&pscope==="team"?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-ppos="'+k+'" aria-pressed="'+(ppos===k)+'">'+t+'</button>').join("");
   $("#pmn").textContent="$"+pmn().toLocaleString("en-AU");
   const R=aheadRounds();
   $("#ptbl thead").innerHTML='<tr><th>Player</th><th>Now</th>'+R.map(r=>'<th class="rc">'+r.label+'</th>').join("")+'<th>5-round change</th></tr>';
+  document.querySelectorAll("[data-pscope]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.pscope===pscope)));$("#pq2").hidden=pscope==="team";$("#pfigs").hidden=pscope!=="team";$("#ptbl tfoot").hidden=pscope!=="team";
+  if(pscope!=="team"){const L=pList();$("#ptbl tbody").innerHTML=L.length?L.slice(0,pshown).map(p=>prow(p,inTeam(p.id)?"mine":"")).join(""):'<tr><td colspan="'+(NR+3)+'" class="sub">'+(pscope==="watch"&&!watch.size?'Your watchlist is empty. Star players on the Players tab to add them.':'No players match.')+'</td></tr>';$("#pmore").hidden=L.length<=pshown;return}
+  $("#pmore").hidden=true;
   let b='';
   for(const[l,n]of LINES){const f=T.rules[l][0],a=T.lines[l];const rows=a.map((id,i)=>{const p=id&&byId(id);if(p&&ppos&&(ppos==="FLEX"?l!=="FLEX":!p.pos.includes(ppos)))return "";return p?prow(p,i<f||l==="FLEX"?"field":"bench"):""}).join("");if(rows)b+='<tr class="grp"><td colspan="'+(NR+3)+'">'+n.toUpperCase()+'</td></tr>'+rows}
   $("#ptbl tbody").innerHTML=b||'<tr><td colspan="'+(NR+3)+'" class="sub">'+(ppos&&allIds().length?'No players in your team for this position.':'Your team is empty. Add players on the My team tab.')+'</td></tr>';
@@ -1321,12 +1325,15 @@ function renderPrices(){
 }
 function updRow(tr){const p=byId(tr.dataset.pid),S=sim(p);tr.querySelectorAll("td.rc").forEach(td=>{td.querySelector(".out").innerHTML=cellHtml(S[+td.dataset.k])});const t=S[NR-1].price-p.price,c=tr.querySelector(".tch");c.textContent=signed(t);c.className="tch "+(t>0?"up":t<0?"down":"")}
 function bindPrices(){
-  $("#ppos").addEventListener("click",e=>{const b=e.target.closest("[data-ppos]");if(!b)return;ppos=b.dataset.ppos;store.set("sc.ppos",ppos);renderPrices()});
+  $("#ppos").addEventListener("click",e=>{const b=e.target.closest("[data-ppos]");if(!b)return;ppos=b.dataset.ppos;pshown=40;store.set("sc.ppos",ppos);renderPrices()});
+  $("#pscope").addEventListener("click",e=>{const b=e.target.closest("[data-pscope]");if(!b)return;pscope=b.dataset.pscope;pshown=40;store.set("sc.pscope",pscope);renderPrices()});
+  $("#pq2").addEventListener("input",e=>{pq2=e.target.value;pshown=40;renderPrices()});
+  $("#pmore").addEventListener("click",()=>{pshown+=40;renderPrices()});
   const v=$("#v-prices");
   v.addEventListener("input",e=>{const t=e.target;if(!t.dataset.ps)return;const id=t.dataset.ps,k=+t.dataset.k,a=PS5[id]||(PS5[id]=Array(NR).fill(null));
     a[k]=t.value===""?null:Math.max(0,Math.min(300,Math.round(+t.value)));if(a.every(x=>x==null))delete PS5[id];store.set("sc.pscores5"+SFX,PS5);updRow(t.closest("tr"));pTotals()});
   v.addEventListener("click",e=>{const t=e.target.closest("[data-fill]");if(!t)return;const k=t.dataset.fill;
-    PS5={};if(k)for(const id of allIds()){const p=byId(id);if(!p||p.extra)continue;
+    const ids=pscope==="team"?allIds():pList().slice(0,pshown).map(p=>p.id);if(!k)ids.forEach(id=>delete PS5[id]);else for(const id of ids){const p=byId(id);if(!p||p.extra)continue;
       if(k==="be"){const over=[];for(let j=0;j<NR;j++){const S=sim(p,over.concat(Array(NR-j).fill(null)));const c=S[j];over.push(c.bye||c.none?null:Math.max(0,c.beBefore??guess(p)??0))}PS5[id]=over}
       else{const x=k==="last"?p.last:k==="l3"?p.l3:p.avg;if(x!=null)PS5[id]=Array(NR).fill(Math.max(0,Math.round(x)))}}
     store.set("sc.pscores5"+SFX,PS5);renderPrices()});
