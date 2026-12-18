@@ -273,7 +273,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .linkb{all:unset;cursor:pointer;color:var(--field);text-decoration:underline}
 @media(max-width:600px){#capTbl tr.capx{display:block}#capTbl tr.capx td{display:block;padding:10px 0!important}#capTbl tr.capx td::before{display:none}.cxl>div,.cxg{min-width:0;flex:1 1 140px}}
 @media(max-width:560px){.tok{width:clamp(58px,19vw,72px)}.bl .tok{width:62px}.tok .nmt{font-size:12px}.tok .mt{font-size:12px}}
-#tpanel{max-width:900px;margin:16px auto 0}
+#tpanel{max-width:900px;margin:16px auto 0}body.pickon #tpanel{position:fixed;top:0;right:0;bottom:0;width:min(460px,94vw);max-width:none;margin:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:56px 20px 24px;box-sizing:border-box;box-shadow:-8px 0 28px rgba(0,0,0,.5);animation:pin .18s ease-out}@keyframes pin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}.pclose{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:inherit;font-size:16px;cursor:pointer}@media(min-width:1100px){body.pickon #v-team .wrap{padding-right:min(470px,40vw)}}@media(max-width:600px){body.pickon #tpanel{top:auto;left:0;width:auto;height:78vh;border-radius:16px 16px 0 0;padding-top:52px;box-shadow:0 -8px 28px rgba(0,0,0,.5);animation:pinm .2s ease-out}@keyframes pinm{from{transform:translateY(40px)}to{transform:none}}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0}.stack td:first-child::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #gate,#pw{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
@@ -856,7 +856,7 @@ const DET=$("#detail"),DPAR=DET.parentNode,DNEXT=DET.nextSibling,isMob=()=>match
 function openSheet(){if(DET.parentNode!==document.body)document.body.appendChild(DET);document.body.classList.add("sheet");DET.scrollTop=0}
 function closeSheet(){document.body.classList.remove("sheet");document.querySelectorAll("#tbl tbody tr[aria-selected=true]").forEach(tr=>tr.setAttribute("aria-selected","false"));if(DET.parentNode===document.body)DPAR.insertBefore(DET,DNEXT)}
 $("#sheetBg").addEventListener("click",closeSheet);$("#sheetX").addEventListener("click",closeSheet);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sheet"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("sheet"))closeSheet();else if(e.key==="Escape"&&document.body.classList.contains("pickon")){ttr=false;tsel=null;openPick=null;renderTeam()}});
 const HOVER=matchMedia("(hover:hover)").matches;let ptap=null;
 function pick(id,scroll){
   sel=P.find(p=>p.id===id)||null;openSheet();renderDetail();
@@ -1025,7 +1025,7 @@ function renderTeam(){
   document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=$("#tlpos").hidden=tview!=="list";
   $("#ground").hidden=tview==="list";$("#tlist").hidden=tview!=="list";if(tview==="list")listRows();
   $("#ground").innerHTML=groundHtml(tok);
-  $("#tpanel").innerHTML=panelHtml();
+  const pk=!!(tsel&&(ttr||!T.lines[tsel.l][tsel.i]));document.body.classList.toggle("pickon",pk);$("#tpanel").innerHTML=(pk?'<button class="pclose" data-pclose aria-label="Close player picker">✕</button>':"")+panelHtml();
   if(tsel&&!T.lines[tsel.l][tsel.i]){fillPicker();$("#pq")?.focus({preventScroll:true})}
   const src=T.source==="supercoach"&&T.synced?"Synced from your SuperCoach team on "+new Date(T.synced).toLocaleDateString("en-AU")+". ":"";
   $("#teamNote").textContent=src+(db&&dbReady?"Saved to your account, so it shows on any device. ":"Saved in this browser. ")+"Figures use the expected-score setting on the Players page.";
@@ -1071,7 +1071,7 @@ function bindTeam(){
     if(d.msub){const[l,i]=d.msub.split(":"),b={l,i:+i};smsg="";tsel=null;ttr=false;if(!msub){msub=b}else if(msub.l===l&&msub.i===+i){msub=null}else if(canSub(msub,b)){doSwap(msub,b);msub=null;changed();return}else{smsg="Those two can't swap: each player must be eligible for the other's position."}renderTeam();return}
     if(d.slot&&msub){const[l,i]=d.slot.split(":"),b={l,i:+i};if(!T.lines[l][+i]&&canSub(msub,b)){doSwap(msub,b);msub=null;smsg="";changed();return}if(!T.lines[l][+i]){smsg="That spot doesn't suit this player's position.";renderTeam();return}}
     if(d.mtrade){const[l,i]=d.mtrade.split(":");msub=null;smsg="";if(ttr&&tsel&&tsel.l===l&&tsel.i===+i){ttr=false;tsel=null}else{ttr=true;tsel={l,i:+i}}openPick=ttr?l:null;renderTeam();if(ttr){$("#tpanel").scrollIntoView({block:"nearest"});fillPicker();$("#pq")?.focus({preventScroll:true})}return}
-    if(d.tcancel!=null){ttr=false;tsel=null;renderTeam();return}
+    if(d.tcancel!=null||d.pclose!=null){ttr=false;tsel=null;openPick=null;renderTeam();return}
     if(t.id==="tsort"){sortByPrice(T.lines);tsel=null;changed();return}
     if(d.tlpos!=null){tlpos=d.tlpos;store.set("sc.tlpos",tlpos);listRows();return}
     if(d.tview){tview=d.tview;store.set("sc.tview",tview);renderTeam();return}
