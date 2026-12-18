@@ -360,6 +360,7 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 .tok.pcard .cbar .nmt{font:400 11px/1.2 Inter,sans-serif;letter-spacing:-.01em;text-align:left!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tok.pcard .csc{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 9px}
 .tok.pcard .csc .ls{font:400 28px/1 "Bebas Neue",sans-serif!important;color:#fff;text-align:left}
+.cmtog{display:inline-flex;gap:6px;align-items:center;flex:none}.tok.pcard .pjl{font:500 10px/1 Inter,sans-serif;color:rgba(255,255,255,.7);margin-right:3px;letter-spacing:0;vertical-align:3px}
 .tok.pcard .cav{font:500 11px/1 Inter,sans-serif;color:rgba(255,255,255,.7);white-space:nowrap}
 .tok.pcard .cft{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px}
 .tok.pcard .cft .pr{font:600 12px/1 Inter,sans-serif;color:rgba(255,255,255,.9)}
@@ -506,7 +507,7 @@ td[data-role]{cursor:help}
 <h2>My team</h2>
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
-<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
+<div class="tmbar"><div class="cmtog" role="group" aria-label="Card figures"><button class="chip" data-cardm="last">Score · Avg</button><button class="chip" data-cardm="pb">Proj · BE</button></div><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
 <div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
 <div id="tlist" hidden><div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position · swipe or use ‹ › for more rounds</span></div><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
@@ -527,7 +528,7 @@ td[data-role]{cursor:help}
 <div class="offs" id="byeOffs"></div>
 <div class="tfigs" id="byeFigs"></div>
 <div class="trades" id="byeTrades"></div>
-<div class="mvbar"><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
+<div class="mvbar"><div class="cmtog" role="group" aria-label="Card figures"><button class="chip" data-cardm="last">Score · Avg</button><button class="chip" data-cardm="pb">Proj · BE</button></div><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
 <div class="pitch" id="byeGround" style="margin-top:8px"></div>
 <h3 style="margin-top:28px">Projected scores</h3>
 <p class="sub">Type the score you expect from each player this round. A blank box uses their expected score, shown faintly. Bye players score nothing.</p>
@@ -958,8 +959,13 @@ const gst=(t,c)=>'background:'+(GUERN[t]||c[1])+';border-color:'+c[2]+';color:#f
 const FIX={2026:{A:"-dRgFCObMnLj-GrKmqHpDeNfI",B:"Rp-oDlkAeCGiFhn-PgEqMcJHd",C:"pN-KlaDfObRmGe-iQnJdHBorF",D:"oA-IbFceJgpQrK-MNhLCaGqjB",E:"-JmLrKhDBiFnqCk-lObIjAgPM",F:"-gKNadqCrJeObl-GHiPmQRkAc",G:"hF-AjQRmLDbPcaHf-BiOkdElN",H:"GQn-kpEjIOMl-BgJfDaRcKibo",I:"JrOd-NpLhEqBk-oCjFGePmHQa",J:"ieP-GRMHdfkAoR-hIKcnELbDq",K:"-OfcHeBnpQJrIdEa-jNlGhFmR",L:"-MqeCBNigPaH-FQnEmdKOjrGp",M:"-lEQnOjGaRhC-qPdALoFbIpKe",N:"-cHfMilKqAoEp-BLdCkJrQaOg",O:"DkiB-maQchNfJpIR-eMglPCnH",P:"CBj-qHIrKlDgNOm-bRfAioMeL",Q:"-hLmPgFoNkIdEMl-cArBfnDiJ",R:"bIa-EjgPFmcKDjAo-pQhNfLCk"},2027:{A:"-IfRBHpkmGe-nJKLqOrMcNdFg",B:"-jDcaIQPfOm-HgNpFdLrEoGhk",C:"-nlBKDmjGRhFqE-oLiKgAdpMI",D:"-obFpcEqRlNmJk-hIBGefCAOn",E:"-kPjLGdFhnAiOcL-NqIDbRmgQ",F:"-RAdJQOeBiKcl-jGbNmqDhIaP",G:"-pJNoeLicaQK-BrfHjdCoMbEA",H:"-qNLIaJrEkC-bMiDgRjOpFlBm",I:"-aQphbRGjFoE-nHMdCeKrLfPc",J:"-BgEfrhCIMpOdaF-mGHlkPnqR",K:"-EmocPNAQHfgrDa-pMciJqRlB",L:"-MChengOpDrQF-eacPbJNiHKo",M:"-lKqRoCnAjBD-hPiJkFaQgEcH",N:"-ChgQLkMoEd-AIbQefOPlaJrD",O:"-DrKGMflNbIjep-CRanhGBQdL",P:"-GeIDkAbLqJr-OmBKlQnHjCif",Q:"-HiMnfbDkPglCR-nAEpFmKoJe",R:"-fOamJiHdcLPKqG-ohABIekNj"}};
 function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[yr])return null;const ch=(FIX[yr][String.fromCharCode(65+k)]||"")[i];if(!ch||ch==="-")return null;return ks[ch.toUpperCase().charCodeAt(0)-65]}
 function roleCls(id,l,i){return T.cap===id&&!isBench(l,i)?" rc":T.vc===id&&!isBench(l,i)?" rv":(T.emergencies||[]).includes(id)&&isBench(l,i)?" re":""}
-function cardV2(p,r,big,kind){let f3="";for(let k=r;k<r+3&&k<=24;k++){const x=oppInfo(p,k);f3+=!x.tag?'<i class="f3 fn">–</i>':x.tag==="BYE"?'<i class="f3 fb" title="R'+k+' bye">BYE</i>':'<i class="f3 '+fxLvl(x.d)+'" title="R'+k+' '+(x.tag[0]==="H"?"home":"away")+' v '+esc(x.o)+'">'+CLUB[x.o][0]+'</i>'}
-  return '<span class="cbar">'+disc(p)+'<span class="nmt"><span class="nl">'+esc(shortName(p.name))+'</span><span class="ns">'+esc(p.name.split(" ").slice(1).join(" ")||p.name)+'</span></span></span><span class="csc"><b class="ls">'+big+'</b><span class="cav">'+(kind==="proj"?"proj · ":"")+'avg '+f1(p.avg)+'</span></span><span class="cft"><span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="c3">'+f3+'</span></span>'}
+let CARDM=store.get("sc.cardm")||"last";
+function setCardM(){document.querySelectorAll("[data-cardm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cardm===CARDM)))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cardm]");if(!b)return;CARDM=b.dataset.cardm;store.set("sc.cardm",CARDM);setCardM();renderTeam();if(!$("#v-byes").hidden)renderByes()});
+function cscV2(p,big,kind){return CARDM==="pb"?'<span class="csc"><b class="ls">'+(big==="BYE"?big:'<small class="pjl">proj.</small>'+big)+'</b><span class="cav cbe" title="Breakeven: score needed to hold price (shows after 2 games)">BE: '+(p.be??"–")+'</span></span>':'<span class="csc"><b class="ls">'+big+'</b><span class="cav">'+(kind==="proj"?"proj · ":"")+'avg '+f1(p.avg)+'</span></span>'}
+function cardV2(p,r,big,kind){if(CARDM==="pb"&&kind==="proj"&&big===0&&expect(p)==null&&((PLAN.scores[r]||{})[p.id]==null))big="–";if(CARDM==="pb"&&kind==="last"){const x=oppInfo(p,r);const ov=(PLAN.scores[r]||{})[p.id];big=x.tag==="BYE"?"BYE":(ov==null||ov==="")&&expect(p)==null?"–":pscore(r,p,new Set())}
+let f3="";for(let k=r;k<r+3&&k<=24;k++){const x=oppInfo(p,k);f3+=!x.tag?'<i class="f3 fn">–</i>':x.tag==="BYE"?'<i class="f3 fb" title="R'+k+' bye">BYE</i>':'<i class="f3 '+fxLvl(x.d)+'" title="R'+k+' '+(x.tag[0]==="H"?"home":"away")+' v '+esc(x.o)+'">'+CLUB[x.o][0]+'</i>'}
+  return '<span class="cbar">'+disc(p)+'<span class="nmt"><span class="nl">'+esc(shortName(p.name))+'</span><span class="ns">'+esc(p.name.split(" ").slice(1).join(" ")||p.name)+'</span></span></span>'+cscV2(p,big,kind)+'<span class="cft"><span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="c3">'+f3+'</span></span>'}
 function cardMid(p,r){const x=oppInfo(p,r),no=x.tag;return '<span class="pr"><span class="prl">'+money(p.price)+'</span><span class="prs">$'+Math.round(p.price/1000)+'k</span></span><span class="no'+x.cls+'"'+(x.title?' title="'+esc(x.title)+'"':'')+'>'+(no||"–")+'</span><span class="av">'+f1(p.avg)+'</span>'}
 function nextOpp(team){return oppTag(team,lastRound()+1)}
 function oppTag(team,r){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||!FIX[SEASON])return "";const ch=(FIX[SEASON][String.fromCharCode(65+k)]||"")[r];if(!ch)return "";if(ch==="-")return "BYE";return (ch===ch.toUpperCase()?"H":"A")+" v "+CLUB[ks[ch.toUpperCase().charCodeAt(0)-65]][0]}
@@ -1039,7 +1045,7 @@ function listRows(){
   $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players here yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
   $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+(matchMedia("(max-width:600px)").matches?"Use Sort by to order the list.":"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.");
 }
-function renderTeam(){
+function renderTeam(){setCardM();
   if(!P.length)return;teamFigs();
   $("#tmetric").hidden=true;if(0)$("#tmetric").innerHTML='<span class="sub">Show:</span>'+[["price","Price"],["avg","Average"],["be","Breakeven"],["proj","Proj. change"]].map(([k,l])=>'<button class="chip" data-metric="'+k+'" aria-pressed="'+(tmetric===k)+'">'+l+'</button>').join("");
   document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=$("#tlpos").hidden=tview!=="list";
@@ -1219,7 +1225,7 @@ function renderScoreRows(c){
     if(rows)b+='<tr class="grp"><td colspan="5">'+n.toUpperCase()+'</td></tr>'+rows}
   $("#byeScores tbody").innerHTML=b;
 }
-function renderByes(){
+function renderByes(){setCardM();
   if(!P.length||$("#v-byes").hidden)return;
   const rs=byeRounds();if(!rs.length){$("#byeNote").textContent="Bye rounds aren't loaded for this season yet.";return}
   byeR=RSEL[PMODE]??byeR;if(!rs.includes(byeR))byeR=PMODE==="all"?rs[0]:(rs.find(r=>r>=10)??rs[0]);RSEL[PMODE]=byeR;
