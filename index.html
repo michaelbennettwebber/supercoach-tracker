@@ -1052,6 +1052,7 @@ function canSwap(lines,l1,i1,l2,i2){
   return ok(a,l2)&&ok(b,l1);
 }
 function pscore(r,p,off){if(off.has(p.team))return 0;const v=(PLAN.scores[r]||{})[p.id];if(v!=null&&v!=="")return +v;const e=expect(p);return e==null?0:Math.round(e)}
+const BEST=18;
 function byeCalc(r){
   const S=stateAt(r),off=new Set(META.byes[r]||[]),L=S.lines;let out=0,fieldN=0,scoring=0,total=0;const counted=new Set();const tiers={P:[0,0],M:[0,0],R:[0,0]};
   const plays=id=>{const p=id&&byId(id);return p&&!off.has(p.team)};
@@ -1063,6 +1064,7 @@ function byeCalc(r){
     const bench=a.slice(f).filter(plays).map(id=>byId(id)).sort((x,y)=>pscore(r,y,off)-pscore(r,x,off));
     bench.slice(0,gap).forEach(p=>counted.add(p.id));spareAll.push(...bench.slice(gap))}
   spareAll.sort((x,y)=>pscore(r,y,off)-pscore(r,x,off)).slice(0,flexGap).forEach(p=>counted.add(p.id));
+  if(isBye(r)){counted.clear();fieldN=BEST;LINES.flatMap(([l])=>L[l]).filter(plays).map(byId).sort((x,y)=>pscore(r,y,off)-pscore(r,x,off)).slice(0,BEST).forEach(p=>counted.add(p.id))}
   counted.forEach(id=>{const p=byId(id);total+=pscore(r,p,off);tiers[tierOf(p)][0]++});scoring=counted.size;
   const capId=counted.has(T.cap)?T.cap:counted.has(T.vc)?T.vc:null;if(capId)total+=pscore(r,byId(capId),off);
   return {S,off,out,fieldN,scoring,total,counted,capId,tiers};
@@ -1107,7 +1109,7 @@ function renderByeCalc(){
   $("#byeSum tbody").innerHTML=BG().map(([n,f])=>{const g=cs.filter(([r])=>f(r));return g.length?'<tr class="grp"><td colspan="7">'+n.toUpperCase()+'</td></tr>'+g.map(sumRow).join(""):""}).join("");
   const tabB=([r,s])=>'<button class="chip'+(PMODE==="all"&&isBye(r)?" isbye":"")+'" role="tab" data-bye="'+r+'" aria-selected="'+(r===byeR)+'" aria-pressed="'+(r===byeR)+'">'+rShort(r)+(PMODE==="all"&&isBye(r)?' <i>bye</i>':'')+'<small>'+s.scoring+'/'+s.fieldN+' · '+s.total+'</small></button>';
   $("#byeTabs").innerHTML=BG().map(([n,f])=>{const g=cs.filter(([r])=>f(r));return g.length?'<div class="bgrp"><span class="bgl">'+n+'</span>'+g.map(tabB).join("")+'</div>':""}).join("");
-  $("#byeFigs").innerHTML='<div><b>'+c.total+'</b><span>projected team score'+(c.capId?" ("+(c.capId===T.cap?"captain":"vice-captain")+" doubled)":"")+'</span></div><div><b class="'+(c.scoring<c.fieldN?"down":"up")+'">'+c.scoring+' / '+c.fieldN+'</b><span>scoring players</span></div>'+(isBye(byeR)?TIERS:[]).map(([k,n])=>'<div><b><span class="tdot t'+k+'">'+k+'</span>'+c.tiers[k][0]+'</b><span>'+n+(k==="M"?"":"s")+' scoring</span></div>').join("");
+  $("#byeFigs").innerHTML='<div><b>'+c.total+'</b><span>projected team score'+(c.capId?" ("+(c.capId===T.cap?"captain":"vice-captain")+" doubled)":"")+'</span></div><div><b class="'+(c.scoring<c.fieldN?"down":"up")+'">'+c.scoring+' / '+c.fieldN+'</b><span>'+(isBye(byeR)?'best 18 scores counted':'scoring players')+'</span></div>'+(isBye(byeR)?TIERS:[]).map(([k,n])=>'<div><b><span class="tdot t'+k+'">'+k+'</span>'+c.tiers[k][0]+'</b><span>'+n+(k==="M"?"":"s")+' scoring</span></div>').join("");
   $("#byeGround").innerHTML=groundHtml(byeTok(byeR,c));
   const mvAll=(PLAN.moves||{})[byeR]||[],mv=mvAll.filter(m=>m[0]!=="sort");
   $("#byeMove").innerHTML=bsel?'<b>'+esc(byId(c.S.lines[bsel.l][bsel.i])?.name||"Empty spot")+'</b> selected. Tap S on a player or spot in the same line (or the flex spot) to swap them. Tap S again to cancel.':'Tap S on a bench player, then S on the player they should replace, to swap them. Tap T to trade a player out.'+(isBye(byeR)?' In bye rounds, the P, M or R circle sets each player as premium, mid-priced or rookie, so you can see who you have scoring across your best 18.':'')+' Swaps carry into later rounds.'+(mv.length?' '+mv.length+' swap'+(mv.length>1?"s":"")+' made this round.':'');
@@ -1127,7 +1129,7 @@ function renderByes(){
   const rs=byeRounds();if(!rs.length){$("#byeNote").textContent="Bye rounds aren't loaded for this season yet.";return}
   byeR=RSEL[PMODE]??byeR;if(!rs.includes(byeR))byeR=PMODE==="all"?rs[0]:(rs.find(r=>r>=10)??rs[0]);RSEL[PMODE]=byeR;
   $("#planTitle").textContent="Trade and bye planner";
-  $("#byeNote").textContent="Plan trades for every round of "+META.season+" and set the scores you expect. Bye rounds are marked, and show who is out and your premium, mid-priced and rookie players scoring."+" Each round starts from the previous round's team. Trades carry forward into later rounds, along with your cash in the bank. Greyed players are on a bye. The projected score counts on-field players who play, the best bench players covering gaps in their line (any line for the flex spot), and doubles your captain, or vice-captain if the captain doesn't score.";
+  $("#byeNote").textContent="Plan trades for every round of "+META.season+" and set the scores you expect. Bye rounds are marked, and show who is out and your premium, mid-priced and rookie players scoring."+" Each round starts from the previous round's team. Trades carry forward into later rounds, along with your cash in the bank. Greyed players are on a bye. The projected score counts on-field players who play, the best bench players covering gaps in their line (any line for the flex spot), and doubles your captain, or vice-captain if the captain doesn't score. In bye rounds only your best 18 scores from the whole squad count, field or bench.";
   $("#byeOffs").innerHTML=!isBye(byeR)?'<span class="sub">No byes in '+rName(byeR)+'.</span>':'<span class="sub">'+rName(byeR)+' byes:</span>'+[...(META.byes[byeR]||[])].map(clubChip).join("");
   $("#byeTrades").innerHTML=tradesHtml(byeR);
   const c=renderByeCalc();renderScoreRows(c);
