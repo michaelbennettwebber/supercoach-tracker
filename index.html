@@ -77,7 +77,13 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;position:relative;z-index:1}.brand span{font:400 16px/1 "Bebas Neue",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .drsc{display:inline-grid;place-items:center;background:#111;color:var(--field);font:400 17px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:8px;text-decoration:none;transform:rotate(-4deg)}
 .drlinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}.drlinks b{color:var(--field);font:400 19px/1 "Bebas Neue",sans-serif;text-transform:uppercase;letter-spacing:.06em}.drlinks a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--field);padding-bottom:1px}
-.tview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;padding-top:14px;border-top:1px solid var(--line)}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tview{display:flex;flex-wrap:nowrap;gap:12px;align-items:center;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.tview::-webkit-scrollbar{display:none}
+.seg{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:rgba(255,255,255,.03)}.seg .chip{border:0!important;min-height:0!important;padding:6px 14px!important;font-size:14px;margin:0}.seg .chip[aria-pressed=false]{background:none}
+.tpos{display:inline-flex;flex:none;gap:4px;flex-wrap:nowrap}.tpos .chip{min-height:0!important;padding:5px 11px!important;font-size:13px}
+.tvr{display:inline-flex;flex:none;align-items:center;gap:10px;margin-left:auto}.tvr[hidden]{display:none}.tvr .fxkey{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin:0}.tvr .fxkey[hidden]{display:none}.kd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}.kd.fg{background:#2fa65a}.kd.fy{background:#e3b92f}.kd.fr{background:#d64235}
+@media(max-width:600px){.tview{flex-wrap:wrap;overflow:visible;gap:10px}.tpos{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.tpos::-webkit-scrollbar{display:none}.tvr .fxkey{display:none!important}.seg .chip{padding:6px 12px!important}}
+.tinfo{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);color:var(--mute);font:italic 700 12px/1 Georgia,serif;cursor:help;position:relative}
+.tinfo:hover::after,.tinfo:focus::after{content:attr(data-tip);position:fixed;right:16px;margin-top:34px;max-width:320px;background:#1d1d1e;color:#eee;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:400 12.5px/1.4 Inter,sans-serif;font-style:normal;z-index:50;box-shadow:0 6px 18px rgba(0,0,0,.4)}.tview select{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .tlsm{display:none;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}.tlsm label{font-size:13px;color:var(--mute)}.tlsm select{flex:1;min-width:0;min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit}.tlsm [hidden]{display:none}
 #tltbl td{font-variant-numeric:tabular-nums}#tltbl .pl,#tbl .pl{display:flex;align-items:center;gap:10px}#tbl .pl .disc{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid}#tbl td{font-variant-numeric:tabular-nums}#tbl .pl .add,#tbl .pl .star{flex:none}#tltbl .pl .disc{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:400 14px/1 "Bebas Neue",sans-serif;border:2px solid}.thb{all:unset;cursor:pointer;font:inherit;color:inherit}.thb:focus-visible{outline:2px solid var(--field);outline-offset:2px}#tltbl th[aria-sort] .thb{color:var(--field)}#tltbl tbody tr[data-open]{cursor:pointer}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
@@ -468,7 +474,7 @@ td[data-role]{cursor:help}
 </div>
 <div class="grid">
 <div>
-<div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position · swipe or use ‹ › for more rounds</span></div><p id="load">Loading…</p>
+<div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position</span></div><p id="load">Loading…</p>
 <div class="tlsm"><label for="psortSel">Sort by</label><select id="psortSel"></select><button class="chip" id="psortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tbl"><thead><tr>
 <th data-k="name">Player</th><th data-k="last">Last rd</th><th data-k="g">Played</th><th data-k="tot">Total</th><th data-k="avg">Avg</th><th data-k="l3">3 Rd avg</th><th data-k="l5">5 Rd avg</th><th data-k="ppt">$ per point</th><th data-k="cba" id="h-cba">CBA %</th><th data-k="ki" id="h-ki">Kick-ins</th>
 </tr></thead><tbody></tbody></table></div>
@@ -518,9 +524,9 @@ td[data-role]{cursor:help}
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
 <div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
-<div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
+<div class="tview" role="group" aria-label="Team view"><span class="seg"><button class="chip" data-tview="oval">Field</button><button class="chip" data-tview="list">List</button></span><span class="chips tpos" id="tlpos" role="group" aria-label="Position"></span><span class="tvr" id="tvr"><span class="fxkey"><i class="kd fg"></i>Easy<i class="kd fy"></i>Neutral<i class="kd fr"></i>Hard</span><span class="seg" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button></span><span class="tinfo" id="tlnote" tabindex="0" role="note">i</span></span></div>
 <div class="pitch" id="ground"></div>
-<div id="tlist" hidden><div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position · swipe or use ‹ › for more rounds</span></div><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
+<div id="tlist" hidden><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
 <div id="tpanel"></div>
 <details class="rules"><summary>Salary cap and squad rules</summary>
 <p class="sub">Set to the 2026 SuperCoach Classic rules ($10m cap; 6+2 defenders, 8+3 midfielders, 2+1 rucks, 6+2 forwards, 1 flex). Adjust if the 2027 rules change.</p>
@@ -1034,7 +1040,7 @@ function groundHtml(tk){
     g+='<div class="bl'+cls+'" style="grid-row:'+row+'">'+(b||(l==="FLEX"?'':'<span class="sub">–</span>'))+'</div>'});
   return g;
 }
-let tview=store.get("sc.tview","oval"),tfilter=store.get("sc.tfilter","all");
+let tview=store.get("sc.tview","oval"),tfilter="all";
 let tlsort=store.get("sc.tlsort",null);
 let tlpos=store.get("sc.tlpos","");
 const TLCOLS=[["name","Player"],["last","Last rd"],["g","Played"],["tot","Total"],["avg","Avg"],["l3","3 Rd avg"],["l5","5 Rd avg"],["ppt","$ per point"],["cba","CBA %"],["ki","Kick-ins"]];
@@ -1053,12 +1059,12 @@ function listRows(){
   if(tlsort){const{k,d}=tlsort;items.sort((a,c)=>{const x=a[k],y=c[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});b=items.map(row).join("")}
   else for(const[l,n]of LINES){const g=items.filter(x=>x.l===l);if(g.length)b+='<tr class="grp"><td colspan="'+(3+FXN())+'">'+n.toUpperCase()+'</td></tr>'+g.map(row).join("")}
   $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players here yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
-  $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+(matchMedia("(max-width:600px)").matches?"Use Sort by to order the list.":"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.");
+  $("#tlnote").title=$("#tlnote").dataset.tip=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+(matchMedia("(max-width:600px)").matches?"Use Sort by to order the list.":"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.");
 }
 function renderTeam(){setCardM();
   if(!P.length)return;teamFigs();
   $("#tmetric").hidden=true;if(0)$("#tmetric").innerHTML='<span class="sub">Show:</span>'+[["price","Price"],["avg","Average"],["be","Breakeven"],["proj","Proj. change"]].map(([k,l])=>'<button class="chip" data-metric="'+k+'" aria-pressed="'+(tmetric===k)+'">'+l+'</button>').join("");
-  document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tfilter").value=tfilter;$("#tfilter").hidden=$("#tlpos").hidden=tview!=="list";
+  document.querySelectorAll("[data-tview]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tview===tview)));$("#tlpos").hidden=$("#tvr").hidden=tview!=="list";
   $("#ground").hidden=tview==="list";$("#tlist").hidden=tview!=="list";if(tview==="list")listRows();
   $("#ground").innerHTML=groundHtml(tok);
   const pk=!!(tsel&&(ttr||!T.lines[tsel.l][tsel.i]));document.body.classList.toggle("pickon",pk);$("#tpanel").innerHTML=(pk?'<button class="pclose" data-pclose aria-label="Close player picker">✕</button>':"")+panelHtml();
@@ -1101,7 +1107,6 @@ function bindTeam(){
     tlsort=!tlsort||tlsort.k!==k?{k,d:dflt}:tlsort.d===dflt?{k,d:-dflt}:null;store.set("sc.tlsort",tlsort);listRows()});
   $("#tlsortSel").addEventListener("change",e=>{const k=e.target.value;tlsort=k?{k,d:k==="name"?1:-1}:null;store.set("sc.tlsort",tlsort);listRows()});
   $("#tlsortDir").addEventListener("click",()=>{if(!tlsort)return;tlsort={k:tlsort.k,d:-tlsort.d};store.set("sc.tlsort",tlsort);listRows()});
-  $("#tfilter").addEventListener("change",e=>{tfilter=e.target.value;store.set("sc.tfilter",tfilter);renderTeam()});
   v.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("div.tok[data-slot]")){e.preventDefault();e.target.click()}});
   v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open],[data-slot]");if(!t)return;const d=t.dataset;
     if(d.msub){const[l,i]=d.msub.split(":"),b={l,i:+i};smsg="";tsel=null;ttr=false;if(!msub){msub=b}else if(msub.l===l&&msub.i===+i){msub=null}else if(canSub(msub,b)){doSwap(msub,b);msub=null;changed();return}else{smsg="Those two can't swap: each player must be eligible for the other's position."}renderTeam();return}
