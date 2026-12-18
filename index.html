@@ -57,7 +57,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .nm{font-weight:600}
 .sub{color:var(--mute);font-size:13px}
 .up{color:var(--up)}.down{color:var(--down)}
-.addp{width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);font:700 16px/1 Barlow,sans-serif;cursor:pointer;padding:0;margin-inline-end:2px;vertical-align:middle}.addp:hover{background:var(--field);color:var(--fieldink)}.addp.in{background:var(--field);color:var(--fieldink)}
+.addp{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);cursor:pointer;padding:0;margin-inline-end:2px;display:inline-grid;place-items:center}.addp svg{width:14px;height:14px;display:block}#tbl tr.mine td{background:rgba(255,212,0,.07)}#tbl tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--field)}.rb{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font:800 10px/1 Barlow,sans-serif;margin-inline-start:6px;vertical-align:2px;color:#fff}.rb.c{background:#c27a3a}.rb.v{background:#2f5d86}.rb.e{background:#7a4fb3}.rb.m{width:auto;border-radius:8px;padding:0 6px;background:var(--field);color:var(--fieldink);font-size:9px;letter-spacing:.04em}.addp:hover{background:var(--field);color:var(--fieldink)}.addp.in{background:var(--field);color:var(--fieldink)}
 .addmenu{position:fixed;z-index:70;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.addmenu p{margin:0 0 8px}.addmenu button{display:block;width:100%;text-align:start;min-height:40px;margin-top:4px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}.addmenu button:hover:not([disabled]){border-color:var(--field)}.addmenu button[disabled]{opacity:.45;cursor:not-allowed}
 .star{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;color:var(--mute);min-height:32px}
 .star[aria-pressed=true]{color:#d7a900}
@@ -246,7 +246,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .tok.pcard.can{outline:2px dashed var(--hi);outline-offset:2px}.tok.empty.can{outline:2px dashed var(--hi)}.tok.pcard.mt{overflow:visible}.hacts{position:absolute;top:-12px;left:50%;transform:translateX(-50%);display:flex;gap:3px;z-index:3;opacity:0;pointer-events:none;transition:opacity .12s}
 .tok.mt{position:relative;overflow:visible}.tok.mt:hover .hacts,.tok.mt:focus-within .hacts,.tok.mt.sel .hacts{opacity:1;pointer-events:auto}.hb.tier.tP{background:#f5b800;color:#1a1a00}.hb.tier.tM{background:#3b82f6}.hb.tier.tR{background:#22a35a}.tok.bp:focus{outline:none}.tok.bp:focus-visible,div.tok.pcard:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:2px}.tok.bp .tdot{position:absolute;left:-7px;top:-7px;width:20px;height:20px;padding:0;cursor:pointer;border-radius:50%;display:grid;place-items:center;font:800 11px/1 Barlow,sans-serif;border:1.5px solid rgba(255,255,255,.85);z-index:4}@media(max-width:600px){.tok.bp .tdot{top:auto;bottom:-8px}}
 .hb{width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);display:grid;place-items:center;font:800 12px/1 Barlow,sans-serif;color:#fff;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.45)}
-.hb.bs{background:#6d7c8c}.hb.bc{background:#c27a3a}.hb.bv{background:#2f5d86}.hb.bt{background:#c8352a}.hb[aria-pressed=true]{outline:2px solid var(--hi);outline-offset:1px}.hb:hover{filter:brightness(1.15)}
+.hb.bs{background:#6d7c8c}.hb.bc{background:#c27a3a}.hb.bv{background:#2f5d86}.hb.bt{background:#c8352a}.hb.be{background:#7a4fb3}.hb:disabled{opacity:.35;cursor:not-allowed}.hb[aria-pressed=true]{outline:2px solid var(--hi);outline-offset:1px}.hb:hover{filter:brightness(1.15)}
 @media(hover:none){.tok.pcard.mt[aria-pressed=true] .hacts{opacity:1;pointer-events:auto}}#ground div.tok.pcard{cursor:pointer}
 .tok.pcard .ct{grid-area:ct;display:flex;justify-content:space-between;align-items:center;margin-top:2px}
 .tok.pcard .ct .tiers,.tok.pcard .ct .tacts{position:static;transform:none;display:flex;gap:3px}
@@ -705,7 +705,7 @@ function roleBlock(p){
   return '<div class="roles"><h4>Role</h4>'+(none?'<p class="sub">No centre bounces or kick-ins recorded.</p>':
     '<table class="rtbl"><thead><tr><th></th><th>CBA %</th><th>CBA % last 3</th><th>Kick-ins / game</th><th>Play-on %</th></tr></thead><tbody>'+yrs.map(row).join("")+'</tbody></table>'+strip)+
     (SEASON===2027&&!(p.r27&&(p.r27.cg||p.r27.kg))?'<p class="sub">2027 numbers fill in once games start.</p>':'')+'</div>'}
-function addBtn(p){const i=inTeam(p.id);return '<button class="addp'+(i?' in':'')+'" data-addp="'+esc(p.id)+'" aria-label="'+(i?'In your team. Remove ':'Add ')+esc(p.name)+(i?'':' to your team')+'" title="'+(i?'In your team · click to remove':'Add to my team')+'">'+(i?'✓':'+')+'</button>'}
+function addBtn(p){const i=inTeam(p.id);return '<button class="addp'+(i?' in':'')+'" data-addp="'+esc(p.id)+'" aria-label="'+(i?'In your team. Remove ':'Add ')+esc(p.name)+(i?'':' to your team')+'" title="'+(i?'In your team · click to remove':'Add to my team')+'">'+(i?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>')+'</button>'}
 function freeIn(l){return (T.lines[l]||[]).indexOf(null)}
 let amY=0;window.addEventListener("scroll",()=>{const m=document.getElementById("addMenu");if(m&&!m.hidden&&Math.abs(window.scrollY-amY)>60){m.hidden=true;m.dataset.id=""}},{passive:true});
 function addMenu(btn,id){
@@ -729,7 +729,8 @@ function renderTable(){
   $("#load").textContent=list.length+" players"+(st.watch&&!list.length?" in your watchlist yet. Star a player to add them.":"");
   $("#tbl tbody").innerHTML=list.slice(0,shown).map(p=>{
     const x=pstat(p);
-    return '<tr data-id="'+esc(p.id)+'" aria-selected="'+(!!sel&&sel.id===p.id&&document.body.classList.contains("sheet"))+'"><td><span class="pl">'+addBtn(p)+'<button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button>'+clubDisc(p.team)+'<span><b class="nm">'+esc(p.name)+'</b>'+injTag(p)+'<br><span class="sub">'+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td>'+
+    const mine=inTeam(p.id),rb=mine?(T.cap===p.id?'<span class="rb c" title="Captain">C</span>':T.vc===p.id?'<span class="rb v" title="Vice-captain">V</span>':'')+((T.emergencies||[]).includes(p.id)?'<span class="rb e" title="Emergency">E</span>':'')+'<span class="rb m">MY TEAM</span>':'';
+    return '<tr'+(mine?' class="mine"':'')+' data-id="'+esc(p.id)+'" aria-selected="'+(!!sel&&sel.id===p.id&&document.body.classList.contains("sheet"))+'"><td><span class="pl">'+addBtn(p)+'<button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button>'+clubDisc(p.team)+'<span><b class="nm">'+esc(p.name)+'</b>'+rb+injTag(p)+'<br><span class="sub">'+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td>'+
     (fxv?'<td>'+f1(p.avg)+'</td>'+fxEaseCell(p)+fxCells(p):'<td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(p.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td>'+roleCells(p))+'</tr>';
   }).join("");
   $("#more").hidden=list.length<=shown;
@@ -835,7 +836,13 @@ let db=null,dbReady=false,saveT=null,saving=false,pend=false,openPick=null;
 const byId=id=>P.find(p=>p.id===id);
 function size(l){const r=T.rules[l];return r[0]+r[1]}
 function ensureExtras(){const ex=T.extra||{};for(const id in ex){if(byId(id))continue;const e=ex[id];P.push({id,name:e.name,team:e.team,pos:e.pos,start:e.price,price:e.price,s:[],prices:null,played:[],vals:[],games:0,avg:null,l3:null,l5:null,last:null,hi:null,lo:null,be:null,trend:null,extra:true})}}
-function norm(){ensureExtras();for(const[l]of LINES){const a=(T.lines[l]||[]).slice(0,size(l));while(a.length<size(l))a.push(null);T.lines[l]=a}}
+function norm(){ensureExtras();for(const[l]of LINES){const a=(T.lines[l]||[]).slice(0,size(l));while(a.length<size(l))a.push(null);T.lines[l]=a}
+  const bn=new Set(benchIds(T.lines));if(bn.has(T.cap))T.cap=null;if(bn.has(T.vc))T.vc=null;T.emergencies=(T.emergencies||[]).filter(id=>bn.has(id)).slice(0,MAXE)}
+const MAXE=4;const isBench=(l,i)=>l!=="FLEX"&&i>=T.rules[l][0];
+function benchIds(L){return LINES.flatMap(([l])=>(L[l]||[]).filter((id,i)=>id&&isBench(l,i)))}
+function roleBtns(id,l,i,nm){if(isBench(l,i)){const on=(T.emergencies||[]).includes(id),full=!on&&(T.emergencies||[]).length>=MAXE;return '<button class="hb be" data-emg="'+esc(id)+'" aria-pressed="'+on+'"'+(full?' disabled':'')+' title="'+(full?'You already have '+MAXE+' emergencies':on?'Remove as emergency':'Make emergency')+'" aria-label="Emergency '+esc(nm)+'">E</button>'}
+  return '<button class="hb bc" data-c="'+esc(id)+'" aria-pressed="'+(T.cap===id)+'" title="Make captain" aria-label="Captain '+esc(nm)+'">C</button><button class="hb bv" data-vc="'+esc(id)+'" aria-pressed="'+(T.vc===id)+'" title="Make vice-captain" aria-label="Vice-captain '+esc(nm)+'">V</button>'}
+function toggleEmg(id){T.emergencies=T.emergencies||[];const k=T.emergencies.indexOf(id);if(k>=0)T.emergencies.splice(k,1);else if(T.emergencies.length<MAXE)T.emergencies.push(id);changed()}
 function allIds(){return LINES.flatMap(([l])=>T.lines[l]).filter(Boolean)}
 function inTeam(id){return allIds().includes(id)}
 function teamVal(){return allIds().reduce((s,id)=>s+(byId(id)?.price||0),0)}
@@ -881,7 +888,7 @@ function tok(l,i){
   const [m,c]=metricOf(p),b=T.cap===id?"C":T.vc===id?"VC":(T.emergencies||[]).includes(id)?"E":"";
   const last=p.prevOnly?null:p.s[p.s.length-1];
   const sOn=msub&&msub.l===l&&msub.i===i,can=msub&&!sOn&&canSub(msub,{l,i});
-  const acts='<span class="hacts"><button class="hb bs" data-msub="'+l+':'+i+'" aria-pressed="'+!!sOn+'" title="Sub: swap with a bench or field player" aria-label="Sub '+esc(p.name)+'">S</button><button class="hb bc" data-c="'+esc(id)+'" aria-pressed="'+(T.cap===id)+'" title="Make captain" aria-label="Captain '+esc(p.name)+'">C</button><button class="hb bv" data-vc="'+esc(id)+'" aria-pressed="'+(T.vc===id)+'" title="Make vice-captain" aria-label="Vice-captain '+esc(p.name)+'">V</button><button class="hb bt" data-mtrade="'+l+':'+i+'" aria-pressed="'+(tsel&&ttr&&tsel.l===l&&tsel.i===i)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button></span>';
+  const acts='<span class="hacts"><button class="hb bs" data-msub="'+l+':'+i+'" aria-pressed="'+!!sOn+'" title="Sub: swap with a bench or field player" aria-label="Sub '+esc(p.name)+'">S</button>'+roleBtns(id,l,i,p.name)+'<button class="hb bt" data-mtrade="'+l+':'+i+'" aria-pressed="'+(tsel&&ttr&&tsel.l===l&&tsel.i===i)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button></span>';
   return '<div class="tok pcard mt'+(p.inj?' hurt':'')+(sOn?' sel':'')+(can?' can':'')+'" role="button" tabindex="0" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+(p.inj?' ('+esc(p.inj.s)+')':'')+'">'+(b?'<span class="badge">'+b+'</span>':'')+injTag(p)+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span>'+cardMid(p,lastRound()+1)+acts+'</div>';
 }
 function chunk(n){if(n<=4)return [n];const a=Math.ceil(n/2);return [a,n-a]}
@@ -896,7 +903,7 @@ function panelHtml(){
   const pj=proj(p);
   return '<div class="card"><div class="dhead"><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.team)+' · '+p.pos.map(x=>POS[x]).join("/")+' · '+(l==="FLEX"?"flex":i<f?"on field":"bench")+'</div></div><span class="price" style="font-size:30px">'+money(p.price)+'</span></div>'+
    '<div class="kv"><div><b>'+f1(p.avg)+'</b><span>Avg</span></div><div><b>'+f1(p.l3)+'</b><span>Last 3</span></div><div><b>'+(p.be??"–")+'</b><span>Breakeven</span></div><div><b class="'+(pj>0?"up":pj<0?"down":"")+'">'+signed(pj)+'</b><span>Proj. change</span></div></div>'+
-   '<div class="presets"><button class="btn" data-c="'+esc(p.id)+'" aria-pressed="'+(T.cap===p.id)+'">'+(T.cap===p.id?"Captain ✓":"Make captain")+'</button><button class="btn" data-vc="'+esc(p.id)+'" aria-pressed="'+(T.vc===p.id)+'">'+(T.vc===p.id?"Vice-captain ✓":"Make vice-captain")+'</button>'+
+   '<div class="presets">'+(benchIds(T.lines).includes(p.id)?'<span class="sub">On the bench, so not eligible for captain.</span>':'<button class="btn" data-c="'+esc(p.id)+'" aria-pressed="'+(T.cap===p.id)+'">'+(T.cap===p.id?"Captain ✓":"Make captain")+'</button><button class="btn" data-vc="'+esc(p.id)+'" aria-pressed="'+(T.vc===p.id)+'">'+(T.vc===p.id?"Vice-captain ✓":"Make vice-captain")+'</button>')+
    (l!=="FLEX"&&T.rules[l][1]>0?'<button class="btn" data-sw="'+l+':'+i+'">'+(i<f?"Move to bench":"Move to field")+'</button>':'')+
    '<button class="btn" data-open="'+esc(p.id)+'">Player details</button><button class="btn" data-rm="'+esc(p.id)+'">Remove</button></div></div>';
 }
@@ -1008,6 +1015,7 @@ function bindTeam(){
     if(d.slot){const[l,i]=d.slot.split(":"),pid=T.lines[l][+i];if(pid&&(HOVER||(tsel&&tsel.l===l&&tsel.i===+i))){pick(pid);return}ttr=false;msub=null;smsg="";tsel=tsel&&tsel.l===l&&tsel.i===+i?null:{l,i:+i};openPick=tsel&&!T.lines[l][+i]?l:null;renderTeam();if(tsel)$("#tpanel").scrollIntoView({block:"nearest"});return}
     if(d.pick&&tsel){const{l,i}=tsel;if(ttr&&T.lines[l][i]&&!inTeam(d.pick)){const o=T.lines[l][i];T.lines[l][i]=d.pick;if(T.cap===o)T.cap=null;if(T.vc===o)T.vc=null;ttr=false;tsel=null;changed();return}if(!T.lines[l][i]&&!inTeam(d.pick)){T.lines[l][i]=d.pick;changed()}return}
     if(d.rm){removePlayer(d.rm);openPick=tsel?tsel.l:null;renderTeam();return}
+    if(d.emg){toggleEmg(d.emg);return}
     if(d.c){T.cap=T.cap===d.c?null:d.c;if(T.vc===d.c)T.vc=null;changed();return}
     if(d.vc){T.vc=T.vc===d.vc?null:d.vc;if(T.cap===d.vc)T.cap=null;changed();return}
     if(d.sw){const[l,i]=d.sw.split(":");swapBench(l,+i);tsel=null;renderTeam();return}
@@ -1076,8 +1084,8 @@ function byeTok(r,c){return (l,i)=>{
   const id=c.S.lines[l][i],p=id&&byId(id),on=bsel&&bsel.l===l&&bsel.i===i;
   const sBtn='<button class="hb bs" data-bslot="'+l+':'+i+'" aria-pressed="'+on+'" title="Sub: swap with another player" aria-label="Sub '+(p?esc(p.name):"empty "+SHORT[l]+" spot")+'">S</button>';
   if(!p)return '<div tabindex="0" class="tok empty dead mt bp'+(on?" sel":"")+'"><span class="hacts">'+sBtn+'</span><span class="disc">–</span><span class="nmt">'+SHORT[l]+'</span></div>';
-  const o=c.off.has(p.team),isNew=!allIds().includes(id),b=c.capId===id?(id===T.cap?"C":"VC"):isNew?"IN":"",used=c.counted.has(id),tr=tierOf(p),k=TIERS.findIndex(t=>t[0]===tr),nx=TIERS[(k+1)%3],bz=isBye(r);
-  const acts='<span class="hacts">'+sBtn+'<button class="hb bc" data-c="'+esc(id)+'" aria-pressed="'+(T.cap===id)+'" title="Make captain" aria-label="Captain '+esc(p.name)+'">C</button><button class="hb bv" data-vc="'+esc(id)+'" aria-pressed="'+(T.vc===id)+'" title="Make vice-captain" aria-label="Vice-captain '+esc(p.name)+'">V</button><button class="hb bt" data-ttrade="'+esc(id)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button>'+'</span>';
+  const o=c.off.has(p.team),isNew=!allIds().includes(id),b=c.capId===id?(id===T.cap?"C":"VC"):isNew?"IN":(T.emergencies||[]).includes(id)&&isBench(l,i)?"E":"",used=c.counted.has(id),tr=tierOf(p),k=TIERS.findIndex(t=>t[0]===tr),nx=TIERS[(k+1)%3],bz=isBye(r);
+  const acts='<span class="hacts">'+sBtn+roleBtns(id,l,i,p.name)+'<button class="hb bt" data-ttrade="'+esc(id)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button>'+'</span>';
   return '<div tabindex="0" data-pid="'+esc(id)+'" class="tok pcard mt bp'+(p.inj?' hurt':'')+(o?" out":"")+(!o&&!used?" idle":"")+(on?" sel":"")+'" aria-label="'+esc(p.name)+(o?" (bye)":"")+'">'+(b?'<span class="badge">'+b+'</span>':'')+injTag(p)+(bz?'<button class="tdot t'+tr+'" data-tier="'+nx[0]+'" data-tid="'+esc(id)+'" aria-checked="false" title="'+TIERS[k][1]+' (click to change to '+nx[1].toLowerCase()+')" aria-label="Type for '+esc(p.name)+': '+TIERS[k][1]+'">'+tr+'</button>':'')+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(o?"BYE":pscore(r,p,c.off))+'</span>'+cardMid(p,r)+acts+'</div>'}}
 const clubChip=t=>{const c=CLUB[t];return '<span class="club">'+(c?'<span class="disc gu" style="'+gst(t,c)+'">'+lab(t,c)+'</span>':'')+esc(t)+'</span>'};
 const clubDisc=t=>{const c=CLUB[t];return c?'<span class="disc gu" title="'+esc(t)+'" style="'+gst(t,c)+'">'+lab(t,c)+'</span>':esc(t)};
@@ -1151,6 +1159,7 @@ function bindByes(){
   const v=$("#v-byes");
   v.addEventListener("click",e=>{const b=e.target.closest("button");if(!b){const cd=e.target.closest(".tok.bp[data-pid]");if(cd){const id=cd.dataset.pid;if(HOVER||ptap===id){ptap=null;pick(id)}else ptap=id}return}const d=b.dataset;
     if(d.bye!=null){byeR=+d.bye;RSEL[PMODE]=byeR;bsel=null;store.set("sc.rsel",RSEL);renderByes();return}
+    if(d.emg){toggleEmg(d.emg);return}
     if(d.c){T.cap=T.cap===d.c?null:d.c;if(T.vc===d.c)T.vc=null;changed();return}
     if(d.vc){T.vc=T.vc===d.vc?null:d.vc;if(T.cap===d.vc)T.cap=null;changed();return}
     if(d.tier){PLAN.tiers=PLAN.tiers||{};let nt=d.tier;if(matchMedia("(max-width:600px)").matches&&b.getAttribute("aria-checked")==="true")nt=TIERS[(TIERS.findIndex(t=>t[0]===nt)+1)%3][0];PLAN.tiers[d.tid]=nt;persistPlan();renderByes();return}
