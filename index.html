@@ -231,7 +231,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .bl.first{border-top:0}
 .bl .tok{color:var(--ink)}.bl .tok .nmt{background:var(--field);color:var(--fieldink)}.bl .tok.empty .disc{border-color:var(--bar);color:var(--mute)}.bl .tok .mt{border:1px solid var(--line)}
 .bh{grid-column:2;grid-row:1;position:relative;z-index:2;align-self:start;justify-self:center;font:400 16px/1 "Bebas Neue",sans-serif;color:var(--mute);margin-top:6px}
-.bl.first{padding-top:24px}
+.bl.first{padding-top:78px}
 .tok.pcard{width:clamp(156px,22vw,176px);grid-template-columns:auto 1fr auto;grid-template-areas:"dc nm ls" "pr no av";align-items:center;gap:4px 8px;background:rgba(0,0,0,.26);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:7px 9px;box-shadow:none;text-align:left;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}.bl .tok.pcard{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
 .tok.pcard .disc{grid-area:dc;justify-self:center;width:30px;border-width:2px;box-shadow:none}
 .tok.pcard .nmt{grid-area:nm;background:none;color:#fff;padding:0;font:600 12px/1.15 Inter,sans-serif;letter-spacing:-.03em}
@@ -360,7 +360,12 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 .tok.pcard .cbar .nmt{font:400 11px/1.2 Inter,sans-serif;letter-spacing:-.01em;text-align:left!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tok.pcard .csc{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 9px}
 .tok.pcard .csc .ls{font:400 28px/1 "Bebas Neue",sans-serif!important;color:#fff;text-align:left}
-.cmtog{display:inline-flex;gap:6px;align-items:center;flex:none}.tok.pcard .pjl{font:500 10px/1 Inter,sans-serif;color:rgba(255,255,255,.7);margin-right:3px;letter-spacing:0;vertical-align:3px}
+.bh{display:flex;flex-direction:column;align-items:center;gap:8px}.pjsw-w{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Inter,sans-serif;color:#fff;letter-spacing:0}
+.pjsw{position:relative;width:68px;height:32px;border-radius:16px;border:0;padding:0;cursor:pointer;background:linear-gradient(180deg,#e7c66a,#c9a54a);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background .2s}
+.pjsw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);font:800 9px/26px Inter,sans-serif;font-style:normal;color:#555;text-align:center;transition:left .2s}
+.pjsw[aria-checked=true]{background:linear-gradient(180deg,#2bc067,#16a34a)}.pjsw[aria-checked=true] i{left:39px;color:#16a34a}
+.pjsw:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:600px){.pjsw-w{flex-direction:column;gap:4px;font-size:11px}.pjsw{width:52px;height:26px}.pjsw i{width:20px;height:20px;line-height:20px;font-size:7.5px}.pjsw[aria-checked=true] i{left:29px}.bl.first{padding-top:96px}}.tok.pcard .pjl{font:500 10px/1 Inter,sans-serif;color:rgba(255,255,255,.7);margin-right:3px;letter-spacing:0;vertical-align:3px}
 .tok.pcard .cav{font:500 11px/1 Inter,sans-serif;color:rgba(255,255,255,.7);white-space:nowrap}
 .tok.pcard .cft{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 9px}
 .tok.pcard .cft .pr{font:600 12px/1 Inter,sans-serif;color:rgba(255,255,255,.9)}
@@ -507,7 +512,7 @@ td[data-role]{cursor:help}
 <h2>My team</h2>
 <p class="sub" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
-<div class="tmbar"><div class="cmtog" role="group" aria-label="Card figures"><button class="chip" data-cardm="last">Score · Avg</button><button class="chip" data-cardm="pb">Proj · BE</button></div><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
+<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
 <div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
 <div id="tlist" hidden><div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position · swipe or use ‹ › for more rounds</span></div><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
@@ -528,7 +533,7 @@ td[data-role]{cursor:help}
 <div class="offs" id="byeOffs"></div>
 <div class="tfigs" id="byeFigs"></div>
 <div class="trades" id="byeTrades"></div>
-<div class="mvbar"><div class="cmtog" role="group" aria-label="Card figures"><button class="chip" data-cardm="last">Score · Avg</button><button class="chip" data-cardm="pb">Proj · BE</button></div><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
+<div class="mvbar"><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
 <div class="pitch" id="byeGround" style="margin-top:8px"></div>
 <h3 style="margin-top:28px">Projected scores</h3>
 <p class="sub">Type the score you expect from each player this round. A blank box uses their expected score, shown faintly. Bye players score nothing.</p>
@@ -961,7 +966,7 @@ function oppOf(team,yr,i){const ks=Object.keys(CLUB),k=ks.indexOf(team);if(k<0||
 function roleCls(id,l,i){return T.cap===id&&!isBench(l,i)?" rc":T.vc===id&&!isBench(l,i)?" rv":(T.emergencies||[]).includes(id)&&isBench(l,i)?" re":""}
 let CARDM=store.get("sc.cardm")||"last";
 function setCardM(){document.querySelectorAll("[data-cardm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.cardm===CARDM)))}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-cardm]");if(!b)return;CARDM=b.dataset.cardm;store.set("sc.cardm",CARDM);setCardM();renderTeam();if(!$("#v-byes").hidden)renderByes()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cardsw]");if(!b)return;e.stopPropagation();CARDM=CARDM==="pb"?"last":"pb";store.set("sc.cardm",CARDM);setCardM();renderTeam();if(!$("#v-byes").hidden)renderByes()});
 function cscV2(p,big,kind){return CARDM==="pb"?'<span class="csc"><b class="ls">'+(big==="BYE"?big:'<small class="pjl">proj.</small>'+big)+'</b><span class="cav cbe" title="Breakeven: score needed to hold price (shows after 2 games)">BE: '+(p.be??"–")+'</span></span>':'<span class="csc"><b class="ls">'+big+'</b><span class="cav">'+(kind==="proj"?"proj · ":"")+'avg '+f1(p.avg)+'</span></span>'}
 function cardV2(p,r,big,kind){if(CARDM==="pb"&&kind==="proj"&&big===0&&expect(p)==null&&((PLAN.scores[r]||{})[p.id]==null))big="–";if(CARDM==="pb"&&kind==="last"){const x=oppInfo(p,r);const ov=(PLAN.scores[r]||{})[p.id];big=x.tag==="BYE"?"BYE":(ov==null||ov==="")&&expect(p)==null?"–":pscore(r,p,new Set())}
 let f3="";for(let k=r;k<r+3&&k<=24;k++){const x=oppInfo(p,k);f3+=!x.tag?'<i class="f3 fn">–</i>':x.tag==="BYE"?'<i class="f3 fb" title="R'+k+' bye">BYE</i>':'<i class="f3 '+fxLvl(x.d)+'" title="R'+k+' '+(x.tag[0]==="H"?"home":"away")+' v '+esc(x.o)+'">'+CLUB[x.o][0]+'</i>'}
@@ -1016,7 +1021,7 @@ function teamFigs(){
 function groundHtml(tk){
   const order=[["DE","DEFENDERS"],["MI","MIDFIELDERS"],["RU","RUCKS"],["FO","FORWARDS"]].concat(T.rules.FLEX[0]?[["FLEX","FLEX"]]:[]);
   const span='grid-row:1/'+(order.length+1);
-  let g='<div class="ovalbg" style="'+span+'"></div><div class="benchbg" style="'+span+'"></div><div class="bh">BENCH</div>';
+  let g='<div class="ovalbg" style="'+span+'"></div><div class="benchbg" style="'+span+'"></div><div class="bh"><span class="pjsw-w">Proj:<button type="button" class="pjsw" role="switch" data-cardsw aria-checked="'+(CARDM==="pb")+'" aria-label="Show projected score and breakeven on cards"><i>'+(CARDM==="pb"?"ON":"OFF")+'</i></button></span>BENCH</div>';
   order.forEach(([l,lab],ix)=>{const f=T.rules[l][0],row=ix+1,cls=(ix===0?" first":"")+(ix===order.length-1?" last":"");
     let fr=fieldRows(l,tk);
     g+='<div class="fl'+cls+'" style="grid-row:'+row+'"><div class="lbl">'+lab+'</div>'+fr+'</div>';
