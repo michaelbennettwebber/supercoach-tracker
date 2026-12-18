@@ -333,6 +333,10 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 #tbl td:first-child::before,#tltbl td:first-child::before,#byeScores td:first-child::before,#ptbl td:first-child::before{display:none}
 #ptbl .pb{white-space:normal;overflow-wrap:anywhere}
 }
+.fxtog{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.fxkey{display:inline-flex;gap:4px;align-items:center;margin-left:6px}.fxkey[hidden]{display:none}
+.fxc{display:inline-block;min-width:34px;text-align:center;font:700 11px/1 "Barlow Condensed",sans-serif;font-style:normal;border-radius:4px;padding:4px 3px;white-space:nowrap}.fxc.fg{background:#2fa65a;color:#fff}.fxc.fy{background:#e3b92f;color:#111}.fxc.fr{background:#c8352a;color:#fff}.fxc.fb{background:#555;color:#fff}.fxc .rn{display:none}
+.fxmode td.fxd,.fxmode td.fxe{padding:6px 2px!important;text-align:center}.fxmode th.fxh{padding:6px 2px;text-align:center;font-size:11px}.fxmode .fxe .fxc{min-width:40px}
+@media(max-width:600px){.stack.fxmode tr{display:flex!important;flex-wrap:wrap;gap:3px}.stack.fxmode td:first-child{flex:1 0 100%}.stack.fxmode td::before{display:none!important}.stack.fxmode td.fxd,.stack.fxmode td.fxe{padding:0!important}.stack.fxmode .fxc{min-width:0;width:40px;padding:3px 1px}.stack.fxmode .fxc .rn{display:block;font-size:9px;opacity:.8;margin-bottom:1px}.stack.fxmode td.fxd:empty{display:none}}
 #sheetBg,#sheetX{display:none}
 #v-players .grid{grid-template-columns:minmax(0,1fr)}#detail{display:none}
 body.sheet #detail{display:block;position:fixed;top:0;right:0;bottom:0;left:auto;width:min(480px,94vw);height:auto;max-height:none;overflow-y:auto;z-index:60;margin:0;border-radius:0;background:var(--bg);padding-top:52px;overscroll-behavior:contain;box-shadow:-8px 0 28px rgba(0,0,0,.5)}
@@ -421,7 +425,7 @@ td[data-role]{cursor:help}
 </div>
 <div class="grid">
 <div>
-<p id="load">Loading…</p>
+<div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position · @ = away</span></div><p id="load">Loading…</p>
 <div class="tlsm"><label for="psortSel">Sort by</label><select id="psortSel"></select><button class="chip" id="psortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tbl"><thead><tr>
 <th data-k="name">Player</th><th data-k="last">Last rd</th><th data-k="g">Played</th><th data-k="tot">Total</th><th data-k="avg">Avg</th><th data-k="l3">3 Rd avg</th><th data-k="l5">5 Rd avg</th><th data-k="ppt">$ per point</th><th data-k="cba" id="h-cba">CBA %</th><th data-k="ki" id="h-ki">Kick-ins</th>
 </tr></thead><tbody></tbody></table></div>
@@ -473,7 +477,7 @@ td[data-role]{cursor:help}
 <div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><button class="btn" id="tsort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button></div>
 <div class="tview" role="group" aria-label="Team view"><button class="chip" data-tview="oval">Field view</button><button class="chip" data-tview="list">List view</button><select id="tfilter" aria-label="Show"><option value="all">Starting and bench</option><option value="field">Starting</option><option value="bench">Bench</option></select><span class="chips" id="tlpos" role="group" aria-label="Position"></span></div>
 <div class="pitch" id="ground"></div>
-<div id="tlist" hidden><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
+<div id="tlist" hidden><div class="fxtog" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button><span class="sub fxkey"><i class="fxc fg">easy</i><i class="fxc fy">neutral</i><i class="fxc fr">hard</i> for that player's position · @ = away</span></div><p class="sub" id="tlnote"></p><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
 <div id="tpanel"></div>
 <details class="rules"><summary>Salary cap and squad rules</summary>
 <p class="sub">Set to the 2026 SuperCoach Classic rules ($10m cap; 6+2 defenders, 8+3 midfielders, 2+1 rucks, 6+2 forwards, 1 flex). Adjust if the 2027 rules change.</p>
@@ -627,6 +631,15 @@ function attachBy(txt,fn){const m={};(txt||"").split("\n").forEach(l=>{l=l.trim(
 function consOf(p){const v=p.games>=3?p.vals:null;if(v){const n=v.length,m=v.reduce((a,b)=>a+b,0)/n;return {yr:SEASON,g:n,p100:Math.round(100*v.filter(x=>x>=100).length/n),lo:Math.min(...v),hi:Math.max(...v),sd:Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/n)}}return p.c26||null}
 function dvpFor(p,o){const v=p.pos.map(q=>DVP[q]&&DVP[q][o]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
 const POSL={DE:"defenders",MI:"midfielders",RU:"rucks",FO:"forwards"};
+let fxv=!!store.get("sc.fxv",false);
+function fxLvl(d){return d==null?"fy":d>=1.5?"fg":d<=-1.5?"fr":"fy"}
+function fxCells(p){let h="";for(let r=1;r<=24;r++){const x=oppInfo(p,r);if(!x.tag){h+='<td class="fxd"></td>';continue}if(x.tag==="BYE"){h+='<td class="fxd"><span class="fxc fb"><b class="rn">R'+r+'</b>BYE</span></td>';continue}
+  const ab=CLUB[x.o][0],home=x.tag[0]==="H";h+='<td class="fxd"><span class="fxc '+fxLvl(x.d)+'" title="R'+r+' '+(home?"home v ":"away v ")+esc(x.o)+(x.title?" · "+esc(x.title):"")+'"><b class="rn">R'+r+'</b>'+(home?"":"@")+ab+'</span></td>'}return h}
+function fxEase(p){const r0=Math.max(1,lastRound()+1),a=[];for(let r=r0;r<=24;r++){const x=oppInfo(p,r);if(x.tag&&x.tag!=="BYE"&&x.d!=null)a.push(x.d)}return a.length?a.reduce((s,v)=>s+v,0)/a.length:null}
+function fxEaseCell(p){const e=fxEase(p);return '<td class="fxe"><span class="fxc '+fxLvl(e)+'">'+(e==null?"–":(e>0?"+":"")+e.toFixed(1))+'</span></td>'}
+const FXHEAD=Array.from({length:24},(_,i)=>'<th class="fxh">R'+(i+1)+'</th>').join("");
+function setFxTog(){document.querySelectorAll("[data-fxv]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.fxv==="1")===fxv)));document.querySelectorAll(".fxkey").forEach(k=>k.hidden=!fxv)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fxv]");if(!b)return;fxv=b.dataset.fxv==="1";store.set("sc.fxv",fxv);renderTable();if(!$("#tlist").hidden)listRows();setFxTog()});
 function dvpCls(d){return d==null?"":d>=4?" g2":d>=1.5?" g1":d<=-4?" r2":d<=-1.5?" r1":""}
 function oppInfo(p,r){const tag=oppTag(p.team,r),o=oppOf(p.team,SEASON,r),d=o?dvpFor(p,o):null;return {tag,o,d,cls:tag==="BYE"?" bye":dvpCls(d),title:o&&d!=null?CLUB[o][0]+" gave up "+(d>0?"+":"")+d.toFixed(1)+" pts to "+p.pos.map(q=>POSL[q]).join("/")+" vs their average in 2026":""}}
 function fix3(p){const r0=lastRound()+1,a=[];for(let r=r0;r<r0+3&&r<=24;r++)a.push(oppInfo(p,r));return a}
@@ -648,7 +661,7 @@ function filtered(){
   return P.filter(p=>(!st.pos||p.pos.includes(st.pos))&&(!st.teams.length||st.teams.includes(p.team))&&(!q||p.name.toLowerCase().includes(q))&&(!st.watch||watch.has(p.id)));
 }
 function pstat(p){const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg;return {po,g:g||null,last:po?null:(p.s.length?p.s[p.s.length-1]:null),tot:g?(po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0)):null,l3:po?null:p.l3,l5:po?null:p.l5,ppt:avg?Math.round(p.price/avg):null}}
-function sortv(p,k){if(k==="last"||k==="g"||k==="tot"||k==="ppt"||((k==="l3"||k==="l5")&&p.prevOnly))return pstat(p)[k];if(k==="fix")return fixScore(p);if(k==="p100"){const c=consOf(p);return c?c.p100:null}if(k==="tog"||k==="ppm"||k==="own")return p.gt?p.gt[k]:null;if(k==="cba"||k==="ki"){const r=roleNow(p);return r?r[k]:null}return k==="name"?p.name:k==="proj"?proj(p):p[k]}
+function sortv(p,k){if(k==="ease")return fxEase(p);if(k==="last"||k==="g"||k==="tot"||k==="ppt"||((k==="l3"||k==="l5")&&p.prevOnly))return pstat(p)[k];if(k==="fix")return fixScore(p);if(k==="p100"){const c=consOf(p);return c?c.p100:null}if(k==="tog"||k==="ppm"||k==="own")return p.gt?p.gt[k]:null;if(k==="cba"||k==="ki"){const r=roleNow(p);return r?r[k]:null}return k==="name"?p.name:k==="proj"?proj(p):p[k]}
 function spark(p){
   const v=p.vals.slice(-8),m=Math.max(150,...v);
   return '<span class="spark" aria-label="Last '+v.length+' scores: '+v.join(", ")+'">'+v.map(x=>'<i class="'+(p.avg!=null&&x>=p.avg?"hot":"")+'" style="height:'+Math.max(2,Math.round(22*Math.max(0,x)/m))+'px"></i>').join("")+'</span>';
@@ -704,8 +717,10 @@ function addMenu(btn,id){
   const r=btn.getBoundingClientRect(),vh=window.innerHeight,mh=m.offsetHeight;m.style.top=Math.max(8,(r.bottom+4+mh>vh-8?r.top-4-mh:r.bottom+4))+"px";m.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-m.offsetWidth-8))+"px";
   m.querySelector("button:not([disabled])")?.focus();
 }
+let TBLHEAD=null;
 function renderTable(){
-  if(!["name","last","g","tot","avg","l3","l5","ppt","cba","ki"].includes(st.sort)){st.sort="avg";st.dir=-1}
+  if(!TBLHEAD)TBLHEAD=$("#tbl thead").innerHTML;$("#tbl thead").innerHTML=fxv?'<tr><th data-k="name">Player</th><th data-k="avg">Avg</th><th data-k="ease" title="Average opponent effect for this position over the rest of the season">Ease</th>'+FXHEAD+"</tr>":TBLHEAD;$("#tbl").classList.toggle("fxmode",fxv);setFxTog();
+  if(!(fxv?["name","avg","ease"]:["name","last","g","tot","avg","l3","l5","ppt","cba","ki"]).includes(st.sort)){st.sort="avg";st.dir=-1}
   const k=st.sort,d=st.dir;
   const list=filtered().sort((a,b)=>{const x=sortv(a,k),y=sortv(b,k);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});
   document.querySelectorAll("#tbl th").forEach(th=>{if(th.dataset.k===k)th.setAttribute("aria-sort",d>0?"ascending":"descending");else th.removeAttribute("aria-sort")});
@@ -715,7 +730,7 @@ function renderTable(){
   $("#tbl tbody").innerHTML=list.slice(0,shown).map(p=>{
     const x=pstat(p);
     return '<tr data-id="'+esc(p.id)+'" aria-selected="'+(!!sel&&sel.id===p.id&&document.body.classList.contains("sheet"))+'"><td><span class="pl">'+addBtn(p)+'<button class="star" data-star="'+esc(p.id)+'" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button>'+clubDisc(p.team)+'<span><b class="nm">'+esc(p.name)+'</b>'+injTag(p)+'<br><span class="sub">'+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td>'+
-    '<td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(p.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td>'+roleCells(p)+'</tr>';
+    (fxv?'<td>'+f1(p.avg)+'</td>'+fxEaseCell(p)+fxCells(p):'<td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(p.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td>'+roleCells(p))+'</tr>';
   }).join("");
   $("#more").hidden=list.length<=shown;
 }
@@ -799,7 +814,7 @@ function bind(){
   $("#more").addEventListener("click",()=>{shown+=100;renderTable()});
   $("#psortSel").addEventListener("change",e=>{const k=e.target.value;st.sort=k;st.dir=k==="name"||k==="be"?1:-1;save();renderTable()});
   $("#psortDir").addEventListener("click",()=>{st.dir*=-1;save();renderTable()});
-  $("#tbl thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th)return;const k=th.dataset.k;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=k==="name"||k==="be"?1:-1}save();renderTable()});
+  $("#tbl thead").addEventListener("click",e=>{const th=e.target.closest("th");if(!th||!th.dataset.k)return;const k=th.dataset.k;if(st.sort===k)st.dir*=-1;else{st.sort=k;st.dir=k==="name"||k==="be"?1:-1}save();renderTable()});
   $("#addMenu").addEventListener("click",e=>{const b=e.target.closest("[data-addto]");if(!b||b.disabled)return;const m=$("#addMenu"),id=m.dataset.id;m.hidden=true;m.dataset.id="";const msg=addPlayer(id,b.dataset.addto);if(msg)$("#load").textContent=msg});
   document.addEventListener("click",e=>{const m=$("#addMenu");if(!m.hidden&&!e.target.closest("#addMenu,[data-addp]")){m.hidden=true;m.dataset.id=""}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("#addMenu");if(!m.hidden){m.hidden=true;m.dataset.id=""}}});
@@ -919,14 +934,15 @@ function listRows(){
   for(const[l,n]of LINES){const f=T.rules[l][0];(T.lines[l]||[]).forEach((id,i)=>{const bench=l!=="FLEX"&&i>=f;if(tfilter==="field"&&bench||tfilter==="bench"&&!bench)return;const p=id&&byId(id);if(!p)return;if(tlpos&&(tlpos==="FLEX"?l!=="FLEX":!p.pos.includes(tlpos)))return;
     const po=p.prevOnly,g=po?p.prevGames:p.games,avg=p.avg,r=roleNow(p),lastv=po?null:p.s[p.s.length-1];
     items.push({id,p,l,n,bench,po,name:p.name,last:lastv,g:g||null,tot:g?(po?(avg!=null?Math.round(avg*g):null):p.vals.reduce((a,c)=>a+c,0)):null,avg,l3:po?null:p.l3,l5:po?null:p.l5,ppt:avg?Math.round(p.price/avg):null,cba:r&&r.cba!=null?r.cba:null,ki:r&&r.kiTot?r.ki:null})})}
-  const row=x=>{const p=x.p;return '<tr data-open="'+esc(x.id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(x.bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+(tlsort?x.n.replace(/s$/,"")+' · ':'')+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td><td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(x.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td><td data-role="cba" data-rid="'+esc(x.id)+'">'+(x.cba!=null?Math.round(x.cba)+"%":"–")+'</td><td data-role="ki" data-rid="'+esc(x.id)+'">'+(x.ki!=null?x.ki.toFixed(1):"–")+'</td></tr>'};
+  const row=x=>{const p=x.p;return '<tr data-open="'+esc(x.id)+'"><td><span class="pl">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b>'+(x.bench?' <span class="sub">· bench</span>':'')+'<br><span class="sub">'+(tlsort?x.n.replace(/s$/,"")+' · ':'')+p.pos.map(q=>POS[q]).join("|")+' · '+esc(p.team)+' · '+money(p.price)+'</span></span></span></td>'+(fxv?'<td>'+f1(x.avg)+'</td>'+fxEaseCell(p)+fxCells(p)+'</tr>':'<td>'+(x.po?"–":x.last==null?'<span class="sub">DNP</span>':x.last)+'</td><td>'+(x.g||"–")+'</td><td>'+(x.tot!=null?x.tot.toLocaleString("en-AU"):"–")+'</td><td>'+f1(x.avg)+'</td><td>'+f1(x.l3)+'</td><td>'+f1(x.l5)+'</td><td>'+(x.ppt!=null?x.ppt.toLocaleString("en-AU"):"–")+'</td><td data-role="cba" data-rid="'+esc(x.id)+'">'+(x.cba!=null?Math.round(x.cba)+"%":"–")+'</td><td data-role="ki" data-rid="'+esc(x.id)+'">'+(x.ki!=null?x.ki.toFixed(1):"–")+'</td></tr>')};
   $("#tlpos").innerHTML=[["","All"],["DE","Def"],["MI","Mid"],["RU","Ruc"],["FO","Fwd"]].concat(T.rules.FLEX[0]?[["FLEX","Flex"]]:[]).map(([k,t])=>'<button class="chip" data-tlpos="'+k+'" aria-pressed="'+(tlpos===k)+'">'+t+'</button>').join("");
-  $("#tltbl thead").innerHTML='<tr>'+TLCOLS.map(([k,t])=>'<th data-tls="'+k+'"'+(tlsort&&tlsort.k===k?' aria-sort="'+(tlsort.d>0?"ascending":"descending")+'"':'')+'><button class="thb">'+t+(tlsort&&tlsort.k===k?(tlsort.d>0?" ▲":" ▼"):"")+'</button></th>').join("")+'</tr>';
-  $("#tlsortSel").innerHTML='<option value="">Line (default)</option>'+TLCOLS.map(([k,t])=>'<option value="'+k+'"'+(tlsort&&tlsort.k===k?' selected':'')+'>'+(k==="name"?"Name":t)+'</option>').join("");
+  const COLS=fxv?[["name","Player"],["avg","Avg"],["ease","Ease"]]:TLCOLS;if(tlsort&&!COLS.some(c=>c[0]===tlsort.k))tlsort=null;items.forEach(x=>x.ease=fxEase(x.p));$("#tltbl").classList.toggle("fxmode",fxv);setFxTog();
+  $("#tltbl thead").innerHTML='<tr>'+COLS.map(([k,t])=>'<th data-tls="'+k+'"'+(tlsort&&tlsort.k===k?' aria-sort="'+(tlsort.d>0?"ascending":"descending")+'"':'')+'><button class="thb">'+t+(tlsort&&tlsort.k===k?(tlsort.d>0?" ▲":" ▼"):"")+'</button></th>').join("")+(fxv?FXHEAD:"")+'</tr>';
+  $("#tlsortSel").innerHTML='<option value="">Line (default)</option>'+COLS.map(([k,t])=>'<option value="'+k+'"'+(tlsort&&tlsort.k===k?' selected':'')+'>'+(k==="name"?"Name":t)+'</option>').join("");
   $("#tlsortDir").hidden=!tlsort;$("#tlsortDir").textContent=tlsort?(tlsort.d>0?(tlsort.k==="name"?"A–Z ▲":"Low to high ▲"):(tlsort.k==="name"?"Z–A ▼":"High to low ▼")):"";
   let b='';
   if(tlsort){const{k,d}=tlsort;items.sort((a,c)=>{const x=a[k],y=c[k];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (typeof x==="string"?x.localeCompare(y):x-y)*d});b=items.map(row).join("")}
-  else for(const[l,n]of LINES){const g=items.filter(x=>x.l===l);if(g.length)b+='<tr class="grp"><td colspan="10">'+n.toUpperCase()+'</td></tr>'+g.map(row).join("")}
+  else for(const[l,n]of LINES){const g=items.filter(x=>x.l===l);if(g.length)b+='<tr class="grp"><td colspan="27">'+n.toUpperCase()+'</td></tr>'+g.map(row).join("")}
   $("#tltbl tbody").innerHTML=b||'<tr><td colspan="10" class="sub">No players here yet. Switch to Field view to pick your squad, or use the + on the Players page.</td></tr>';
   $("#tlnote").textContent=(pre?"Preseason: Played, Total and Avg are from 2026, and CBA % and kick-ins are 2026 per-game figures, until 2027 games are played. ":"")+(matchMedia("(max-width:600px)").matches?"Use Sort by to order the list.":"Click a column heading to sort; click it again to flip, and a third time to go back to grouping by line.");
 }
