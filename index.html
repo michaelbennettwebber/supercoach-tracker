@@ -243,6 +243,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .tok.pcard[aria-pressed=true]{outline:3px solid var(--hi);outline-offset:2px}.tok.pcard[aria-pressed=true] .disc{outline:none}
 @media(max-width:600px){.tok.pcard,.bl .tok.pcard{width:100%;max-width:96px;grid-template-columns:auto 1fr;grid-template-areas:"nm nm" "dc ls" "no no" "pr av";padding:5px 6px;gap:3px 4px}.tok.pcard .disc{width:24px}.tok.pcard .nmt{font-size:11px;text-align:center}.tok.pcard .ls{font-size:16px}.tok.pcard .pr{font-size:10px;text-align:center}.tok.pcard .no{font-size:10px;padding:2px 3px;justify-self:center}.tok.pcard .pr{text-align:left}.tok.pcard .prl{display:none}.tok.pcard .prs{display:inline}.tok.pcard .av{font-size:11px}}
 .tok.pcard.pl{grid-template-areas:"dc nm ls" "pr no av" "ct ct ct"}
+.tok.pcard.can{outline:2px dashed var(--hi);outline-offset:2px}.tok.empty.can{outline:2px dashed var(--hi)}#ground .tok.pcard .ct{justify-content:space-between}#ground .cvb{display:flex;gap:3px;visibility:hidden}#ground .tok.pcard:hover .cvb,#ground .tok.pcard:focus-within .cvb{visibility:visible}#ground .tb.cv{width:auto;min-width:17px;padding:0 4px;border-radius:9px}@media(hover:none){#ground .cvb{display:none}}#ground div.tok.pcard{cursor:pointer}
 .tok.pcard .ct{grid-area:ct;display:flex;justify-content:space-between;align-items:center;margin-top:2px}
 .tok.pcard .ct .tiers,.tok.pcard .ct .tacts{position:static;transform:none;display:flex;gap:3px}
 .tok.pcard.out .ls{color:#ff7a6e}.tok.pcard.sel{outline:3px solid var(--hi);outline-offset:2px}.tok.pcard.sel .disc{outline:none}
@@ -831,6 +832,10 @@ function addPlayer(id,line){
 }
 function removePlayer(id){for(const[l]of LINES){const i=T.lines[l].indexOf(id);if(i>=0)T.lines[l][i]=null}if(T.cap===id)T.cap=null;if(T.vc===id)T.vc=null;changed()}
 function swapBench(l,i){const f=T.rules[l][0],a=T.lines[l];let k;if(i<f){k=a.indexOf(null,f);if(k<0)k=f}else{k=a.slice(0,f).indexOf(null);if(k<0)k=f-1}if(k<0||k>=a.length)return;[a[i],a[k]]=[a[k],a[i]];changed()}
+let msub=null,ttr=false,smsg="";
+function fitsLine(id,l){if(!id)return true;const p=byId(id);return !!p&&(l==="FLEX"||p.pos.includes(l))}
+function canSub(a,b){if(a.l===b.l&&a.i===b.i)return false;const x=T.lines[a.l][a.i],y=T.lines[b.l][b.i];return fitsLine(x,b.l)&&fitsLine(y,a.l)}
+function doSwap(a,b){const x=T.lines[a.l][a.i],y=T.lines[b.l][b.i];T.lines[a.l][a.i]=y||null;T.lines[b.l][b.i]=x||null}
 let tsel=null,tmetric=store.get("sc.tmetric","price");
 const SHORT={DE:"DEF",MI:"MID",RU:"RUC",FO:"FWD",FLEX:"FLX"};
 const CLUB={Crows:["ADE","#002b5c","#e21937","#ffd200"],Lions:["BRL","#7b003c","#0054a4","#fdbe57"],Blues:["CAR","#0e1e2d","#ffffff","#ffffff"],Magpies:["COL","#000000","#ffffff","#ffffff"],Bombers:["ESS","#000000","#cc2031","#ffffff"],Dockers:["FRE","#2a0d54","#ffffff","#ffffff"],Cats:["GEE","#1c3c63","#ffffff","#ffffff"],Suns:["GCS","#d93e39","#ffd700","#ffd700"],Giants:["GWS","#f15c22","#4a4f55","#ffffff"],Hawks:["HAW","#4d2004","#fbbf15","#fbbf15"],Demons:["MEL","#0f1131","#cc2031","#ffffff"],Kangaroos:["NTH","#013b9f","#ffffff","#ffffff"],Power:["PTA","#008aab","#000000","#ffffff"],Tigers:["RIC","#000000","#fed102","#fed102"],Saints:["STK","#ed0f05","#000000","#ffffff"],Swans:["SYD","#ed171f","#ffffff","#ffffff"],Eagles:["WCE","#062ee2","#ffd200","#ffd200"],Bulldogs:["WBD","#014896","#e31937","#ffffff"]};
@@ -849,17 +854,21 @@ function shortName(n){const a=n.split(" ");return a.length>1?a[0][0]+". "+a.slic
 function metricOf(p){if(tmetric==="avg")return [f1(p.avg),""];if(tmetric==="be")return [p.be==null?"–":"BE "+p.be,""];if(tmetric==="proj"){const v=proj(p);return [signed(v),v>0?"up":v<0?"down":""]}return [money(p.price),""]}
 function tok(l,i){
   const id=T.lines[l][i],p=id&&byId(id),on=tsel&&tsel.l===l&&tsel.i===i;
-  if(!p)return '<button class="tok empty" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="Add '+SHORT[l]+'"><span class="disc">+</span><span class="nmt">'+SHORT[l]+'</span></button>';
+  if(!p)return '<button class="tok empty'+(msub&&canSub(msub,{l,i})?' can':'')+'" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="Add '+SHORT[l]+'"><span class="disc">+</span><span class="nmt">'+SHORT[l]+'</span></button>';
   const [m,c]=metricOf(p),b=T.cap===id?"C":T.vc===id?"VC":(T.emergencies||[]).includes(id)?"E":"";
   const last=p.prevOnly?null:p.s[p.s.length-1];
-  return '<button class="tok pcard'+(p.inj?' hurt':'')+'" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+(p.inj?' ('+esc(p.inj.s)+')':'')+'">'+(b?'<span class="badge">'+b+'</span>':'')+injTag(p)+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span>'+cardMid(p,lastRound()+1)+'</button>';
+  const sOn=msub&&msub.l===l&&msub.i===i,can=msub&&!sOn&&canSub(msub,{l,i});
+  const acts='<span class="ct"><span class="cvb"><button class="tb cv" data-c="'+esc(id)+'" aria-pressed="'+(T.cap===id)+'" title="Make captain" aria-label="Captain '+esc(p.name)+'">C</button><button class="tb cv" data-vc="'+esc(id)+'" aria-pressed="'+(T.vc===id)+'" title="Make vice-captain" aria-label="Vice-captain '+esc(p.name)+'">VC</button></span><span class="tacts"><button class="tb t" data-mtrade="'+l+':'+i+'" aria-pressed="'+(tsel&&ttr&&tsel.l===l&&tsel.i===i)+'" title="Trade this player out" aria-label="Trade '+esc(p.name)+'">T</button><button class="tb s" data-msub="'+l+':'+i+'" aria-pressed="'+!!sOn+'" title="Sub: swap with a bench or field player" aria-label="Sub '+esc(p.name)+'">S</button></span></span>';
+  return '<div class="tok pcard pl'+(p.inj?' hurt':'')+(sOn?' sel':'')+(can?' can':'')+'" role="button" tabindex="0" data-slot="'+l+':'+i+'" aria-pressed="'+on+'" aria-label="'+esc(p.name)+(p.inj?' ('+esc(p.inj.s)+')':'')+'">'+(b?'<span class="badge">'+b+'</span>':'')+injTag(p)+disc(p)+'<span class="nmt">'+esc(shortName(p.name))+'</span><span class="ls">'+(last==null?"–":last)+'</span>'+cardMid(p,lastRound()+1)+acts+'</div>';
 }
 function chunk(n){if(n<=4)return [n];const a=Math.ceil(n/2);return [a,n-a]}
 function fieldRows(l,tk=tok){const f=T.rules[l][0];let i=0;return chunk(f).filter(k=>k>0).map(k=>{let s='<div class="frow">';for(let j=0;j<k;j++)s+=tk(l,i++);return s+'</div>'}).join("")}
 function panelHtml(){
   if(!tsel&&SEASON===2027&&!allIds().length)return '<div class="card"><h3>Pick your 2027 squad</h3><p class="sub">Tap a + on any spot below, or use the + next to a player on the Players page, to add them at their 2027 prices.</p></div>';
-  if(!tsel)return '<p class="sub">Tap a player to captain, bench or swap them, or tap a + to add someone.</p>';
+  if(msub){const q=byId(T.lines[msub.l][msub.i]);return '<div class="card"><h3>Sub '+(q?esc(q.name):"")+'</h3><p class="sub">Tap S on the player to swap with, or an empty spot. Highlighted cards can swap. Tap S again to cancel.</p>'+(smsg?'<p class="down">'+esc(smsg)+'</p>':'')+'</div>'}
+  if(!tsel)return '<p class="sub">Tap a player to captain or remove them. Use T to trade a player out and S to swap players between field and bench'+(smsg?'':'')+'.</p>'+(smsg?'<p class="down">'+esc(smsg)+'</p>':'');
   const {l,i}=tsel,id=T.lines[l][i],p=id&&byId(id),f=T.rules[l][0];
+  if(p&&ttr){return '<div class="card"><h3>Trade out '+esc(p.name)+'</h3><p class="sub">'+money(p.price)+' back to spend · pick who comes in'+(l==="FLEX"?" (any position)":"")+'.</p>'+pickerHtml(l)+'<div class="presets"><button class="btn" data-tcancel>Cancel trade</button></div></div>'}
   if(!p)return '<h3>Add a '+(l==="FLEX"?"flex player (any position)":{DE:"defender",MI:"midfielder",RU:"ruck",FO:"forward"}[l])+(l!=="FLEX"&&i>=f?" to the bench":"")+'</h3>'+pickerHtml(l);
   const pj=proj(p);
   return '<div class="card"><div class="dhead"><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.team)+' · '+p.pos.map(x=>POS[x]).join("/")+' · '+(l==="FLEX"?"flex":i<f?"on field":"bench")+'</div></div><span class="price" style="font-size:30px">'+money(p.price)+'</span></div>'+
@@ -872,7 +881,7 @@ function pickerHtml(l){
   return '<div class="picker"><input type="search" id="pq" placeholder="Search '+(l==="FLEX"?"any player":LINES.find(x=>x[0]===l)[1].toLowerCase())+'" aria-label="Search players to add"><ul id="plist"></ul></div>';
 }
 function fillPicker(){
-  const l=tsel?tsel.l:openPick,ul=$("#plist");if(!ul)return;const q=($("#pq").value||"").toLowerCase(),left=T.rules.cap-teamVal();
+  const l=tsel?tsel.l:openPick,ul=$("#plist");if(!ul)return;const out=ttr&&tsel?byId(T.lines[tsel.l][tsel.i]):null;const q=($("#pq").value||"").toLowerCase(),left=T.rules.cap-teamVal()+(out?out.price:0);
   const list=P.filter(p=>(l==="FLEX"||p.pos.includes(l))&&!inTeam(p.id)&&(!q||p.name.toLowerCase().includes(q))).sort((a,b)=>(b.avg??0)-(a.avg??0)).slice(0,40);
   ul.innerHTML=list.map(p=>'<li><button data-pick="'+esc(p.id)+'"'+(p.price>left?' disabled title="Over the cap"':'')+'><span><b>'+esc(p.name)+'</b> <span class="sub">'+esc(p.team)+' · avg '+f1(p.avg)+'</span></span><span>'+money(p.price)+'</span></button></li>').join("")||'<li class="sub">No players match.</li>';
 }
@@ -961,14 +970,19 @@ function bindTeam(){
   $("#tlsortSel").addEventListener("change",e=>{const k=e.target.value;tlsort=k?{k,d:k==="name"?1:-1}:null;store.set("sc.tlsort",tlsort);listRows()});
   $("#tlsortDir").addEventListener("click",()=>{if(!tlsort)return;tlsort={k:tlsort.k,d:-tlsort.d};store.set("sc.tlsort",tlsort);listRows()});
   $("#tfilter").addEventListener("change",e=>{tfilter=e.target.value;store.set("sc.tfilter",tfilter);renderTeam()});
-  v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open]");if(!t)return;const d=t.dataset;
+  v.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("div.tok[data-slot]")){e.preventDefault();e.target.click()}});
+  v.addEventListener("click",e=>{const t=e.target.closest("button,[data-open],[data-slot]");if(!t)return;const d=t.dataset;
+    if(d.msub){const[l,i]=d.msub.split(":"),b={l,i:+i};smsg="";tsel=null;ttr=false;if(!msub){msub=b}else if(msub.l===l&&msub.i===+i){msub=null}else if(canSub(msub,b)){doSwap(msub,b);msub=null;changed();return}else{smsg="Those two can't swap: each player must be eligible for the other's position."}renderTeam();return}
+    if(d.slot&&msub){const[l,i]=d.slot.split(":"),b={l,i:+i};if(!T.lines[l][+i]&&canSub(msub,b)){doSwap(msub,b);msub=null;smsg="";changed();return}if(!T.lines[l][+i]){smsg="That spot doesn't suit this player's position.";renderTeam();return}}
+    if(d.mtrade){const[l,i]=d.mtrade.split(":");msub=null;smsg="";if(ttr&&tsel&&tsel.l===l&&tsel.i===+i){ttr=false;tsel=null}else{ttr=true;tsel={l,i:+i}}openPick=ttr?l:null;renderTeam();if(ttr){$("#tpanel").scrollIntoView({block:"nearest"});fillPicker();$("#pq")?.focus({preventScroll:true})}return}
+    if(d.tcancel!=null){ttr=false;tsel=null;renderTeam();return}
     if(t.id==="tsort"){sortByPrice(T.lines);tsel=null;changed();return}
     if(d.tlpos!=null){tlpos=d.tlpos;store.set("sc.tlpos",tlpos);listRows();return}
     if(d.tview){tview=d.tview;store.set("sc.tview",tview);renderTeam();return}
     if(d.copy26){copy2026();return}
     if(d.metric){tmetric=d.metric;store.set("sc.tmetric",tmetric);renderTeam();return}
-    if(d.slot){const[l,i]=d.slot.split(":");tsel=tsel&&tsel.l===l&&tsel.i===+i?null:{l,i:+i};openPick=tsel&&!T.lines[l][+i]?l:null;renderTeam();if(tsel)$("#tpanel").scrollIntoView({block:"nearest"});return}
-    if(d.pick&&tsel){const{l,i}=tsel;if(!T.lines[l][i]&&!inTeam(d.pick)){T.lines[l][i]=d.pick;changed()}return}
+    if(d.slot){ttr=false;msub=null;smsg="";const[l,i]=d.slot.split(":");tsel=tsel&&tsel.l===l&&tsel.i===+i?null:{l,i:+i};openPick=tsel&&!T.lines[l][+i]?l:null;renderTeam();if(tsel)$("#tpanel").scrollIntoView({block:"nearest"});return}
+    if(d.pick&&tsel){const{l,i}=tsel;if(ttr&&T.lines[l][i]&&!inTeam(d.pick)){const o=T.lines[l][i];T.lines[l][i]=d.pick;if(T.cap===o)T.cap=null;if(T.vc===o)T.vc=null;ttr=false;tsel=null;changed();return}if(!T.lines[l][i]&&!inTeam(d.pick)){T.lines[l][i]=d.pick;changed()}return}
     if(d.rm){removePlayer(d.rm);openPick=tsel?tsel.l:null;renderTeam();return}
     if(d.c){T.cap=T.cap===d.c?null:d.c;if(T.vc===d.c)T.vc=null;changed();return}
     if(d.vc){T.vc=T.vc===d.vc?null:d.vc;if(T.cap===d.vc)T.cap=null;changed();return}
