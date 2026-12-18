@@ -527,7 +527,7 @@ td[data-role]{cursor:help}
 <div class="offs" id="byeOffs"></div>
 <div class="tfigs" id="byeFigs"></div>
 <div class="trades" id="byeTrades"></div>
-<div class="mvbar"><p class="sub" id="byeMove"></p><button class="btn" id="byeSort" title="Order each line on field and on the bench from highest to lowest price">Confirm line-up · sort by price</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
+<div class="mvbar"><p class="sub" id="byeMove"></p><button class="btn tsave" id="byeSort" title="Save this round's team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="byeReset" hidden>Undo this round's moves</button></div>
 <div class="pitch" id="byeGround" style="margin-top:8px"></div>
 <h3 style="margin-top:28px">Projected scores</h3>
 <p class="sub">Type the score you expect from each player this round. A blank box uses their expected score, shown faintly. Bye players score nothing.</p>
@@ -1258,7 +1258,7 @@ function bindByes(){
       if(bsel.l!==s.l&&bsel.l!=="FLEX"&&s.l!=="FLEX"){bsel=s;renderByeCalc();return}
       if(!canSwap(L,bsel.l,bsel.i,s.l,s.i)){$("#byeMove").textContent="Those two can't swap: a player can only move into a spot their position allows.";bsel=null;return}
       PLAN.moves=PLAN.moves||{};(PLAN.moves[byeR]=PLAN.moves[byeR]||[]).push([bsel.l,bsel.i,s.l,s.i]);bsel=null;persistPlan();renderByes();return}
-    if(b.id==="byeSort"){PLAN.moves=PLAN.moves||{};const a=PLAN.moves[byeR]=(PLAN.moves[byeR]||[]).filter(m=>m[0]!=="sort");a.push(["sort"]);bsel=null;persistPlan();renderByes();return}
+    if(b.id==="byeSort"){PLAN.moves=PLAN.moves||{};const a=PLAN.moves[byeR]=(PLAN.moves[byeR]||[]).filter(m=>m[0]!=="sort");a.push(["sort"]);bsel=null;persistPlan();renderByes();const sb=$("#byeSort");if(sb){sb.textContent="Saved ✓";clearTimeout(window._bst);window._bst=setTimeout(()=>{const x=$("#byeSort");if(x)x.textContent="Save Team"},1600)}return}
     if(b.id==="byeReset"){delete PLAN.moves[byeR];bsel=null;persistPlan();renderByes();return}
     if(d.treset){PLAN.trades[byeR]=tradesOf(byeR).filter(t=>t.locked);if(PLAN.moves)delete PLAN.moves[byeR];bsel=null;persistPlan();renderByes();return}
     if(d.tadd){tradesOf(byeR).push({out:"",in:"",op:null,ip:null});persistPlan();renderByes();return}
