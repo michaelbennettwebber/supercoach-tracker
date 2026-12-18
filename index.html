@@ -337,6 +337,21 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 .fxc{display:inline-block;min-width:34px;text-align:center;font:700 11px/1 "Barlow Condensed",sans-serif;font-style:normal;border-radius:4px;padding:4px 3px;white-space:nowrap}.fxc.fg{background:#2fa65a;color:#fff}.fxc.fy{background:#e3b92f;color:#111}.fxc.fr{background:#c8352a;color:#fff}.fxc.fb{background:#555;color:#fff}.fxc .rn{display:none}.fxmode td.fxd .fxc{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:70px;padding:6px 6px 5px;font-size:15px;border-radius:8px}.fxmode td.fxd .fxc .disc{width:22px;height:22px;border-radius:50%;flex:none;margin:0}.fxmode td.fxd .fxc{min-height:64px;justify-content:center;box-sizing:border-box}.fxmode td.fxd .fxc i{font:600 10px/1 Barlow,sans-serif;font-style:normal;opacity:.85}.fxc.fn{background:transparent;color:#888}.fxmode th.fxh{font-size:13px!important;white-space:nowrap}.fxpg{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:inherit;font:700 18px/1 Barlow,sans-serif;cursor:pointer;margin:0 6px;padding:0 0 2px;vertical-align:middle}.fxpg:disabled{opacity:.3;cursor:default}.fxpg:not(:disabled):hover{background:var(--field);color:var(--fieldink)}@keyframes fxinR{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}@keyframes fxinL{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
 .fxmode td.fxd,.fxmode td.fxe{padding:6px 2px!important;text-align:center}.fxmode th.fxh{padding:6px 2px;text-align:center;font-size:11px}.fxmode .fxe .fxc{min-width:40px}
 @media(max-width:600px){.stack.fxmode tr{display:flex!important;flex-wrap:wrap;gap:3px}.stack.fxmode td:first-child{flex:1 0 100%}.stack.fxmode td::before{display:none!important}.stack.fxmode td.fxd,.stack.fxmode td.fxe{padding:0!important}.stack.fxmode td.fxd{flex:1 1 0}.stack.fxmode td.fxd .fxc{min-width:0;width:100%;padding:5px 2px;font-size:14px}.stack.fxmode td.fxd .fxc .disc{width:18px;height:18px}.stack.fxmode td.fxd .fxc{min-height:84px}.stack.fxmode .fxc .rn{display:block;font-size:9px;opacity:.8;margin-bottom:1px}.stack.fxmode td.fxd:empty{display:none}}
+.dbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dbtns .btn{margin:0}.cmpbtn{border-color:var(--field)!important;color:var(--field)}
+#cmp{display:none}body.cmpon #cmp{display:block;position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);overflow-y:auto;overscroll-behavior:contain}
+.cbox{background:var(--bg);max-width:1100px;margin:32px auto;border-radius:14px;padding:18px 22px 22px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.ctop{display:flex;justify-content:space-between;align-items:center}.ctop h2{margin:0}.cmpx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:inherit;font-size:16px;cursor:pointer}
+.cadd{margin:12px 0 14px;max-width:420px;position:relative}.cadd label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.cadd input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit}
+#cmpres{position:absolute;left:0;right:0;z-index:2;background:var(--soft);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.5);overflow:hidden}#cmpres:empty{display:none}#cmpres p{margin:0;padding:10px 12px}
+#cmpres button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:8px 12px;cursor:pointer;font:inherit}#cmpres button:hover{background:rgba(255,212,0,.12)}#cmpres small{display:block;color:var(--mute);font-size:12px}#cmpres .disc{width:26px;height:26px;flex:none}
+.cfull{margin:10px 0}
+.cg{display:grid;grid-template-columns:190px repeat(var(--n),minmax(0,1fr));column-gap:10px;align-items:center}
+.ch{text-align:center;padding:12px 8px 14px;position:relative;background:var(--soft);border-radius:12px;align-self:stretch}.ch .disc{width:44px;height:44px;display:block;margin:0 auto 6px;border-radius:50%}.chn{background:none;border:0;color:inherit;font:700 18px/1.2 Barlow,sans-serif;cursor:pointer;padding:0}.chn:hover{text-decoration:underline}.chp{font:800 22px/1.2 "Barlow Condensed",sans-serif;margin:4px 0}.ch .rb.m{margin:0}
+.cmprm{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font-size:11px}
+.cs{grid-column:1/-1;font:800 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--field);margin:18px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.cl{color:var(--mute);font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}.cv{text-align:center;font:600 17px/1 Barlow,sans-serif;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}.cv.best{color:var(--up);font-weight:800}.cv.best::after{content:" ▲";font-size:10px;vertical-align:2px}
+.cfxs{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.cfx{display:inline-flex;flex-direction:column;align-items:center;gap:2px;width:41px;padding:4px 0 3px;border-radius:7px;font:700 12px/1 "Barlow Condensed",sans-serif}.cfx b{font:600 9px/1 Barlow,sans-serif;opacity:.85}.cfx i{font:600 9px/1 Barlow,sans-serif;font-style:normal;opacity:.85}.cfx .disc{width:16px;height:16px;border-radius:50%;margin:0}.cfx.fg{background:#2fa65a;color:#fff}.cfx.fy{background:#e3b92f;color:#111}.cfx.fr{background:#c8352a;color:#fff}.cfx.fb{background:#555;color:#fff}.cfx.fn{background:transparent;color:#888}
+@media(max-width:700px){.cbox{margin:0;border-radius:0;min-height:100%;padding:14px 12px}.cg{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:6px}.cg .cl{grid-column:1/-1;padding:10px 0 2px;border:0;font-size:12px}.cg .ce{display:none}.ch .disc{width:34px;height:34px}.chn{font-size:15px}.chp{font-size:18px}.cv{font-size:16px}.cfx{width:calc(33% - 3px)}}
 #sheetBg,#sheetX{display:none}
 #v-players .grid{grid-template-columns:minmax(0,1fr)}#detail{display:none}
 body.sheet #detail{display:block;position:fixed;top:0;right:0;bottom:0;left:auto;width:min(480px,94vw);height:auto;max-height:none;overflow-y:auto;z-index:60;margin:0;border-radius:0;background:var(--bg);padding-top:52px;overscroll-behavior:contain;box-shadow:-8px 0 28px rgba(0,0,0,.5)}
@@ -749,7 +764,7 @@ function renderDetail(){
   el.innerHTML='<div class="dhead"><div><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.team)+" · "+p.pos.map(x=>POS[x]).join(" / ")+" · "+p.games+' games</div></div><button class="star" id="dstar" aria-pressed="'+watch.has(p.id)+'" aria-label="Watch '+esc(p.name)+'">★</button></div>'+
   '<div style="margin-top:10px"><span class="price">'+money(p.price)+'</span> <span class="'+(chg>0?"up":chg<0?"down":"sub")+'">'+signed(chg)+' this season</span></div>'+
   '<div class="kv"><div><b>'+f1(p.avg)+'</b><span>Season avg</span></div><div><b>'+f1(p.l3)+'</b><span>Last 3</span></div><div><b>'+f1(p.l5)+'</b><span>Last 5</span></div><div><b>'+(p.be??"–")+'</b><span>Breakeven</span></div></div>'+
-  '<button class="btn addbtn" id="addMine">'+(inTeam(p.id)?'In my team · remove':'Add to my team')+'</button><p class="sub" id="addMsg"></p>'+'<svg id="chart" role="img" aria-label="Round by round scores for '+esc(p.name)+'"></svg>'+extraBlock(p)+roleBlock(p)+
+  '<div class="dbtns"><button class="btn addbtn" id="addMine">'+(inTeam(p.id)?'In my team · remove':'Add to my team')+'</button><button class="btn cmpbtn" data-cmpgo="'+esc(p.id)+'">Compare</button></div><p class="sub" id="addMsg"></p>'+'<svg id="chart" role="img" aria-label="Round by round scores for '+esc(p.name)+'"></svg>'+extraBlock(p)+roleBlock(p)+
   '<div class="whatif">'+(p.games>=2?
     '<label for="wi">Try a next-game score: <span id="wv">'+def+'</span></label><input type="range" id="wi" min="0" max="200" value="'+Math.min(200,Math.max(0,def))+'">'+
     '<div class="wres"><span class="big" id="wp"></span><span id="wc"></span></div>'+
@@ -758,6 +773,51 @@ function renderDetail(){
   if(p.games>=2)whatif();
   drawChart();
 }
+/* ---- Compare up to 3 players ---- */
+let CMP=(store.get("sc.cmp",[])||[]).filter(Boolean).slice(0,3),cmpQ="";
+function cmpOpen(id){if(id){CMP=CMP.filter(x=>x!==id);CMP.unshift(id);CMP=CMP.slice(0,3)}store.set("sc.cmp",CMP);let el=$("#cmp");if(!el){el=document.createElement("div");el.id="cmp";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Compare players");document.body.appendChild(el);
+  el.addEventListener("click",e=>{if(e.target===el){cmpClose();return}const b=e.target.closest("[data-cmprm],[data-cmpadd],[data-cmpx],[data-cmpopen]");if(!b)return;const d=b.dataset;
+    if(d.cmpx!=null){cmpClose();return}if(d.cmprm){CMP=CMP.filter(x=>x!==d.cmprm);store.set("sc.cmp",CMP);renderCmp();return}
+    if(d.cmpadd){if(CMP.length<3&&!CMP.includes(d.cmpadd))CMP.push(d.cmpadd);cmpQ="";store.set("sc.cmp",CMP);renderCmp();return}
+    if(d.cmpopen){cmpClose();pick(d.cmpopen)}});
+  el.addEventListener("input",e=>{if(e.target.id==="cmpq"){cmpQ=e.target.value;cmpRes()}})}
+  closeSheet();document.body.classList.add("cmpon");renderCmp();setTimeout(()=>{const q=$("#cmpq");if(q&&CMP.length<2)q.focus()},50)}
+function cmpClose(){document.body.classList.remove("cmpon")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("cmpon"))cmpClose()},true);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cmpgo]");if(b)cmpOpen(b.dataset.cmpgo)});
+function cmpRes(){const box=$("#cmpres");if(!box)return;const q=cmpQ.trim().toLowerCase();if(q.length<2){box.innerHTML='';return}
+  const l=P.filter(p=>!CMP.includes(p.id)&&(p.name.toLowerCase().includes(q)||p.team.toLowerCase().startsWith(q))).sort((a,b)=>(b.avg??0)-(a.avg??0)).slice(0,8);
+  box.innerHTML=l.length?l.map(p=>'<button data-cmpadd="'+esc(p.id)+'">'+clubDisc(p.team)+'<span><b>'+esc(p.name)+'</b><small>'+p.pos.map(x=>POS[x]).join("/")+' · '+esc(p.team)+' · '+money(p.price)+'</small></span></button>').join(""):'<p class="sub">No players match.</p>'}
+function cmpFix(p){const r0=lastRound()+1;let h="";for(let r=r0;r<r0+6&&r<=24;r++){const x=oppInfo(p,r);if(!x.tag){h+='<span class="cfx fn"><b>R'+r+'</b>–</span>';continue}if(x.tag==="BYE"){h+='<span class="cfx fb"><b>R'+r+'</b>BYE</span>';continue}const home=x.tag[0]==="H";h+='<span class="cfx '+fxLvl(x.d)+'" title="'+(home?"Home v ":"Away v ")+esc(x.o)+(x.title?" · "+esc(x.title):"")+'"><b>R'+r+'</b>'+clubDisc(x.o)+CLUB[x.o][0]+'<i>'+(home?"H":"A")+'</i></span>'}return h}
+function fxEase6(p){const r0=lastRound()+1,a=[];for(let r=r0;r<r0+6&&r<=24;r++){const x=oppInfo(p,r);if(x.tag&&x.tag!=="BYE"&&x.d!=null)a.push(x.d)}return a.length?a.reduce((s,v)=>s+v,0)/a.length:null}
+function renderCmp(){const el=$("#cmp");if(!el)return;const L=CMP.map(byId).filter(Boolean);CMP=L.map(p=>p.id);const n=Math.max(L.length,1);
+  const ps=L.map(p=>({p,x:pstat(p),c:consOf(p),r:roleNow(p),g:p.gt}));
+  const rowsDef=[
+   ["Price",[
+    ["Price",o=>o.p.price,money,0],
+    ["Change this season",o=>o.p.price-o.p.start,signed,0],
+    ["Projected change next round",o=>proj(o.p),v=>signed(v),1,"At their expected score. Starts after 2 games."],
+    ["Breakeven",o=>o.p.be,v=>v,-1],
+    ["Price per point",o=>o.x.ppt,v=>"$"+v.toLocaleString("en-AU"),-1]]],
+   ["Scoring",[
+    ["Average",o=>o.p.avg,f1,1],["Last 3",o=>o.x.l3,f1,1],["Last 5",o=>o.x.l5,f1,1],["Last round",o=>o.x.last,v=>v,1],["Games",o=>o.x.g,v=>v,1],["Total points",o=>o.x.tot,v=>v.toLocaleString("en-AU"),1]]],
+   ["Consistency",[
+    ["Games 100+",o=>o.c?o.c.p100:null,v=>v+"%",1],["Highest",o=>o.c?o.c.hi:null,v=>v,1],["Lowest",o=>o.c?o.c.lo:null,v=>v,1],["Swing (std dev)",o=>o.c?Math.round(o.c.sd):null,v=>v,-1]]],
+   ["Role",[
+    ["Centre bounce %",o=>o.r&&o.r.cba!=null?Math.round(o.r.cba):null,v=>v+"%",1],["CBA last 3",o=>o.r&&o.r.cbaL3!=null?Math.round(o.r.cbaL3):null,v=>v+"%",1],["Kick-ins a game",o=>o.r&&o.r.kiTot?+o.r.ki.toFixed(1):null,v=>v.toFixed(1),1]]],
+   ["Game time",[
+    ["Time on ground",o=>o.g?o.g.tog:null,v=>v+"%",1],["Points per minute",o=>o.g?o.g.ppm:null,v=>v.toFixed(2),1]]],
+   ["Fixture",[
+    ["Next 6 ease",o=>fxEase6(o.p),v=>(v>0?"+":"")+v.toFixed(1),1,"Average matchup over the next 6 rounds. Above 0 = easier than usual for their position."]]]];
+  let body="";
+  for(const[sec,rs]of rowsDef){let sh="";for(const[lab,fn,fmt,dir,tip]of rs){const v=ps.map(fn);if(v.every(x=>x==null))continue;const nums=v.filter(x=>x!=null);const best=dir&&L.length>1&&nums.length>1?(dir>0?Math.max(...nums):Math.min(...nums)):null;const tie=best!=null&&nums.filter(x=>x===best).length>1;
+      sh+='<div class="cl"'+(tip?' title="'+esc(tip)+'"':'')+'>'+lab+(tip?' <span class="sub">ⓘ</span>':'')+'</div>'+v.map(x=>'<div class="cv'+(x!=null&&x===best&&!tie?" best":"")+'">'+(x==null?'<span class="sub">–</span>':fmt(x))+'</div>').join("")}
+    if(sec==="Fixture")sh+='<div class="cl">Next 6 rounds</div>'+L.map(p=>'<div class="cv cfxs">'+cmpFix(p)+'</div>').join("");
+    if(sh)body+='<div class="cs">'+sec+'</div>'+sh}
+  const head=L.map(p=>{const c=T.cap===p.id?"C":T.vc===p.id?"V":"";return '<div class="ch"><button class="cmprm" data-cmprm="'+esc(p.id)+'" aria-label="Remove '+esc(p.name)+'">✕</button>'+clubDisc(p.team)+'<button class="chn" data-cmpopen="'+esc(p.id)+'">'+esc(p.name)+'</button><div class="sub">'+p.pos.map(x=>POS[x]).join("/")+' · '+esc(p.team)+'</div><div class="chp">'+money(p.price)+'</div>'+(inTeam(p.id)?'<span class="rb m">MY TEAM</span>':'')+injTag(p)+'</div>'}).join("");
+  const add=L.length<3?'<div class="cadd"><label for="cmpq">'+(L.length?'Add a player to compare ('+L.length+'/3)':'Pick players to compare')+'</label><input id="cmpq" type="search" autocomplete="off" placeholder="Type a name or club" value="'+esc(cmpQ)+'"><div id="cmpres"></div></div>':'<p class="sub cfull">Comparing the maximum of 3. Remove one to add another.</p>';
+  el.innerHTML='<div class="cbox"><div class="ctop"><h2>Compare players</h2><button class="cmpx" data-cmpx aria-label="Close compare">✕</button></div>'+add+(L.length?'<div class="cg" style="--n:'+n+'"><div class="cl ce"></div>'+head+body+'</div><p class="sub">Green marks the best of each row.</p>':'')+'</div>';
+  cmpRes()}
 function whatif(){
   const i=$("#wi");if(!i||!sel)return;const x=+i.value,np=nextPrice(sel,x),d=np-sel.price;
   $("#wv").textContent=x;$("#wp").textContent=money(np);
