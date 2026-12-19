@@ -1602,7 +1602,7 @@ function show(){const box=$("#siRes");if(!SL){box.innerHTML="";$("#siGo").disabl
   let n=0,tot=0;const used=new Set();
   const html=LINES.map(([l,t])=>{const f=T.rules[l][0];return '<div class="sil"><h4>'+esc(t)+'</h4>'+SL[l].map((x,i)=>{tot++;const p=x&&x.id&&byId(x.id);if(p){n++;used.add(p.id)}
     return '<label class="sis'+(p?"":" bad")+'"><span class="sib">'+(l!=="FLEX"&&i>=f?"Bench":"")+'</span><input list="siList" data-sl="'+l+'" data-si="'+i+'" value="'+(p?esc(p.name+" ("+CLUB[p.team][0]+")"):"")+'" placeholder="'+(x?esc("Not matched: "+x.label):"Empty: type a name")+'"></label>'}).join("")+(SL[l].extra?'<p class="bad">More players than spots here; extras left off.</p>':'')+'</div>'}).join("");
-  box.innerHTML='<p class="'+(n===tot?"ok":"bad")+'">Matched '+n+' of '+tot+' spots.'+(n<tot?' Fix any red ones by typing a name, or add another screenshot.':'')+'</p><div class="silines">'+html+'</div><p>This replaces your current team on My team (beta: saved separately from your live team). Set your captain after importing.</p>';
+  box.innerHTML='<p class="'+(n===tot?"ok":"bad")+'">Matched '+n+' of '+tot+' spots.'+(n<tot?' Fix any red ones by typing a name, or add another screenshot.':'')+'</p><div class="silines">'+html+'</div><p>This replaces your current team on My team'+(SFX==="27beta"?" (beta: saved separately from your live team)":"")+'. Your trade and bye plans stay as they are. Set your captain after importing.</p>';
   $("#siGo").disabled=!n}
 function nameToId(v){const m=v.match(/^(.*) \(([A-Z]{3})\)$/);if(!m)return null;const p=P.find(p=>p.name===m[1]&&CLUB[p.team][0]===m[2]);return p?p.id:null}
 async function run(files){const st=$("#siStat"),btn=$("#siPick");btn.disabled=true;SHOT=SHOT||[];
@@ -1612,6 +1612,7 @@ async function run(files){const st=$("#siStat"),btn=$("#siPick");btn.disabled=tr
 function open_(){$("#siModal").hidden=false}
 function close_(){$("#siModal").hidden=true;SHOT=null;SL=null;$("#siStat").textContent="";show()}
 function init(){
+  if(/claude/.test(location.hostname)){const b=$("#siBtn");if(b)b.hidden=true;return}
   const dl=document.createElement("datalist");dl.id="siList";document.body.appendChild(dl);
   const fill=()=>{if(dl.childElementCount||!P.length)return;dl.innerHTML=P.map(p=>'<option value="'+esc(p.name+" ("+CLUB[p.team][0]+")")+'">').join("")};
   document.addEventListener("click",e=>{if(e.target.closest("#siBtn")){fill();open_()}if(e.target.closest("[data-siclose]")||e.target.id==="siModal")close_()});
