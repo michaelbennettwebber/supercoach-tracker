@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>webdogsplanner · SuperCoach Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -131,6 +131,7 @@ nav.tabs{background:var(--field);padding:0 max(4vw,16px)}
 nav.tabs .wrap{display:flex;gap:4px}
 nav.tabs a{color:var(--fieldink);text-decoration:none;font:400 19px/1 "Bebas Neue",sans-serif;padding:14px 18px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8}
 nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+nav.tabs .ti,nav.tabs .ts{display:none}
 [hidden]{display:none!important}
 .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
 @media(max-width:860px){.lines{grid-template-columns:minmax(0,1fr)}}
@@ -326,10 +327,12 @@ h1{font-size:32px}
 .status{font-size:13px;margin-top:6px}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .figs b{font-size:22px}.figs span{font-size:11px;line-height:1.25}
-nav.tabs{position:sticky;top:0;z-index:20;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-nav.tabs .wrap{overflow-x:auto;scrollbar-width:none;padding:6px 10px 0;gap:2px;-webkit-overflow-scrolling:touch}
-nav.tabs .wrap::-webkit-scrollbar{display:none}
-nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
+nav.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;padding:0;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+nav.tabs .wrap{display:flex;gap:2px;padding:5px;max-width:none;margin:0}
+nav.tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;border-radius:999px;color:#e4e5e8;opacity:1;font:500 11px/1.1 Inter,system-ui,sans-serif;white-space:nowrap}
+nav.tabs a[aria-current=page]{background:var(--field);color:#fff;font-weight:700}
+nav.tabs .ti{display:block;width:24px;height:24px}nav.tabs .tl{display:none}nav.tabs .ts{display:block}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .acct{position:relative;top:auto;right:auto;justify-content:flex-end;gap:8px;padding:8px 12px 0}.acct button{font-size:.75rem;padding:3px 9px}
 #tbl tr,#tltbl tr,#byeScores tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;padding-block:10px}
 #tbl td,#tltbl td,#byeScores td{display:block;padding:0!important;font-size:14px;min-width:0}
@@ -470,7 +473,7 @@ td[data-role]{cursor:help}
 <div class="figs" id="figs"></div>
 </div>
 </header>
-<nav class="tabs" aria-label="Views"><div class="wrap"><a href="#my-team" id="t-team">My team</a><a href="#players" id="t-players">Players</a><a href="#prices" id="t-prices">Price projections</a><a href="#captain" id="t-cap">Captaincy</a><a href="#planner" id="t-plan">Planner</a></div></nav>
+<nav class="tabs" aria-label="Views"><div class="wrap"><a href="#my-team" id="t-team"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 5.5 2.5 10l3 1.2V21h13v-9.8l3-1.2L20 5.5 16 3c-.6 1.6-2.2 2.6-4 2.6S8.6 4.6 8 3z"/></svg><span class="tl">My team</span><span class="ts">My team</span></a><a href="#players" id="t-players"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg><span class="tl">Players</span><span class="ts">Players</span></a><a href="#prices" id="t-prices"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg><span class="tl">Price projections</span><span class="ts">Prices</span></a><a href="#captain" id="t-cap"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2A4 4 0 1 0 15 14.8"/></svg><span class="tl">Captaincy</span><span class="ts">Captain</span></a><a href="#planner" id="t-plan"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h.5M8 17.2h2M12 17.2h2"/></svg><span class="tl">Planner</span><span class="ts">Planner</span></a></div></nav>
 
 <main>
 <div id="v-players">
@@ -1659,6 +1662,8 @@ function a2hsInit(){const m=$("#a2hs");if(!m)return;m.addEventListener("click",a
   else if(e.target.closest("[data-ahlater]")||e.target===m)m.hidden=true;
   else if(e.target.closest("#ahInstall")&&BIP){BIP.prompt();const r=await BIP.userChoice.catch(()=>null);BIP=null;if(r&&r.outcome==="accepted"){T.homeTip=true;persist();m.hidden=true}}})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",a2hsInit);else a2hsInit();
+/* phone bottom tab bar: jump to the top of the new view */
+document.querySelector("nav.tabs").addEventListener("click",e=>{if(!e.target.closest("a")||!matchMedia("(max-width:600px)").matches)return;setTimeout(()=>{const m=document.querySelector("main");const y=m?m.getBoundingClientRect().top+scrollY:0;if(scrollY>y)scrollTo(0,y)},0)});
 window.SHOTIMP={scan,readShot,build,slotsFor,run};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
