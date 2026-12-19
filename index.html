@@ -531,7 +531,7 @@ td[data-role]{cursor:help}
 <h2>My team <span class="tinfo" data-tipfor="teamNote" tabindex="0">i</span></h2>
 <p class="sub tipsrc" id="teamNote">Pick your squad line by line. Figures use the expected-score setting from the Players page.</p>
 <div class="tfigs" id="tfigs"></div>
-<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn" id="siBtn" type="button">Import screenshot</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
+<div class="tmbar"><div class="tmetric" role="group" aria-label="Show on players" id="tmetric" hidden></div><span class="tacts2"><button class="btn tsave" id="tsort" title="Save your team and order each line on field and on the bench from highest to lowest price">Save Team</button><button class="btn pri" id="siBtn" type="button" style="font-weight:700">Import Team</button><button class="btn tclear" id="tclear" title="Remove every player from your team">Clear team</button></span></div>
 <div class="tview" role="group" aria-label="Team view"><span class="seg"><button class="chip" data-tview="oval">Field</button><button class="chip" data-tview="list">List</button></span><span class="chips tpos" id="tlpos" role="group" aria-label="Position"></span><span class="tvr" id="tvr"><span class="fxkey"><i class="kd fg"></i>Easy<i class="kd fy"></i>Neutral<i class="kd fr"></i>Hard</span><span class="seg" role="group" aria-label="Table view"><button class="chip" data-fxv="0">Stats</button><button class="chip" data-fxv="1">Fixtures</button></span><span class="tinfo" id="tlnote" tabindex="0" role="note">i</span></span></div>
 <div class="pitch" id="ground"></div>
 <div id="tlist" hidden><div class="tlsm"><label for="tlsortSel">Sort by</label><select id="tlsortSel"></select><button class="chip" id="tlsortDir" type="button" aria-label="Flip sort order"></button></div><div class="scroll"><table class="stack" id="tltbl"><thead><tr><th>Player</th><th>Last rd</th><th>Played</th><th>Total</th><th>Avg</th><th>3 Rd avg</th><th>5 Rd avg</th><th>$ per point</th><th>CBA %</th><th>Kick-ins</th></tr></thead><tbody></tbody></table></div></div>
@@ -1656,11 +1656,11 @@ window.__gateReady(runApp);
 <div id="siWelcome" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="swH"><h2 id="swH">Welcome! Let's get your team in</h2>
 <p>The quickest way is a screenshot of your SuperCoach team. It takes about a minute.</p>
 <ol class="swsteps"><li><b>Take a screenshot</b> of your team in the SuperCoach app or website (field view). If some players are cut off, scroll and take another.</li>
-<li><b>Tap Import screenshot</b> below and choose your screenshots, or copy one and paste it in.</li>
+<li><b>Tap Import Team</b> below and choose your screenshots, or copy one and paste it in.</li>
 <li><b>Check the list.</b> Fix anything shown in red by typing the player's name, then press <b>Replace my team</b>.</li></ol>
-<p>After that, set your captain and plan trades and byes. You can import again any time from the <b>Import screenshot</b> button on My team.</p>
-<div class="siact"><button class="btn" type="button" data-swclose>I'll pick players myself</button><button class="btn pri" type="button" id="swGo">Import screenshot</button></div></div></div>
-<div id="siModal" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="siH"><button class="six" type="button" data-siclose aria-label="Close">×</button><h2 id="siH">Import from screenshot</h2>
+<p>After that, set your captain and plan trades and byes. You can import again any time from the <b>Import Team</b> button on My team.</p>
+<div class="siact"><button class="btn" type="button" data-swclose>I'll pick players myself</button><button class="btn pri" type="button" id="swGo">Import Team</button></div></div></div>
+<div id="siModal" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="siH"><button class="six" type="button" data-siclose aria-label="Close">×</button><h2 id="siH">Import your team</h2>
 <p>Take a screenshot of your team on SuperCoach (app or website, field view). If players are cut off, scroll and take another, then add them all. Reading happens on your device; nothing is uploaded.</p>
 <div class="siact" style="justify-content:flex-start"><button class="btn pri" type="button" id="siPick">Choose screenshots</button><div id="siPaste" class="sipaste" contenteditable="true" role="textbox" aria-label="Paste a screenshot here" data-ph="or click here and paste a screenshot (Cmd/Ctrl+V)"></div><input type="file" id="siFile" accept="image/*" multiple hidden></div>
 <div id="siStat" aria-live="polite"></div><div id="siRes"></div>
