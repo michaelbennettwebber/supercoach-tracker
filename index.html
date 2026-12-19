@@ -1463,6 +1463,7 @@ async function connectDb(){
     else if(!snap.metadata||snap.metadata.fromCache===false){dbReady=true;if(allIds().length)persist()}
     try{const ps=await db.doc(ROOT+"plan"+SFX).get();if(ps.exists){PLAN=Object.assign({trades:{},scores:{},cash:null,moves:{}},JSON.parse(JSON.stringify(ps.data())));store.set("sc.plan"+SFX,PLAN)}else if(Object.keys(PLAN.trades).length||Object.keys(PLAN.scores).length||Object.keys(PLAN.moves||{}).length){dbReady=true;persistPlan()}}catch(e){}
     dbReady=true;norm();renderTeam();renderPrices();renderByes();renderTable();if(sel)renderDetail();
+    if(window.SB&&db===window.SB&&window.SIWELCOME)window.SIWELCOME();
   }catch(e){db=null}
 }
 
@@ -1616,6 +1617,7 @@ function init(){
   const dl=document.createElement("datalist");dl.id="siList";document.body.appendChild(dl);
   const fill=()=>{if(dl.childElementCount||!P.length)return;dl.innerHTML=P.map(p=>'<option value="'+esc(p.name+" ("+CLUB[p.team][0]+")")+'">').join("")};
   document.addEventListener("click",e=>{if(e.target.closest("#siBtn")){fill();open_()}if(e.target.closest("[data-siclose]")||e.target.id==="siModal")close_()});
+  $("#siWelcome").addEventListener("click",e=>{if(e.target.closest("[data-swclose]"))welcomeDone();if(e.target.closest("#swGo")){welcomeDone();fill();open_()}});
   $("#siPick").addEventListener("click",()=>$("#siFile").click());
   const pasted=e=>{if($("#siModal").hidden)return;const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);
     e.preventDefault();const pb=$("#siPaste");pb.textContent="";if(fs.length)run(fs);else $("#siStat").textContent="No picture on the clipboard. Copy a screenshot first, then paste."};
@@ -1624,8 +1626,11 @@ function init(){
   $("#siFile").addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";if(f.length)run(f)});
   $("#siRes").addEventListener("change",e=>{const i=e.target.closest("input[data-sl]");if(!i)return;const id=nameToId(i.value.trim());const l=i.dataset.sl,k=+i.dataset.si;
     if(id){SL[l][k]=Object.assign({},SL[l][k]||{},{id})}else if(!i.value.trim())SL[l][k]=null;else{i.closest(".sis").classList.add("bad");return}show()});
-  $("#siGo").addEventListener("click",()=>{if(!SL)return;LINES.forEach(([l])=>{T.lines[l]=SL[l].map(x=>x&&x.id||null)});const ids=new Set(allIds());if(!ids.has(T.cap))T.cap=null;if(!ids.has(T.vc))T.vc=null;T.emergencies=[];T.source="screenshot";T.synced=new Date().toISOString().slice(0,10);close_();changed();location.hash="#my-team"});
+  $("#siGo").addEventListener("click",()=>{if(!SL)return;LINES.forEach(([l])=>{T.lines[l]=SL[l].map(x=>x&&x.id||null)});const ids=new Set(allIds());if(!ids.has(T.cap))T.cap=null;if(!ids.has(T.vc))T.vc=null;T.emergencies=[];T.source="screenshot";T.onboarded=true;T.synced=new Date().toISOString().slice(0,10);close_();changed();location.hash="#my-team"});
 }
+/* first sign-in welcome: empty team and not seen yet (flag saved with the team, so it follows the account) */
+function welcomeDone(){if(!T.onboarded){T.onboarded=true;persist()}$("#siWelcome").hidden=true}
+window.SIWELCOME=function(){if(T.onboarded||allIds().length)return;const show=()=>{const pw=$("#pw");if(pw&&!pw.hidden){setTimeout(show,800);return}$("#siWelcome").hidden=false;location.hash="#my-team"};show()};
 window.SHOTIMP={scan,readShot,build,slotsFor,run};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
@@ -1636,7 +1641,7 @@ window.__gateReady(runApp);
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;{const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.querySelector('.tipw')?h.querySelector('.tipw').firstChild.textContent:h.textContent):''}}}).observe(document,{childList:true,subtree:true})</script>
 <style>
 .betaflag{position:fixed;left:10px;bottom:10px;z-index:80;background:#7c3aed;color:#fff;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
-#siModal{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:16px}#siModal[hidden]{display:none}
+#siWelcome,#siModal{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:16px}#siModal[hidden],#siWelcome[hidden]{display:none}.swsteps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:.92rem;line-height:1.45;color:var(--ink)}.swsteps b{color:var(--ink)}
 .sibox{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:grid;gap:10px}
 .sibox h2{margin:0;font-size:1.5rem}.sibox p{margin:0;font-size:.9rem;line-height:1.45;color:var(--mute)}.sibox p b{color:var(--ink)}
 .six{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;line-height:1}
@@ -1648,6 +1653,13 @@ window.__gateReady(runApp);
 .sipaste{flex:1;min-width:220px;min-height:40px;border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;font-size:.85rem;color:var(--ink);outline:none;cursor:text;box-sizing:border-box}.sipaste:empty::before{content:attr(data-ph);color:var(--mute)}.sipaste:focus{border-color:var(--field)}
 .siact{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}.btn.pri{background:var(--field);color:var(--fieldink);border-color:var(--field)}.btn.pri:disabled{opacity:.45}
 </style>
+<div id="siWelcome" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="swH"><h2 id="swH">Welcome! Let's get your team in</h2>
+<p>The quickest way is a screenshot of your SuperCoach team. It takes about a minute.</p>
+<ol class="swsteps"><li><b>Take a screenshot</b> of your team in the SuperCoach app or website (field view). If some players are cut off, scroll and take another.</li>
+<li><b>Tap Import screenshot</b> below and choose your screenshots, or copy one and paste it in.</li>
+<li><b>Check the list.</b> Fix anything shown in red by typing the player's name, then press <b>Replace my team</b>.</li></ol>
+<p>After that, set your captain and plan trades and byes. You can import again any time from the <b>Import screenshot</b> button on My team.</p>
+<div class="siact"><button class="btn" type="button" data-swclose>I'll pick players myself</button><button class="btn pri" type="button" id="swGo">Import screenshot</button></div></div></div>
 <div id="siModal" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="siH"><button class="six" type="button" data-siclose aria-label="Close">×</button><h2 id="siH">Import from screenshot</h2>
 <p>Take a screenshot of your team on SuperCoach (app or website, field view). If players are cut off, scroll and take another, then add them all. Reading happens on your device; nothing is uploaded.</p>
 <div class="siact" style="justify-content:flex-start"><button class="btn pri" type="button" id="siPick">Choose screenshots</button><div id="siPaste" class="sipaste" contenteditable="true" role="textbox" aria-label="Paste a screenshot here" data-ph="or click here and paste a screenshot (Cmd/Ctrl+V)"></div><input type="file" id="siFile" accept="image/*" multiple hidden></div>
