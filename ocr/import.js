@@ -115,6 +115,10 @@ function init(){
   const fill=()=>{if(dl.childElementCount||!P.length)return;dl.innerHTML=P.map(p=>'<option value="'+esc(p.name+" ("+CLUB[p.team][0]+")")+'">').join("")};
   document.addEventListener("click",e=>{if(e.target.closest("#siBtn")){fill();open_()}if(e.target.closest("[data-siclose]")||e.target.id==="siModal")close_()});
   $("#siPick").addEventListener("click",()=>$("#siFile").click());
+  const pasted=e=>{if($("#siModal").hidden)return;const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);
+    e.preventDefault();const pb=$("#siPaste");pb.textContent="";if(fs.length)run(fs);else $("#siStat").textContent="No picture on the clipboard. Copy a screenshot first, then paste."};
+  document.addEventListener("paste",pasted);
+  $("#siPaste").addEventListener("input",e=>{e.target.textContent=""});
   $("#siFile").addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";if(f.length)run(f)});
   $("#siRes").addEventListener("change",e=>{const i=e.target.closest("input[data-sl]");if(!i)return;const id=nameToId(i.value.trim());const l=i.dataset.sl,k=+i.dataset.si;
     if(id){SL[l][k]=Object.assign({},SL[l][k]||{},{id})}else if(!i.value.trim())SL[l][k]=null;else{i.closest(".sis").classList.add("bad");return}show()});

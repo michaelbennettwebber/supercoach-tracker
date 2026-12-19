@@ -1616,6 +1616,10 @@ function init(){
   const fill=()=>{if(dl.childElementCount||!P.length)return;dl.innerHTML=P.map(p=>'<option value="'+esc(p.name+" ("+CLUB[p.team][0]+")")+'">').join("")};
   document.addEventListener("click",e=>{if(e.target.closest("#siBtn")){fill();open_()}if(e.target.closest("[data-siclose]")||e.target.id==="siModal")close_()});
   $("#siPick").addEventListener("click",()=>$("#siFile").click());
+  const pasted=e=>{if($("#siModal").hidden)return;const fs=[...(e.clipboardData&&e.clipboardData.items||[])].filter(i=>i.type.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);
+    e.preventDefault();const pb=$("#siPaste");pb.textContent="";if(fs.length)run(fs);else $("#siStat").textContent="No picture on the clipboard. Copy a screenshot first, then paste."};
+  document.addEventListener("paste",pasted);
+  $("#siPaste").addEventListener("input",e=>{e.target.textContent=""});
   $("#siFile").addEventListener("change",e=>{const f=[...e.target.files];e.target.value="";if(f.length)run(f)});
   $("#siRes").addEventListener("change",e=>{const i=e.target.closest("input[data-sl]");if(!i)return;const id=nameToId(i.value.trim());const l=i.dataset.sl,k=+i.dataset.si;
     if(id){SL[l][k]=Object.assign({},SL[l][k]||{},{id})}else if(!i.value.trim())SL[l][k]=null;else{i.closest(".sis").classList.add("bad");return}show()});
@@ -1640,12 +1644,13 @@ window.__gateReady(runApp);
 .sis{display:grid;grid-template-columns:3.6em 1fr;align-items:center;gap:6px;margin:2px 0}.sib{font-size:.7rem;color:var(--mute)}
 .sis input{font:inherit;font-size:.85rem;padding:5px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}.sis.bad input{border-color:#c8352a}.sis.bad input::placeholder{color:#ff8f84}
 .sibox>.siact:last-child{position:sticky;bottom:-18px;background:var(--soft);padding:10px 0 4px;margin-bottom:-4px}
-.siact{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.btn.pri{background:var(--field);color:var(--fieldink);border-color:var(--field)}.btn.pri:disabled{opacity:.45}
+.sipaste{flex:1;min-width:220px;min-height:40px;border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;font-size:.85rem;color:var(--ink);outline:none;cursor:text;box-sizing:border-box}.sipaste:empty::before{content:attr(data-ph);color:var(--mute)}.sipaste:focus{border-color:var(--field)}
+.siact{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}.btn.pri{background:var(--field);color:var(--fieldink);border-color:var(--field)}.btn.pri:disabled{opacity:.45}
 </style>
 <div class="betaflag">BETA</div>
 <div id="siModal" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="siH"><button class="six" type="button" data-siclose aria-label="Close">×</button><h2 id="siH">Import from screenshot</h2>
-<p>Take a screenshot of your team on SuperCoach (app or website, field view). If players are cut off, scroll and take another, then pick them all here at once. Reading happens on your device; nothing is uploaded.</p>
-<div class="siact" style="justify-content:flex-start"><button class="btn pri" type="button" id="siPick">Choose screenshots</button><input type="file" id="siFile" accept="image/*" multiple hidden></div>
+<p>Take a screenshot of your team on SuperCoach (app or website, field view). If players are cut off, scroll and take another, then add them all. Reading happens on your device; nothing is uploaded.</p>
+<div class="siact" style="justify-content:flex-start"><button class="btn pri" type="button" id="siPick">Choose screenshots</button><div id="siPaste" class="sipaste" contenteditable="true" role="textbox" aria-label="Paste a screenshot here" data-ph="or click here and paste a screenshot (Cmd/Ctrl+V)"></div><input type="file" id="siFile" accept="image/*" multiple hidden></div>
 <div id="siStat" aria-live="polite"></div><div id="siRes"></div>
 <div class="siact"><button class="btn" type="button" data-siclose>Cancel</button><button class="btn pri" type="button" id="siGo" disabled>Replace my team</button></div></div></div>
 </body>
