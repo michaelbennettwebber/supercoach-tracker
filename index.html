@@ -1477,7 +1477,7 @@ async function connectDb(){
     else if(!snap.metadata||snap.metadata.fromCache===false){dbReady=true;if(allIds().length)persist()}
     try{const ps=await db.doc(ROOT+"plan"+SFX).get();if(ps.exists){PLAN=Object.assign({trades:{},scores:{},cash:null,moves:{}},JSON.parse(JSON.stringify(ps.data())));store.set("sc.plan"+SFX,PLAN)}else if(Object.keys(PLAN.trades).length||Object.keys(PLAN.scores).length||Object.keys(PLAN.moves||{}).length){dbReady=true;persistPlan()}}catch(e){}
     dbReady=true;norm();renderTeam();renderPrices();renderByes();renderTable();if(sel)renderDetail();
-    if(window.SB&&db===window.SB&&window.SIWELCOME)window.SIWELCOME();
+    if(window.SB&&db===window.SB&&window.SIWELCOME)window.SIWELCOME();if(window.SB&&db===window.SB&&window.A2HS)window.A2HS();
   }catch(e){db=null}
 }
 
@@ -1645,6 +1645,20 @@ function init(){
 /* first sign-in welcome: empty team and not seen yet (flag saved with the team, so it follows the account) */
 function welcomeDone(){if(!T.onboarded){T.onboarded=true;persist()}$("#siWelcome").hidden=true}
 window.SIWELCOME=function(){if(T.onboarded||allIds().length)return;const show=()=>{const pw=$("#pw");if(pw&&!pw.hidden){setTimeout(show,800);return}$("#siWelcome").hidden=false;location.hash="#my-team"};show()};
+/* one-time "add to home screen" tip on phones (flag saved with the team, so it follows the account) */
+let BIP=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;const b=$("#ahInstall");if(b)b.hidden=false});
+window.A2HS=function(){const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  if(standalone){if(!T.homeTip){T.homeTip=true;persist()}return}
+  if(T.homeTip||!(ios||and))return;
+  $("#ahIos").hidden=!ios;$("#ahAnd").hidden=ios;$("#ahInstall").hidden=!BIP;
+  const show=()=>{const busy=["#pw","#siWelcome","#siModal"].some(q=>{const x=$(q);return x&&!x.hidden});if(busy){setTimeout(show,1000);return}$("#a2hs").hidden=false};
+  setTimeout(show,1200)};
+function a2hsInit(){const m=$("#a2hs");if(!m)return;m.addEventListener("click",async e=>{
+  if(e.target.closest("[data-ahdone]")){T.homeTip=true;persist();m.hidden=true}
+  else if(e.target.closest("[data-ahlater]")||e.target===m)m.hidden=true;
+  else if(e.target.closest("#ahInstall")&&BIP){BIP.prompt();const r=await BIP.userChoice.catch(()=>null);BIP=null;if(r&&r.outcome==="accepted"){T.homeTip=true;persist();m.hidden=true}}})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",a2hsInit);else a2hsInit();
 window.SHOTIMP={scan,readShot,build,slotsFor,run};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
@@ -1655,7 +1669,7 @@ window.__gateReady(runApp);
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;{const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?(h.querySelector('.tipw')?h.querySelector('.tipw').firstChild.textContent:h.textContent):''}}}).observe(document,{childList:true,subtree:true})</script>
 <style>
 .betaflag{position:fixed;left:10px;bottom:10px;z-index:80;background:#7c3aed;color:#fff;font:700 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;letter-spacing:.06em}
-#siWelcome,#siModal{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:16px}#siModal[hidden],#siWelcome[hidden]{display:none}.swsteps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:.92rem;line-height:1.45;color:var(--ink)}.swsteps b{color:var(--ink)}
+#a2hs,#siWelcome,#siModal{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.72);display:flex;align-items:center;justify-content:center;padding:16px}#siModal[hidden],#siWelcome[hidden],#a2hs[hidden]{display:none}.ahicon{display:flex;gap:12px;align-items:center}.ahicon img{width:56px;height:56px;border-radius:13px}.shareic{display:inline-block;width:16px;height:18px;vertical-align:-3px;margin:0 2px}.swsteps{margin:0;padding-left:1.3em;display:grid;gap:8px;font-size:.92rem;line-height:1.45;color:var(--ink)}.swsteps b{color:var(--ink)}
 .sibox{position:relative;width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:grid;gap:10px}
 .sibox h2{margin:0;font-size:1.5rem}.sibox p{margin:0;font-size:.9rem;line-height:1.45;color:var(--mute)}.sibox p b{color:var(--ink)}
 .six{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:26px;cursor:pointer;line-height:1}
@@ -1667,6 +1681,16 @@ window.__gateReady(runApp);
 .sipaste{flex:1;min-width:220px;min-height:40px;border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;font-size:.85rem;color:var(--ink);outline:none;cursor:text;box-sizing:border-box}.sipaste:empty::before{content:attr(data-ph);color:var(--mute)}.sipaste:focus{border-color:var(--field)}
 .siact{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap}.btn.pri{background:var(--field);color:var(--fieldink);border-color:var(--field)}.btn.pri:disabled{opacity:.45}
 </style>
+<div id="a2hs" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="ahH"><button class="six" type="button" data-ahlater aria-label="Close">×</button>
+<div class="ahicon"><img src="apple-touch-icon.png" alt=""><h2 id="ahH" style="margin:0">Add webdogs to your home screen</h2></div>
+<p>Open the planner like an app: one tap from your home screen, full screen, no browser bars.</p>
+<ol class="swsteps" id="ahIos"><li>In <b>Safari</b>, tap the <b>Share</b> button <svg class="shareic" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V1M4.5 4.5 8 1l3.5 3.5M5 7H2.5v9.5h11V7H11"/></svg> (bottom of the screen, or top right on iPad). In Chrome, it's at the top right.</li>
+<li>Scroll down and tap <b>Add to Home Screen</b>. (If you don't see it, tap <b>More</b> first.)</li>
+<li>Tap <b>Add</b>. Open webdogs from your home screen and sign in once.</li></ol>
+<ol class="swsteps" id="ahAnd" hidden><li>In <b>Chrome</b>, tap the <b>⋮</b> menu at the top right.</li>
+<li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+<li>Tap <b>Install</b> or <b>Add</b>. Open webdogs from your home screen.</li></ol>
+<div class="siact"><button class="btn" type="button" data-ahlater>Remind me later</button><button class="btn pri" type="button" id="ahInstall" hidden>Install now</button><button class="btn pri" type="button" data-ahdone>Got it</button></div></div></div>
 <div id="siWelcome" hidden><div class="sibox" role="dialog" aria-modal="true" aria-labelledby="swH"><h2 id="swH">Welcome! Let's get your team in</h2>
 <p>The quickest way is a screenshot of your SuperCoach team. It takes about a minute.</p>
 <ol class="swsteps"><li><b>Take a screenshot</b> of your team in the SuperCoach app or website (field view). If some players are cut off, scroll and take another.</li>
