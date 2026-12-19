@@ -592,7 +592,7 @@ td[data-role]{cursor:help}
 <script>
 (function(){
 const URL_="https://rfmpwppekluowtywuvrd.supabase.co",KEY="sb_publishable_ik_mI1R47WyjiVh7lHICww_0XmH86A-";
-const HOSTED=/github\.io$/.test(location.hostname)||/[?&]auth=1/.test(location.search);
+const HOSTED=/(github\.io|michaelbwebber\.com)$/.test(location.hostname)||/[?&]auth=1/.test(location.search);
 const SB={s:null,busy:null,
   load(){try{this.s=JSON.parse(localStorage.getItem("sc.sb")||"null")}catch(e){this.s=null}},
   keep(j){const md=(j.user&&j.user.user_metadata)||{};this.s={pwSet:!!md.pw_set,at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id};try{localStorage.setItem("sc.sb",JSON.stringify(this.s))}catch(e){}},
