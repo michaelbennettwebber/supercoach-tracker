@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doctor SuperCoach Tracker</title>
+<title>webdogsplanner · SuperCoach Tracker</title>
 <meta name="claude:search" content="An AFL SuperCoach fantasy football tracker covering every player's round-by-round scores, form trends, breakevens and projected price changes. Filter by position or team, search a player, keep a watchlist, try what-if scores to see where a price would move, and build your own squad on a My team page laid out on an oval with club-coloured player discs, bench beside each line, value, cash under the cap, captain and projected price changes, a Bye planner with a sub-tab per bye round: plan trades in and out with prices and cash in the bank carried forward, type projected scores per player for a projected team score, see which clubs sit out with bye players greyed on the oval and a count of scoring players, plus a Price projections page listing the squad with an editable next score per player that recalculates each projected price from the magic number. Laid out like a footy scoreboard with a green oval band, a sortable player table and a score chart for each player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,8 @@
 :root{color-scheme:dark;
 --bg:#323233;--ink:#f2f2ef;--mute:#b4b5b1;
 --line:#4a4b4c;--soft:#3d3e3f;
---field:#ffd400;--fieldink:#111111;
---up:#3ee07f;--down:#ff7a6b;--hi:#f2d43d;--bar:#6b6d6e}
+--field:#2b5ce6;--fieldink:#ffffff;
+--up:#3ee07f;--down:#ff7a6b;--hi:#7da2ff;--bar:#6b6d6e}
 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -57,7 +57,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .nm{font-weight:600}
 .sub{color:var(--mute);font-size:13px}
 .up{color:var(--up)}.down{color:var(--down)}
-.addp{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);cursor:pointer;padding:0;margin-inline-end:2px;display:inline-grid;place-items:center}.addp svg{width:14px;height:14px;display:block}#tbl tr.mine td{background:rgba(255,212,0,.07)}#tbl tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--field)}.rb{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font:800 10px/1 Inter,sans-serif;margin-inline-start:6px;vertical-align:2px;color:#fff}.rb.c{background:#c27a3a}.rb.v{background:#2f5d86}.rb.e{background:#7a4fb3}.rb.m{width:auto;border-radius:8px;padding:0 6px;background:var(--field);color:var(--fieldink);font-size:9px;letter-spacing:.04em}.addp:hover{background:var(--field);color:var(--fieldink)}.addp.in{background:var(--field);color:var(--fieldink)}
+.addp{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--field);background:transparent;color:var(--field);cursor:pointer;padding:0;margin-inline-end:2px;display:inline-grid;place-items:center}.addp svg{width:14px;height:14px;display:block}#tbl tr.mine td{background:rgba(43,92,230,.07)}#tbl tr.mine td:first-child{box-shadow:inset 4px 0 0 var(--field)}.rb{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font:800 10px/1 Inter,sans-serif;margin-inline-start:6px;vertical-align:2px;color:#fff}.rb.c{background:#c27a3a}.rb.v{background:#2f5d86}.rb.e{background:#7a4fb3}.rb.m{width:auto;border-radius:8px;padding:0 6px;background:var(--field);color:var(--fieldink);font-size:9px;letter-spacing:.04em}.addp:hover{background:var(--field);color:var(--fieldink)}.addp.in{background:var(--field);color:var(--fieldink)}
 .addmenu{position:fixed;z-index:70;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.addmenu p{margin:0 0 8px}.addmenu button{display:block;width:100%;text-align:start;min-height:40px;margin-top:4px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}.addmenu button:hover:not([disabled]){border-color:var(--field)}.addmenu button[disabled]{opacity:.45;cursor:not-allowed}
 .star{border:0;background:none;cursor:pointer;font-size:18px;line-height:1;padding:4px 6px;color:var(--mute);min-height:32px}
 .star[aria-pressed=true]{color:#d7a900}
@@ -75,6 +75,7 @@ tbody tr[aria-selected=true]{background:color-mix(in srgb,var(--hi) 28%,transpar
 .rstrip .rl{display:block;color:var(--mute)}.rstrip b{display:block;border-radius:4px;padding:2px 0;font-weight:600;min-height:1.4em}.rstrip i{display:block;font-style:normal;color:var(--mute);min-height:1.3em}
 .tmbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 14px}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px;position:relative;z-index:1}.brand span{font:400 16px/1 "Bebas Neue",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.brand .wdp{font:800 15px/1 Inter,sans-serif!important;text-transform:none!important;letter-spacing:-.01em!important}.wdp{display:inline-block;background:#fff;color:var(--field);font:800 15px/1 Inter,sans-serif;letter-spacing:-.01em;padding:7px 11px;border-radius:8px}
 .drsc{display:inline-grid;place-items:center;background:#111;color:var(--field);font:400 17px/1 "Bebas Neue",sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:8px;text-decoration:none;transform:rotate(-4deg)}
 .drlinks{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line);margin-top:8px}.drlinks b{color:var(--field);font:400 19px/1 "Bebas Neue",sans-serif;text-transform:uppercase;letter-spacing:.06em}.drlinks a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--field);padding-bottom:1px}
 .tview{display:flex;flex-wrap:nowrap;gap:12px;align-items:center;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.tview::-webkit-scrollbar{display:none}
@@ -177,7 +178,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 #ptbl .pl .disc{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font:400 14px/1 "Bebas Neue",sans-serif;border:2px solid}
 #ptbl .grp td{background:var(--soft);font:400 15px/1 "Bebas Neue",sans-serif;letter-spacing:.08em;color:var(--mute);text-align:start;padding:10px 6px}
 #ptbl .tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;background:var(--soft);color:var(--mute);margin-inline-start:6px}
-#ptbl .tag.c{background:#ffd200;color:#0f1a14}
+#ptbl .tag.c{background:#f97316;color:#fff}
 .sc{width:76px;min-height:40px;text-align:right;font:600 16px/1 inherit;font-variant-numeric:tabular-nums;padding:0 8px;border:2px solid var(--field);border-radius:8px;background:var(--bg);color:var(--ink)}
 .sc:placeholder-shown{border-style:dashed;border-color:var(--line)}
 #ptbl td.rc,#ptbl th.rc{text-align:center;min-width:92px}#ptbl .rc .sc{width:64px;min-height:36px;font-size:15px}#ptbl .pp,#ptbl .pb,#ptbl .pbye{display:block}#ptbl .pp{font-weight:600;margin-top:4px}#ptbl .pb{font-size:12px;color:var(--mute)}#ptbl .pbye{font-size:11px;font-weight:700;color:#fff;background:#c8352a;border-radius:4px;display:inline-block;padding:1px 6px}
@@ -249,7 +250,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .tok.pcard .nmt{grid-area:nm;background:none;color:#fff;padding:0;font:600 12px/1.15 Inter,sans-serif;letter-spacing:-.03em}
 .tok.pcard .ls{grid-area:ls;font:400 19px/1 "Bebas Neue",sans-serif;text-align:right}
 .tok.pcard .pr{grid-area:pr;font:600 12px/1 Inter,sans-serif;color:rgba(255,255,255,.85)}
-.tok.pcard .no{grid-area:no;justify-self:center;font:400 13px/1 "Bebas Neue",sans-serif;background:rgba(0,0,0,.55);color:#ffd400;border-radius:4px;padding:3px 5px;white-space:nowrap}.tok.pcard .no.bye{background:#c8352a;color:#fff}
+.tok.pcard .no{grid-area:no;justify-self:center;font:400 13px/1 "Bebas Neue",sans-serif;background:rgba(0,0,0,.55);color:#9db8ff;border-radius:4px;padding:3px 5px;white-space:nowrap}.tok.pcard .no.bye{background:#c8352a;color:#fff}
 .tok.pcard .av{grid-area:av;font:400 15px/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.8);text-align:right}
 .tok.pcard .badge{top:-8px;right:-6px}.tok.pcard .prs{display:none}
 .tok.pcard[aria-pressed=true]{outline:none}.tok.pcard[aria-pressed=true] .disc{outline:none}
@@ -267,15 +268,15 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 .inj{display:inline-block;margin-left:6px;font:400 12px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;padding:3px 5px;border-radius:4px;vertical-align:middle;background:#c8352a;color:#fff}.inj.test{background:#e8a317;color:#111}
 .tok.pcard .inj{position:absolute;top:-7px;left:-5px;margin:0;z-index:2}.tok.pcard.hurt{border-color:#c8352a}
 .no.g1{background:#2e7d4f!important;color:#fff!important}.no.g2{background:#18a558!important;color:#fff!important}.no.r1{background:#8a3a33!important;color:#fff!important}.no.r2{background:#c8352a!important;color:#fff!important}
-#tbl .fx{white-space:nowrap}#tbl .fx .no,.fx3 .no{display:inline-block;font:400 13px/1 "Bebas Neue",sans-serif;background:rgba(0,0,0,.45);color:#ffd400;border-radius:4px;padding:3px 4px;margin-right:3px}#tbl .fx .no.bye,.fx3 .no.bye{background:#555;color:#fff}
+#tbl .fx{white-space:nowrap}#tbl .fx .no,.fx3 .no{display:inline-block;font:400 13px/1 "Bebas Neue",sans-serif;background:rgba(0,0,0,.45);color:#9db8ff;border-radius:4px;padding:3px 4px;margin-right:3px}#tbl .fx .no.bye,.fx3 .no.bye{background:#555;color:#fff}
 .fx3{display:flex;gap:10px}.fx3>div{display:grid;gap:3px;justify-items:start}.fx3 .no{font-size:13px;padding:4px 6px}.injline{margin:10px 0 0}
 #v-cap .capctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}#v-cap .capctl select,#capQ{min-height:40px;border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:inherit}#capQ{flex:1;min-width:160px}
 #capTbl td{vertical-align:middle;font-variant-numeric:tabular-nums}#capTbl .pl{display:flex;align-items:center;gap:10px}#capTbl .pl .disc{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid}
-#capTbl .no{display:inline-block;font:400 14px/1 "Bebas Neue",sans-serif;background:rgba(0,0,0,.45);color:#ffd400;border-radius:4px;padding:4px 6px;white-space:nowrap}#capTbl .no.bye{background:#555;color:#fff}
+#capTbl .no{display:inline-block;font:400 14px/1 "Bebas Neue",sans-serif;background:rgba(0,0,0,.45);color:#9db8ff;border-radius:4px;padding:4px 6px;white-space:nowrap}#capTbl .no.bye{background:#555;color:#fff}
 #capTbl .hv{white-space:nowrap}.hs{display:inline-block;min-width:28px;text-align:center;font:400 14px/1 "Bebas Neue",sans-serif;color:#fff;border-radius:4px;padding:4px 3px;margin-right:3px}
-.cproj{font:400 20px/1 "Bebas Neue",sans-serif;color:var(--field)}.capb{background:var(--hi);color:#1a1a00;border-radius:8px;font:400 13px/1 "Bebas Neue",sans-serif;padding:2px 5px}.chip.sm{min-height:30px;padding:0 10px;margin-right:4px}
+.cproj{font:400 20px/1 "Bebas Neue",sans-serif;color:var(--field)}.capb{background:var(--hi);color:#0b1a44;border-radius:8px;font:400 13px/1 "Bebas Neue",sans-serif;padding:2px 5px}.chip.sm{min-height:30px;padding:0 10px;margin-right:4px}
 @media(max-width:600px){#capTbl tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px}#capTbl td{display:block;padding:0!important;min-width:0}#capTbl td::before{float:none;display:block;width:auto;margin:0 0 1px;font-size:11px}#capTbl td:last-child{grid-column:span 2;align-self:end}#capTbl td:first-child::before,#capTbl td:last-child::before{display:none}#capTbl td.hv{grid-column:span 2;white-space:normal}#capTbl td:first-child{grid-column:1/-1}}
-#capTbl td.rt,#capTbl th:nth-child(3){text-align:left}#capTbl td.rt{min-width:170px}.rate{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:26px;border-radius:6px;background:linear-gradient(90deg,rgba(255,212,0,.35) var(--r),rgba(255,255,255,.08) var(--r));font:400 17px/1 "Bebas Neue",sans-serif;color:#fff}.rate.top{background:#ffd400;color:#111}.why{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.why i{font:600 11px/1.2 Inter,sans-serif;font-style:normal;padding:2px 5px;border-radius:4px;white-space:nowrap}.why i.g{background:rgba(46,204,113,.18);color:#6fe3a0}.why i.b{background:rgba(231,76,60,.18);color:#ff8f84}
+#capTbl td.rt,#capTbl th:nth-child(3){text-align:left}#capTbl td.rt{min-width:170px}.rate{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:26px;border-radius:6px;background:linear-gradient(90deg,rgba(43,92,230,.35) var(--r),rgba(255,255,255,.08) var(--r));font:400 17px/1 "Bebas Neue",sans-serif;color:#fff}.rate.top{background:var(--field);color:#fff}.why{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.why i{font:600 11px/1.2 Inter,sans-serif;font-style:normal;padding:2px 5px;border-radius:4px;white-space:nowrap}.why i.g{background:rgba(46,204,113,.18);color:#6fe3a0}.why i.b{background:rgba(231,76,60,.18);color:#ff8f84}
 @media(max-width:600px){#capTbl td.rt{grid-column:span 2;min-width:0}}
 #capTbl th[aria-sort] .thb{color:var(--field)}#capTbl tbody tr[data-open]{cursor:pointer}#capTbl tr.capx td{background:rgba(255,255,255,.03);padding:14px 16px}
 .cx{display:grid;gap:16px}.cx h4{margin:0 0 8px;font:400 16px/1.2 "Bebas Neue",sans-serif;text-transform:uppercase;letter-spacing:.03em}.cx h4 .sub{text-transform:none;letter-spacing:0;font:400 12px Inter,sans-serif;margin-left:6px}
@@ -300,7 +301,7 @@ background:radial-gradient(ellipse at 50% 50%,#1fc764 0%,#0fae52 55%,#068f42 100
 #gate button:disabled,#pw button:disabled{opacity:.6;cursor:wait}
 #gateErr,#pwMsg{color:var(--down)!important;min-height:1.2em}
 .acct{position:absolute;top:12px;right:16px;display:flex;gap:10px;align-items:center;font-size:.8rem;font-weight:600;color:var(--fieldink);z-index:2}
-.acct button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid rgba(0,0,0,.45);background:transparent;color:var(--fieldink);cursor:pointer}
+.acct button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:transparent;color:var(--fieldink);cursor:pointer}
 .acct button:hover{background:rgba(0,0,0,.1)}
 .tipw{position:relative;display:inline-flex;align-items:center;gap:6px}.tipb{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font:700 13px/1 inherit;cursor:help;padding:0}.tipb:hover,.tipb:focus-visible{color:var(--ink);border-color:var(--field)}
 .tipt{display:none;position:absolute;text-transform:none;font-weight:400;letter-spacing:0;text-align:left;white-space:normal;top:calc(100% + 8px);left:0;z-index:60;width:min(320px,calc(100vw - 24px));background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.5)}.tipt b{display:block;margin-bottom:4px}.tipb:hover+.tipt,.tipb:focus+.tipt{display:block}
@@ -355,7 +356,7 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 .ctop{display:flex;justify-content:space-between;align-items:center}.ctop h2{margin:0}.cmpx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:inherit;font-size:16px;cursor:pointer}
 .cadd{margin:12px 0 14px;max-width:420px;position:relative}.cadd label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.cadd input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:inherit;font:inherit}
 #cmpres{position:absolute;left:0;right:0;z-index:2;background:var(--soft);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.5);overflow:hidden}#cmpres:empty{display:none}#cmpres p{margin:0;padding:10px 12px}
-#cmpres button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:8px 12px;cursor:pointer;font:inherit}#cmpres button:hover{background:rgba(255,212,0,.12)}#cmpres small{display:block;color:var(--mute);font-size:12px}#cmpres .disc{width:26px;height:26px;flex:none}
+#cmpres button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;padding:8px 12px;cursor:pointer;font:inherit}#cmpres button:hover{background:rgba(43,92,230,.12)}#cmpres small{display:block;color:var(--mute);font-size:12px}#cmpres .disc{width:26px;height:26px;flex:none}
 .cfull{margin:10px 0}
 .cg{display:grid;grid-template-columns:190px repeat(var(--n),minmax(0,1fr));column-gap:10px;align-items:center}
 .ch{text-align:center;padding:12px 8px 14px;position:relative;background:var(--soft);border-radius:12px;align-self:stretch}.ch .disc{width:44px;height:44px;display:block;margin:0 auto 6px;border-radius:50%}.chn{background:none;border:0;color:inherit;font:700 18px/1.2 Inter,sans-serif;cursor:pointer;padding:0}.chn:hover{text-decoration:underline}.chp{font:400 22px/1.2 "Bebas Neue",sans-serif;margin:4px 0}.ch .rb.m{margin:0}
@@ -373,7 +374,7 @@ nav.tabs a{white-space:nowrap;font-size:16px;padding:12px 12px;flex:none}
 .tok.pcard .csc{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:0 9px}
 .tok.pcard .csc .ls{font:400 28px/1 "Bebas Neue",sans-serif!important;color:#fff;text-align:left}
 .bh{display:flex;flex-direction:column;align-items:center;gap:8px}.pjsw-w{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Inter,sans-serif;color:#fff;letter-spacing:0}
-.pjsw{position:relative;width:68px;height:32px;border-radius:16px;border:0;padding:0;cursor:pointer;background:var(--field,#ffd400);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background .2s}
+.pjsw{position:relative;width:68px;height:32px;border-radius:16px;border:0;padding:0;cursor:pointer;background:var(--field);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);transition:background .2s}
 .pjsw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);font:800 9px/26px Inter,sans-serif;font-style:normal;color:#555;text-align:center;transition:left .2s}
 .pjsw[aria-checked=true]{background:linear-gradient(180deg,#2bc067,#16a34a)}.pjsw[aria-checked=true] i{left:39px;color:#16a34a}
 .pjsw:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -441,20 +442,20 @@ td[data-role]{cursor:help}
 <div class="row"><button type="button" class="ghost" id="pwCancel">Cancel</button><button type="submit" id="pwBtn">Save password</button></div>
 </form></div>
 <div id="gate" hidden><form id="gateForm" autocomplete="on">
-<div class="brand"><span class="drsc">DRSC</span><span>Doctor SuperCoach</span></div>
+<div class="brand"><span class="wdp">webdogsplanner</span></div>
 <h2>SuperCoach Tracker</h2>
 <p>Sign in to see your team, trades and bye plans on any device.</p>
 <label>Login name<input type="text" id="gEmail" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
 <label>Password<input type="password" id="gPass" autocomplete="current-password" required></label>
 <button type="submit" id="gBtn">Sign in</button>
 <p id="gateErr" role="alert"></p>
-<p>No login yet? Ask the Doctor SuperCoach team for one.</p>
+<p>No login yet? Ask the webdogsplanner team for one.</p>
 </form></div>
 <header class="band">
 <div class="acct" id="acct" hidden><span id="acctEmail"></span><button type="button" id="pwOpen">Change password</button><button type="button" id="signOut">Sign out</button></div>
 <svg class="oval" viewBox="0 0 400 300" aria-hidden="true"><ellipse cx="200" cy="150" rx="190" ry="140" fill="none" stroke="#fff" stroke-width="6"/><ellipse cx="200" cy="150" rx="60" ry="45" fill="none" stroke="#fff" stroke-width="4"/><rect x="185" y="120" width="30" height="60" fill="none" stroke="#fff" stroke-width="4"/><line x1="200" y1="10" x2="200" y2="290" stroke="#fff" stroke-width="2" stroke-dasharray="6 8"/></svg>
 <div class="wrap">
-<div class="brand"><a class="drsc" href="https://doctorsupercoach.com.au/en-aud" target="_blank" rel="noopener">DRSC</a><span>Doctor SuperCoach</span></div>
+<div class="brand"><span class="wdp">webdogsplanner</span></div>
 <h1>SuperCoach Tracker</h1>
 
 <p class="status" id="status">Loading player data…</p>
