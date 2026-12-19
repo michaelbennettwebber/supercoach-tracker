@@ -327,12 +327,15 @@ h1{font-size:32px}
 .status{font-size:13px;margin-top:6px}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .figs b{font-size:22px}.figs span{font-size:11px;line-height:1.25}
-nav.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;padding:0;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
-nav.tabs .wrap{display:flex;gap:2px;padding:5px;max-width:none;margin:0}
-nav.tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:6px 2px;border-radius:999px;color:#e4e5e8;opacity:1;font:500 11px/1.1 Inter,system-ui,sans-serif;white-space:nowrap}
+nav.tabs{position:fixed;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:50;padding:0;transition:left .25s ease,right .25s ease,bottom .25s ease;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.5)}
+nav.tabs .wrap{display:flex;gap:2px;padding:4px;max-width:none;margin:0}
+nav.tabs a{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;border-radius:999px;color:#e4e5e8;opacity:1;font:500 10px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;transition:min-height .25s ease,padding .25s ease}
 nav.tabs a[aria-current=page]{background:var(--field);color:#fff;font-weight:700}
-nav.tabs .ti{display:block;width:24px;height:24px}nav.tabs .tl{display:none}nav.tabs .ts{display:block}
-body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+nav.tabs .ti{display:block;width:21px;height:21px;transition:width .25s ease,height .25s ease}nav.tabs .tl{display:none}nav.tabs .ts{display:block;max-height:12px;overflow:hidden;transition:max-height .2s ease,opacity .2s ease}
+nav.tabs.mini{left:44px;right:44px}nav.tabs.mini a{min-height:38px;padding:2px}nav.tabs.mini .ti{width:19px;height:19px}nav.tabs.mini .ts{max-height:0;opacity:0}
+.tmbar .tacts2{flex-wrap:nowrap;gap:6px}.tmbar .tacts2 .btn{min-height:38px;padding:0 11px;font-size:13.5px;white-space:nowrap}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.tmbar .tacts2{gap:4px}.tmbar .tacts2 .btn{padding:0 8px;font-size:12px}}
 .acct{position:relative;top:auto;right:auto;justify-content:flex-end;gap:8px;padding:8px 12px 0}.acct button{font-size:.75rem;padding:3px 9px}
 #tbl tr,#tltbl tr,#byeScores tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px;padding-block:10px}
 #tbl td,#tltbl td,#byeScores td{display:block;padding:0!important;font-size:14px;min-width:0}
@@ -1662,6 +1665,8 @@ function a2hsInit(){const m=$("#a2hs");if(!m)return;m.addEventListener("click",a
   else if(e.target.closest("[data-ahlater]")||e.target===m)m.hidden=true;
   else if(e.target.closest("#ahInstall")&&BIP){BIP.prompt();const r=await BIP.userChoice.catch(()=>null);BIP=null;if(r&&r.outcome==="accepted"){T.homeTip=true;persist();m.hidden=true}}})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",a2hsInit);else a2hsInit();
+/* phone bottom tab bar shrinks while scrolling down, grows back on scroll up or when scrolling stops */
+(()=>{const nv=document.querySelector("nav.tabs");let ly=scrollY,tm;addEventListener("scroll",()=>{const y=scrollY,d=y-ly;ly=y;if(Math.abs(d)<3)return;nv.classList.toggle("mini",d>0&&y>40);clearTimeout(tm);tm=setTimeout(()=>nv.classList.remove("mini"),700)},{passive:true})})();
 /* phone bottom tab bar: jump to the top of the new view */
 document.querySelector("nav.tabs").addEventListener("click",e=>{if(!e.target.closest("a")||!matchMedia("(max-width:600px)").matches)return;setTimeout(()=>{const m=document.querySelector("main");const y=m?m.getBoundingClientRect().top+scrollY:0;if(scrollY>y)scrollTo(0,y)},0)});
 window.SHOTIMP={scan,readShot,build,slotsFor,run};
