@@ -643,6 +643,11 @@ window.__gateReady=function(run){
 </script>
 <script>
 function runApp(){
+/* every sign-in / reopen starts fresh: My team tab, each tab on its first view (preferences like sorting and the Proj switch are kept) */
+["sc.byer","sc.rsel","sc.tview","sc.fxv","sc.tlpos","sc.ppos","sc.pscope","sc.capscope"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+try{const u=JSON.parse(localStorage.getItem("sc.ui")||"{}");delete u.pos;delete u.q;delete u.watch;u.teams=[];localStorage.setItem("sc.ui",JSON.stringify(u))}catch(e){}
+if(!/^#import=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#my-team");
+try{history.scrollRestoration="manual"}catch(e){}window.scrollTo(0,0);
 const POS={DE:"Def",MI:"Mid",RU:"Ruc",FO:"Fwd"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
