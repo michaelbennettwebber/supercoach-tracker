@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="webdogs">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#323233">
 <meta name="claude:search" content="An AFL SuperCoach fantasy football tracker covering every player's round-by-round scores, form trends, breakevens and projected price changes. Filter by position or team, search a player, keep a watchlist, try what-if scores to see where a price would move, and build your own squad on a My team page laid out on an oval with club-coloured player discs, bench beside each line, value, cash under the cap, captain and projected price changes, a Bye planner with a sub-tab per bye round: plan trades in and out with prices and cash in the bank carried forward, type projected scores per player for a projected team score, see which clubs sit out with bye players greyed on the oval and a count of scoring players, plus a Price projections page listing the squad with an editable next score per player that recalculates each projected price from the magic number. Laid out like a footy scoreboard with a green oval band, a sortable player table and a score chart for each player.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,8 +132,8 @@ nav.tabs .wrap{display:flex;gap:4px}
 nav.tabs a{color:var(--fieldink);text-decoration:none;font:400 19px/1 "Bebas Neue",sans-serif;padding:14px 18px;min-height:44px;border-radius:10px 10px 0 0;opacity:.8}
 nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
 nav.tabs .ti,nav.tabs .ts{display:none}
-#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:96;width:36px;height:36px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--mute);display:grid;place-items:center;opacity:0;transform:translate(-50%,-50px);pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}#ptr svg{width:20px;height:20px}#ptr.go{color:var(--hi)}#ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--field);z-index:90;pointer-events:none}
+#ptr{position:fixed;left:50%;top:calc(var(--sat) + 6px);z-index:96;width:36px;height:36px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--mute);display:grid;place-items:center;opacity:0;transform:translate(-50%,-50px);pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}#ptr svg{width:20px;height:20px}#ptr.go{color:var(--hi)}#ptr.spin svg{animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
+:root{--sat:env(safe-area-inset-top,0px)}body{padding-top:var(--sat)}body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--sat);background:var(--field);z-index:90;pointer-events:none}
 [hidden]{display:none!important}
 .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
 @media(max-width:860px){.lines{grid-template-columns:minmax(0,1fr)}}
@@ -1677,6 +1677,9 @@ function a2hsInit(){const m=$("#a2hs");if(!m)return;m.addEventListener("click",a
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",a2hsInit);else a2hsInit();
 /* phone bottom tab bar shrinks while scrolling down, grows back on scroll up or when scrolling stops */
 (()=>{const nv=document.querySelector("nav.tabs");let ly=scrollY,tm;addEventListener("scroll",()=>{const y=scrollY,d=y-ly;ly=y;if(Math.abs(d)<3)return;nv.classList.toggle("mini",d>0&&y>40);clearTimeout(tm);tm=setTimeout(()=>nv.classList.remove("mini"),700)},{passive:true})})();
+/* home-screen app: if iPhone reports no top inset but the page runs under the clock, use a fallback height */
+(()=>{const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(!sa)return;const t=document.createElement("div");t.style.cssText="position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden";document.body.appendChild(t);const h=t.offsetHeight;t.remove();
+  if(!h&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&innerHeight>=screen.height-2)document.documentElement.style.setProperty("--sat",(screen.height>=844?"54px":"47px"))})();
 /* pull down to refresh in the home-screen app (Safari has its own) */
 (()=>{const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(!sa&&!/[?&]ptr=1/.test(location.search))return;
   const ind=document.createElement("div");ind.id="ptr";ind.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';document.body.appendChild(ind);
